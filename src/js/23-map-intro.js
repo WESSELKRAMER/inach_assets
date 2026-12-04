@@ -145,7 +145,7 @@
       running = true;
       io.disconnect();
       requestAnimationFrame(frame);
-    }, { threshold: 0.35 });
+    }, { threshold: 0.35, rootMargin: "0px 0px -15% 0px" });
     io.observe(box);
   }
 

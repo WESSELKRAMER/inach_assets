@@ -633,3 +633,6 @@ html.lenis body {
 .footer_wordmark .is-logo-anim .logo_globe {
   animation: inach-wave 1.17s ease-in-out;
 }
+
+/* pillars: the stack clips the back folders, so round its bottom like the bodies */
+.pillars_stack{border-radius:0 0 .5rem .5rem}
