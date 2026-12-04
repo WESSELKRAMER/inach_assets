@@ -20,11 +20,18 @@
         setTimeout(function () {
           s.classList.remove("is-logo-anim");
           busy = 0;
-        }, 1250);
+        }, s.closest(".footer_wordmark") ? 1800 : 1250);
       }
       h.addEventListener("mouseenter", go);
       h.addEventListener("focus", go);
       if (s.closest(".nav")) setTimeout(go, 350);
+      /* Footer wordmark also plays once when it scrolls into view. */
+      if (s.closest(".footer_wordmark") && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { io.disconnect(); setTimeout(go, 150); }
+        }, { threshold: 0.6 });
+        io.observe(s);
+      }
     });
   }
   document.readyState == "loading" ? document.addEventListener("DOMContentLoaded", init) : init();

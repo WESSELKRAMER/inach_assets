@@ -613,3 +613,23 @@ html.lenis body {
 
 /* network map intro canvas (23-map-intro.js) */
 .map_canvas{position:absolute;pointer-events:none}
+
+/* Footer wordmark: the roll gets the same colour wave as the gradient-wave
+   headings. Each letter flushes accent orange as it rolls, through rust,
+   back to its own colour (keyframes without 0%/100% use the base colour). */
+@keyframes inach-wave {
+  30% { color: #fd622e; }
+  60% { color: #b8441a; }
+}
+.footer_wordmark .logo_letter.is-1 { --wd: 0.08s; }
+.footer_wordmark .logo_letter.is-2 { --wd: 0.21s; }
+.footer_wordmark .logo_letter.is-3 { --wd: 0.33s; }
+.footer_wordmark .logo_letter.is-4 { --wd: 0.47s; }
+.footer_wordmark .logo_letter.is-5 { --wd: 0.59s; }
+.footer_wordmark .is-logo-anim .logo_letter {
+  animation: inach-roll 0.55s cubic-bezier(0.55, 0, 0.2, 1) both, inach-wave 0.95s ease-in-out;
+  animation-delay: var(--wd), calc(var(--wd) + 0.12s);
+}
+.footer_wordmark .is-logo-anim .logo_globe {
+  animation: inach-wave 1.17s ease-in-out;
+}
