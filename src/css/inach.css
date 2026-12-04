@@ -543,12 +543,16 @@ html.lenis body {
   background-color: transparent;
   transition:
     background-color 0.3s,
-    padding 0.5s cubic-bezier(0.625, 0.05, 0, 1);
+    padding 0.5s cubic-bezier(0.625, 0.05, 0, 1),
+    width 0.5s cubic-bezier(0.625, 0.05, 0, 1);
 }
 .nav_logo svg {
   transition: width 0.5s cubic-bezier(0.625, 0.05, 0, 1);
 }
 .nav.is-scrolled .nav_logo {
+  /* Webflow gives .nav_logo a fixed width; shrink it with the logo
+     (6.5rem svg + 2 x 1rem padding) so the pill hugs the wordmark. */
+  width: 8.5rem;
   padding: 0 1rem;
   background-color: #fbf8f3;
 }
