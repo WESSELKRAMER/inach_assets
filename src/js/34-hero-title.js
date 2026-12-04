@@ -1,25 +1,25 @@
-/* Hero h1: words rise out of their line one by one with a slight paper-like tilt,
-   then the closing full stop lands last in accent orange and settles into ink. */
+/* Hero h1: words rise out of their line one by one with a slight paper-like tilt.
+   Letters run the same colour wave as the section headings (faint → accent orange → ink),
+   and the closing full stop lands last with a small stamp, settling from orange into ink. */
 inachGsap(function () {
   var h = document.querySelector(".hero h1");
   if (!h || !window.SplitText || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  var ACCENT = "#fd622e";
+  var FAINT = "rgba(23,20,18,0.15)";
+
   gsap.set(h, { autoAlpha: 0 });
 
   function play() {
-    var split = new SplitText(h, { type: "lines,words", mask: "lines", linesClass: "ht-line" });
-    var words = split.words;
-    var last = words[words.length - 1];
-    var dot = null;
-
-    // Wrap a trailing full stop so it can get its own moment.
-    var t = last.lastChild;
-    if (t && t.nodeType === 3 && /\.$/.test(t.data)) {
-      t.data = t.data.slice(0, -1);
-      dot = document.createElement("span");
-      dot.className = "ht-dot";
-      dot.textContent = ".";
-      last.appendChild(dot);
+    var ink = getComputedStyle(h).color;
+    var split = new SplitText(h, { type: "lines,words,chars", mask: "lines", linesClass: "ht-line" });
+    var chars = split.chars.slice();
+    var dot = chars[chars.length - 1];
+    if (dot && dot.textContent === ".") {
+      chars.pop();
+      dot.classList.add("ht-dot");
+    } else {
+      dot = null;
     }
 
     var tl = gsap.timeline({
@@ -29,7 +29,7 @@ inachGsap(function () {
       },
     });
     tl.set(h, { autoAlpha: 1 })
-      .from(words, {
+      .from(split.words, {
         yPercent: 115,
         rotation: function (i) {
           return i % 2 ? 4 : -3;
@@ -38,10 +38,23 @@ inachGsap(function () {
         duration: 1.15,
         ease: "expo.out",
         stagger: 0.075,
-      });
+      })
+      .fromTo(
+        chars,
+        { color: FAINT },
+        {
+          keyframes: [
+            { color: ACCENT, duration: 0.22, ease: "power2.out" },
+            { color: ink, duration: 0.5, ease: "power2.in" },
+          ],
+          stagger: 0.028,
+        },
+        0.05
+      );
     if (dot) {
-      tl.from(dot, { scale: 0, transformOrigin: "50% 80%", duration: 0.5, ease: "back.out(3)" }, "-=0.55")
-        .from(dot, { color: "#fd622e", duration: 0.9, ease: "power1.inOut" }, "+=0.15");
+      tl.set(dot, { color: ACCENT }, 0)
+        .from(dot, { scale: 0, transformOrigin: "50% 80%", duration: 0.5, ease: "back.out(3)" }, 0.75)
+        .to(dot, { color: ink, duration: 0.9, ease: "power1.inOut" }, "+=0.15");
     }
   }
 
