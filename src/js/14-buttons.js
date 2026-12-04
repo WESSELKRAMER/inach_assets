@@ -1,0 +1,41 @@
+!(function () {
+  function t() {
+    document.querySelectorAll("a.button").forEach(function (t) {
+      if (!t.dataset.btn) {
+        t.dataset.btn = "1";
+        var e = t.querySelector(".button_icon"),
+          n = [].filter.call(t.children, function (t) {
+            return t !== e && "SPAN" == t.tagName;
+          })[0];
+        if (
+          (n &&
+            (n.classList.add("btn_label"),
+            (n.innerHTML =
+              '<span class="btn_text" data-button-anim-target>' + n.innerHTML + "</span>")),
+          e)
+        ) {
+          var a = e.querySelector("svg"),
+            d = document.createElement("span"),
+            o = document.createElement("span"),
+            l = document.createElement("span");
+          if (
+            ((d.className = "btn_icon_bg"),
+            d.setAttribute("data-button-anim-target", ""),
+            (d.style.backgroundColor = getComputedStyle(e).backgroundColor),
+            (e.style.backgroundColor = "transparent"),
+            (o.className = "btn_icon_mask"),
+            (l.className = "btn_icon_list"),
+            l.setAttribute("data-button-anim-target", ""),
+            a)
+          ) {
+            var c = document.createElement("span"),
+              r = document.createElement("span");
+            (c.appendChild(a), r.appendChild(a.cloneNode(!0)), l.appendChild(c), l.appendChild(r));
+          }
+          (o.appendChild(l), e.appendChild(d), e.appendChild(o));
+        }
+      }
+    });
+  }
+  "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", t) : t();
+})();

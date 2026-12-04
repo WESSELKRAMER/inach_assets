@@ -1,0 +1,78 @@
+inachGsap(function () {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  function initGradientWaveText() {
+    document.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
+      const sS = h.getAttribute("data-gradient-wave-scroll-start") || "top 90%";
+      const sE = h.getAttribute("data-gradient-wave-scroll-end") || "center 40%";
+      const cS = h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
+      const cW = h.getAttribute("data-gradient-wave-color-wave") || "#F84131";
+      const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;
+      const sV = parseFloat(h.getAttribute("data-gradient-wave-scrub")) || 0.1;
+      const cE = getComputedStyle(h).color;
+      new SplitText(h, {
+        type: "words,chars",
+        autoSplit: true,
+        onSplit(self) {
+          const chars = self.chars;
+          const aC = new Set();
+          const pr = { value: 0 };
+          let rdy = false;
+          const sync = () => {
+            const n = Math.round(pr.value * chars.length);
+            chars.forEach((c, i) => {
+              const on = i < n;
+              gsap.killTweensOf(c);
+              gsap.set(c, { color: on ? cE : cS });
+              if (on) aC.add(c);
+              else aC.delete(c);
+            });
+          };
+          const ctx = gsap.context(() => {
+            gsap.set(chars, { color: cS });
+            gsap.to(pr, {
+              value: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: h,
+                start: sS,
+                end: sE,
+                scrub: sV,
+                onRefresh: () => {
+                  rdy = false;
+                  sync();
+                  requestAnimationFrame(() => {
+                    rdy = true;
+                  });
+                },
+              },
+              onUpdate: () => {
+                if (!rdy) return;
+                const n = Math.round(pr.value * chars.length);
+                chars.forEach((c, i) => {
+                  const on = i < n;
+                  if (on && !aC.has(c)) {
+                    aC.add(c);
+                    gsap.killTweensOf(c);
+                    gsap
+                      .timeline()
+                      .to(c, { color: cW, duration: wD * 0.3, ease: "power2.out" })
+                      .to(c, { color: cE, duration: wD * 0.7, ease: "power2.in" });
+                  }
+                  if (!on && aC.has(c)) {
+                    aC.delete(c);
+                    gsap.killTweensOf(c);
+                    gsap.to(c, { color: cS, duration: wD * 0.5, ease: "none" });
+                  }
+                });
+              },
+            });
+          }, h);
+          return ctx;
+        },
+      });
+    });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", initGradientWaveText);
+  else initGradientWaveText();
+});
