@@ -598,3 +598,12 @@ html.lenis body {
   clip-path: polygon(25% 86.98%, 96.22% 46.88%, 98.26% 51.56%, 33.72% 99.74%);
   transform-origin: 97.24% 49.22%;
 }
+
+/* Hero title split: keep descenders visible inside the line masks while the words rise */
+.ht-line-mask {
+  padding: 0 0.06em 0.16em;
+  margin: 0 -0.06em -0.16em;
+}
+.ht-dot {
+  display: inline-block;
+}
