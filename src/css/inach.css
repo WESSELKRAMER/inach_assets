@@ -575,3 +575,26 @@ html.lenis body {
     transition: none;
   }
 }
+
+/* Hero rays: three shapes that grow one by one from their right tip (IX3 "Hero · collage laden") */
+.hero_rays {
+  aspect-ratio: 344 / 384;
+  height: auto;
+}
+.hero_ray {
+  position: absolute;
+  inset: 0;
+  background-color: #fd622e;
+}
+.hero_ray-1 {
+  clip-path: polygon(13.08% 0%, 94.48% 21.61%, 93.02% 25.26%, 9.88% 10.16%);
+  transform-origin: 93.75% 23.44%;
+}
+.hero_ray-2 {
+  clip-path: polygon(0% 38.54%, 89.24% 34.38%, 90.7% 38.54%, 1.74% 51.82%);
+  transform-origin: 89.97% 36.46%;
+}
+.hero_ray-3 {
+  clip-path: polygon(25% 86.98%, 96.22% 46.88%, 98.26% 51.56%, 33.72% 99.74%);
+  transform-origin: 97.24% 49.22%;
+}
