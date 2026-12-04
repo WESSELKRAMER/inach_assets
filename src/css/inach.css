@@ -607,3 +607,6 @@ html.lenis body {
 .ht-dot {
   display: inline-block;
 }
+
+/* pillars: each folder stacks as one unit so an open memo is never under a back tab */
+.pillars_map{isolation:isolate}
