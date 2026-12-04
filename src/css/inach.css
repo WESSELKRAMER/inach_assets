@@ -610,3 +610,6 @@ html.lenis body {
 
 /* pillars: each folder stacks as one unit so an open memo is never under a back tab */
 .pillars_map{isolation:isolate}
+
+/* network map intro canvas (23-map-intro.js) */
+.map_canvas{position:absolute;pointer-events:none}
