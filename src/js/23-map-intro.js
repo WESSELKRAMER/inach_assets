@@ -69,14 +69,20 @@
     order.forEach(function (idx, k) { pins[idx].t = PIN_START + k * PIN_GAP + Math.random() * 30; });
     var END = PIN_START + order.length * PIN_GAP + PIN + 120;
 
+    /* The img is lazy, so it may have no height yet: derive it from the
+       viewBox ratio and re-measure every frame (cheap, only on change). */
+    var lastW = -1;
     function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = img.offsetWidth || box.clientWidth;
+      if (w === lastW) return;
+      lastW = w;
+      var h = w * vb[3] / vb[2], dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.style.left = img.offsetLeft + "px";
       cv.style.top = img.offsetTop + "px";
-      cv.style.width = img.offsetWidth + "px";
-      cv.style.height = img.offsetHeight + "px";
-      cv.width = Math.round(img.offsetWidth * dpr);
-      cv.height = Math.round(img.offsetHeight * dpr);
+      cv.style.width = w + "px";
+      cv.style.height = h + "px";
+      cv.width = Math.max(1, Math.round(w * dpr));
+      cv.height = Math.max(1, Math.round(h * dpr));
       ctx.setTransform(cv.width / vb[2], 0, 0, cv.height / vb[3], 0, 0);
     }
 
@@ -122,11 +128,16 @@
     function frame(ts) {
       if (!t0) t0 = ts;
       var now = ts - t0;
+      size();
       draw(now);
       if (now < END) requestAnimationFrame(frame);
-      else { reveal(); cv.remove(); window.removeEventListener("resize", onResize); }
+      else {
+        /* Swap back to the crisp SVG once it has actually loaded. */
+        var done = function () { reveal(); cv.remove(); window.removeEventListener("resize", onResize); };
+        img.complete && img.naturalWidth ? done() : img.addEventListener("load", done, { once: true });
+      }
     }
-    function onResize() { size(); if (!running) draw(-1); }
+    function onResize() { lastW = -1; }
     window.addEventListener("resize", onResize);
 
     var io = new IntersectionObserver(function (en) {
