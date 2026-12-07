@@ -693,3 +693,38 @@ html.lenis body {
   transform: rotate(-1.5deg);
   transform-origin: 0 0;
 }
+
+/* Pillars on tablet/mobile: a stack of real folders. Each folder sticks a
+   tab-height lower than the one before, so as you scroll the next folder
+   slides over and the previous tabs stay visible as a pile. */
+@media (max-width: 991px) {
+  .pillars_stack {
+    gap: 1rem;
+  }
+  .pillars_map {
+    position: sticky;
+    top: 1rem;
+  }
+  .pillars_map.is-01 { top: 1rem; z-index: 1; }
+  .pillars_map.is-02 { top: 4rem; z-index: 2; }
+  .pillars_map.is-03 { top: 7rem; z-index: 3; }
+  .pillars_map.is-04 { top: 10rem; z-index: 4; }
+  .pillars_body > * {
+    transition: opacity 0.3s ease;
+  }
+  .pillars_map.is-covered .pillars_body > * {
+    opacity: 0;
+  }
+  /* All folders are open here, so the +/− has no job. */
+  .pillars_toggle {
+    display: none;
+  }
+  /* The artwork sits in the lower middle of its 564x504 frame: centre it and
+     trim the empty band above/below so the folder isn't mostly blank. */
+  .pillars_image {
+    width: 16rem;
+    max-width: 100%;
+    justify-self: center;
+    margin: -2.75rem auto -1.5rem;
+  }
+}

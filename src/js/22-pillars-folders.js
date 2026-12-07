@@ -59,11 +59,40 @@
         open(1);
       });
 
+      /* Mobile: folders are sticky and pile up; a tab tap scrolls to the
+         spot where that folder lies on top (its natural position). */
+      function scrollToFolder(k) {
+        var y = st.getBoundingClientRect().top + window.scrollY,
+          gap = parseFloat(getComputedStyle(st).rowGap) || 0;
+        maps.forEach(function (m) {
+          if (num(m) < k) y += m.offsetHeight + gap;
+        });
+        var target = maps.filter(function (m) { return num(m) == k; })[0];
+        y -= target ? parseFloat(getComputedStyle(target).top) || 0 : 0;
+        window.lenis ? window.lenis.scrollTo(y, { duration: 1 }) : window.scrollTo({ top: y, behavior: "smooth" });
+      }
+
+      /* Mobile pile: once the next folder slides over a folder, fade that
+         folder's content so no text peeks out beside the tabs above. */
+      var byNum = {};
+      maps.forEach(function (m) { byNum[num(m)] = m; });
+      function covered() {
+        if (dq.matches) return;
+        maps.forEach(function (m) {
+          var k = num(m), next = byNum[k + 1];
+          var on = !!next && next.getBoundingClientRect().top < m.getBoundingClientRect().top + m.querySelector(".pillars_tab").offsetHeight * 2;
+          m.classList.toggle("is-covered", on);
+        });
+      }
+      window.addEventListener("scroll", covered, { passive: true });
+      covered();
+
       /* Scroll variant: the stack pins and the folders open one by one with
          vertical scroll. A tab click then scrolls to that folder's step. */
       var trig = null,
         cur = 1;
       function go(k) {
+        if (!dq.matches) return scrollToFolder(k);
         if (!trig) return open(k);
         var y = trig.start + ((k - 1 + 0.5) / maps.length) * (trig.end - trig.start);
         window.lenis ? window.lenis.scrollTo(y, { duration: 1 }) : window.scrollTo({ top: y, behavior: "smooth" });
