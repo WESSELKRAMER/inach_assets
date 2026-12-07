@@ -2,13 +2,14 @@
   var dq = matchMedia("(min-width: 992px)"),
     rm = matchMedia("(prefers-reduced-motion: reduce)");
   /* Variant switch: ?pillars=scroll|click for quick comparison, otherwise
-     the Webflow component variant "Scroll" sets --pillars-mode: scroll on the
-     stack (or a data-pillars-mode="scroll" attribute anywhere above it). */
+     the Webflow component variant "Scroll" sets counter-reset: pillars-scroll
+     on .pillars_stack (Webflow refuses custom properties in variant styles),
+     or a data-pillars-mode="scroll" attribute anywhere above the stack. */
   function isScroll(st) {
     var q = location.search.match(/[?&]pillars=(scroll|click)/);
     if (q) return q[1] == "scroll";
     if (st.closest('[data-pillars-mode="scroll"]')) return true;
-    return getComputedStyle(st).getPropertyValue("--pillars-mode").trim() == "scroll";
+    return /pillars-scroll/.test(getComputedStyle(st).counterReset);
   }
   function init() {
     document.querySelectorAll(".pillars_stack").forEach(function (st) {
