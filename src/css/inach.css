@@ -989,3 +989,6 @@ html.is-transitioning .nav:not(.is-scrolled) .nav_logo {
   color: #f5f2ec;
   --logo-bg: #171412;
 }
+html.is-transitioning .nav:not(.is-scrolled) .nav_logo .logo_hole {
+  fill: #171412;
+}
