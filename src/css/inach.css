@@ -719,6 +719,11 @@ html.lenis body {
   .pillars_toggle {
     display: none;
   }
+  /* Every tab sits on the left here, so square the body's top-left corner
+     to let the tab run straight into it. */
+  .pillars_body {
+    border-top-left-radius: 0;
+  }
   /* The artwork sits in the lower middle of its 564x504 frame: centre it and
      trim the empty band above/below so the folder isn't mostly blank. */
   .pillars_image {
