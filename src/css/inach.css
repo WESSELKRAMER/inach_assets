@@ -1107,3 +1107,4 @@ html.is-transitioning main.main-wrapper {
 /* Caption: pulled further up into the network and nudged left into the gutter */
 .hub_caption { margin-top: -8rem !important; margin-left: -2.5rem !important; }
 @media (max-width: 991px) { .hub_caption { margin-top: -4rem !important; margin-left: 0 !important; } }
+.hub_caption { display: block !important; width: fit-content; }
