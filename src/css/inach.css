@@ -992,23 +992,6 @@ html.is-loading body::after {
 html.is-transitioning main.main-wrapper {
   background-color: #f5f2ec;
 }
-/* Nav logo: light while the old page darkens, then eases back. */
-.nav_logo .logo_hole {
-  transition: fill 0.6s ease;
-}
-.nav_logo {
-  transition:
-    background-color 0.3s,
-    padding 0.5s cubic-bezier(0.625, 0.05, 0, 1),
-    width 0.5s cubic-bezier(0.625, 0.05, 0, 1),
-    color 0.6s ease;
-}
-html.is-transitioning .nav:not(.is-scrolled) .nav_logo {
-  color: #f5f2ec;
-}
-html.is-transitioning .nav:not(.is-scrolled) .nav_logo .logo_hole {
-  fill: #313130;
-}
 
 /* Typewriter on section labels (16-typewriter.js, Osmo Typewriter Effect). */
 [data-typewriter-marker]{display:inline-block;width:.0625em;height:.825em;margin-left:.0625em;background-color:currentColor;vertical-align:-.05em}
