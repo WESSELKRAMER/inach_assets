@@ -230,7 +230,7 @@ html.lenis body {
   height: auto;
 }
 .lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
+  overflow: hidden; /* hidden (not clip) keeps the scrollbar gutter */
 }
 .lenis [data-lenis-prevent] {
   overscroll-behavior: contain;
@@ -919,11 +919,7 @@ html body .w-webflow-badge {
 
 /* Always reserve the scrollbar's space, so the layout doesn't shift when
    scrolling is locked (menu open) or during future page transitions.
-   Lenis locks with overflow: clip, which drops the gutter; hidden keeps it. */
+   The Lenis stopped state above uses hidden, not clip, for the same reason. */
 html {
   scrollbar-gutter: stable;
-}
-html.lenis.lenis-stopped,
-html.is-menu-open {
-  overflow: hidden;
 }
