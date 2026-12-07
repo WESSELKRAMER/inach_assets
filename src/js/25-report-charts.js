@@ -45,6 +45,17 @@
       return { node: t, size: w.size };
     });
     svg.removeChild(probe);
+    // Crop the viewBox to the words so the cloud sits flush left.
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    nodes.forEach(function (n) {
+      var b = n.node.getBBox();
+      x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y);
+      x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    });
+    if (isFinite(x0)) {
+      var p = 4;
+      svg.setAttribute("viewBox", [x0 - p, y0 - p, x1 - x0 + 2 * p, y1 - y0 + 2 * p].map(function (v) { return v.toFixed(1); }).join(" "));
+    }
     // Largest words first.
     var order = nodes.slice().sort(function (a, b) { return b.size - a.size; });
     order.forEach(function (n, i) { n.node.style.transitionDelay = (i * 28) + "ms"; });

@@ -1073,7 +1073,7 @@ html.is-transitioning main.main-wrapper {
 .hub_report_body figure.has-rchart { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; }
 .hub_report_body figure.has-rchart > div { display: block !important; width: 100% !important; text-align: left !important; }
 .rchart { display: block; width: 100%; margin: 0; }
-.rchart--wordcloud { max-width: 600px; }
+.rchart--wordcloud { max-width: 560px; }
 .rchart--barchart { max-width: 680px; }
 .rchart_svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rchart_word { font-family: "Public Sans", sans-serif; font-weight: 500; fill: #313130; cursor: default;
