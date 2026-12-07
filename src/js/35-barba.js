@@ -146,6 +146,7 @@ inachGsap(function () {
   barba.hooks.before(function (data) {
     clearTimeout(guard);
     var href = data.next && data.next.url && data.next.url.href;
+    if (href) lastUrl = href;
     guard = setTimeout(function () {
       if (barba.transitions && barba.transitions.isRunning && href) location.href = href;
     }, 10000);
