@@ -18,17 +18,22 @@
         var r = m.className.match(/is-0(\d)/);
         return r ? +r[1] : 0;
       }
+      var cur = 1,
+        hov = matchMedia("(hover: hover) and (pointer: fine)");
       function open(n) {
         var d = dq.matches;
+        cur = n;
         maps.forEach(function (m) {
           var k = num(m),
             s = m.querySelector(".pillars_sheet"),
             v = m.querySelector(".pillars_toggle_v"),
             t = m.querySelector(".pillars_tab");
           m.style.transform = d && k < n ? "translateY(30.5rem)" : "";
-          if (s)
+          if (s) {
+            if (!rm.matches) s.style.transition = "transform .45s cubic-bezier(.22,1,.36,1) .2s";
             s.style.transform =
               k == n ? "translate(0,0) rotate(-2deg)" : "translate(0,7rem) rotate(0deg)";
+          }
           if (v) v.style.transform = k == n || !d ? "scale(1,0)" : "scale(1,1)";
           if (t) t.setAttribute("aria-expanded", k == n || !d ? "true" : "false");
         });
@@ -47,6 +52,23 @@
         t.addEventListener("click", function () {
           go(k);
         });
+        /* Hover: pull the memo a little way out of the folder, like taking
+           a sheet out of a file. Closed folders show its top edge above the
+           folder; the open one lifts its sheet a touch further. */
+        if (s)
+          m.addEventListener("pointerenter", function () {
+            if (!dq.matches || !hov.matches) return;
+            s.style.transition = rm.matches ? "" : "transform .45s cubic-bezier(.22,1,.36,1)";
+            s.style.transform =
+              k == cur ? "translate(0,-1rem) rotate(-3.5deg)" : "translate(0,1.25rem) rotate(-1.5deg)";
+          });
+        if (s)
+          m.addEventListener("pointerleave", function () {
+            if (!dq.matches) return;
+            s.style.transition = rm.matches ? "" : "transform .45s cubic-bezier(.22,1,.36,1)";
+            s.style.transform =
+              k == cur ? "translate(0,0) rotate(-2deg)" : "translate(0,7rem) rotate(0deg)";
+          });
         t.addEventListener("keydown", function (e) {
           if (e.key == "Enter" || e.key == " ") {
             e.preventDefault();
