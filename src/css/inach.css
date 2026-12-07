@@ -971,24 +971,41 @@ html.is-loading body::after {
 /* Desktop language toggle fills the nav pill: equal top/bottom/right inset */
 @media (min-width:992px){.nav_menu>.lang_switch{align-self:stretch;height:auto}}
 
-/* Side-by-side page transition: dark stage behind the two pages, opaque
-   paper pages, footer out of the way while both pages are fixed. */
-html.is-transitioning,
-html.is-transitioning body,
-html.is-transitioning .page-wrapper {
-  background-color: #171412;
+/* Overlapping parallax page transition (35-barba.js). */
+.transition {
+  z-index: 100;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: clip;
 }
+.transition__dark {
+  opacity: 0;
+  background-color: #000;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/* Pages are opaque paper while they overlap. */
 html.is-transitioning main.main-wrapper {
   background-color: #f5f2ec;
 }
-html.is-transitioning .page-wrapper > .footer {
-  visibility: hidden;
+/* Nav logo: light while the old page darkens, then eases back. */
+.nav_logo .logo_hole {
+  transition: fill 0.6s ease;
 }
-/* Nav logo stays readable on the dark stage. */
+.nav_logo {
+  transition:
+    background-color 0.3s,
+    padding 0.5s cubic-bezier(0.625, 0.05, 0, 1),
+    width 0.5s cubic-bezier(0.625, 0.05, 0, 1),
+    color 0.6s ease;
+}
 html.is-transitioning .nav:not(.is-scrolled) .nav_logo {
   color: #f5f2ec;
-  --logo-bg: #171412;
 }
 html.is-transitioning .nav:not(.is-scrolled) .nav_logo .logo_hole {
-  fill: #171412;
+  fill: #313130;
 }

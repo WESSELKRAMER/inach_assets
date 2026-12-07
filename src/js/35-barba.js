@@ -1,6 +1,6 @@
 /* Page transitions with Barba. Only <main class="main-wrapper"> is swapped;
-   nav and footer (with the newsletter form) stay in place. Transition: side
-   by side in 3D (see runSideBySide); the footer is hidden while it runs.
+   nav and footer (with the newsletter form) stay in place. Transition:
+   overlapping parallax (new page slides up over the old one).
 
    Webflow pages need no extra attributes: the wrapper and container are
    tagged here, both on this page and on every page Barba fetches. After each
@@ -156,95 +156,47 @@ inachGsap(function () {
     lastUrl = location.href;
   });
 
-  /* ---- Side-by-side transition ---- */
-  var sideDone = Promise.resolve();
+  /* ---- Overlapping parallax transition ----
+     (after Osmo's "Overlapping Parallax Page Transition"): the new page
+     slides up from the bottom over the current one, which drifts up 25vh
+     more slowly while a dark overlay fades in over it. */
   var EASE = "power3.inOut";
   if (window.CustomEase) {
     gsap.registerPlugin(CustomEase);
-    CustomEase.create("osmo", "0.625, 0.05, 0, 1");
-    EASE = "osmo";
+    CustomEase.create("parallax", "0.7, 0.05, 0.13, 1");
+    EASE = "parallax";
+  }
+  var transitionWrap = document.createElement("div");
+  transitionWrap.className = "transition";
+  transitionWrap.setAttribute("data-transition-wrap", "");
+  transitionWrap.setAttribute("aria-hidden", "true");
+  transitionWrap.innerHTML = '<div data-transition-dark class="transition__dark"></div>';
+  document.body.appendChild(transitionWrap);
+  var transitionDark = transitionWrap.querySelector("[data-transition-dark]");
+
+  function runPageLeaveAnimation(current) {
+    var tl = gsap.timeline({
+      onComplete: function () {
+        current.remove();
+      },
+    });
+    if (reduce) return tl.set(current, { autoAlpha: 0 });
+    tl.set(transitionWrap, { zIndex: 2 });
+    tl.fromTo(transitionDark, { autoAlpha: 0 }, { autoAlpha: 0.8, duration: 1.2, ease: EASE }, 0);
+    tl.fromTo(current, { y: "0vh" }, { y: "-25vh", duration: 1.2, ease: EASE }, 0);
+    tl.set(transitionDark, { autoAlpha: 0 });
+    return tl;
   }
 
-  function runSideBySide(current, next) {
-    var parent = current.parentElement || document.body;
-    var scrollY = window.scrollY || 0;
-
-    /* Wrap the current page so it can move without breaking its layout,
-       and keep it visually frozen at the scroll position it was left at. */
-    var wrapper = document.createElement("div");
-    wrapper.className = "page-transition__wrapper";
-    parent.insertBefore(wrapper, current);
-    wrapper.appendChild(current);
-    window.lenis ? window.lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0);
-
-    /* Vanishing point in the middle of the screen, not of the (tall) wrapper. */
-    gsap.set(parent, {
-      perspective: "100vw",
-      perspectiveOrigin: "50% " + window.innerHeight / 2 + "px",
-      transformStyle: "preserve-3d",
-      overflow: "clip",
-    });
-    gsap.set(wrapper, {
-      position: "fixed",
-      top: 0,
-      left: 0,
-      right: 0,
-      width: "100%",
-      height: "100vh",
-      overflow: "clip",
-      zIndex: 2,
-      transformStyle: "preserve-3d",
-      willChange: "transform",
-      clipPath: "rect(0% 100% 100% 0% round 0em)",
-    });
-    gsap.set(current, {
-      position: "absolute",
-      top: -scrollY,
-      left: 0,
-      width: "100%",
-      willChange: "transform, opacity",
-      backfaceVisibility: "hidden",
-    });
-    gsap.set(next, {
-      position: "fixed",
-      top: 0,
-      left: 0,
-      right: 0,
-      width: "100%",
-      height: "100vh",
-      overflow: "clip",
-      zIndex: 1,
-      transformStyle: "preserve-3d",
-      willChange: "transform, opacity",
-      backfaceVisibility: "hidden",
-      xPercent: reduce ? 0 : 175,
-      z: reduce ? 0 : "-100vw",
-      autoAlpha: 1,
-      clipPath: reduce ? "none" : "rect(0% 100% 100% 0% round 1.5em)",
-    });
-
+  function runPageEnterAnimation(next) {
     return new Promise(function (resolve) {
-      function finish() {
-        /* Unwrap and drop the old page (Barba skips it once it is gone). */
-        wrapper.remove();
-        gsap.set(parent, { clearProps: "perspective,perspectiveOrigin,transformStyle,overflow" });
-        gsap.set(next, {
-          clearProps:
-            "position,top,left,right,inset,width,height,overflow,zIndex,transformStyle,willChange,backfaceVisibility,transform,clipPath,opacity,visibility",
-        });
-        resolve();
-      }
+      var tl = gsap.timeline({ onComplete: resolve });
       if (reduce) {
-        gsap.set(wrapper, { autoAlpha: 0 });
-        finish();
+        tl.set(next, { autoAlpha: 1 });
         return;
       }
-      gsap
-        .timeline({ defaults: { ease: EASE }, onComplete: finish })
-        .to(wrapper, { z: "-100vw", duration: 0.9, clipPath: "rect(0% 100% 100% 0% round 1.5em)" }, 0)
-        .to(wrapper, { xPercent: -175, duration: 1, overwrite: "auto" }, 0.25)
-        .to(next, { xPercent: 0, duration: 1, overwrite: "auto" }, "<")
-        .to(next, { z: 0, duration: 0.9, overwrite: "auto", clipPath: "rect(0% 100% 100% 0% round 0em)" }, ">-=0.4");
+      tl.set(next, { zIndex: 3 });
+      tl.fromTo(next, { y: "100vh" }, { y: "0vh", duration: 1.2, clearProps: "all", ease: EASE }, 0);
     });
   }
 
@@ -294,13 +246,7 @@ inachGsap(function () {
     },
     transitions: [
       {
-        /* Side by side (after Osmo's "Side by Side Page Transition"): both
-           pages are visible at once in 3D space. The current page is pushed
-           back and slides off to the left while the new page slides in from
-           the right and comes forward; both get rounded corners in motion.
-           Barba adds the next container first (sync), the leave timeline
-           drives everything, and enter simply waits for it. */
-        name: "side-by-side",
+        name: "parallax",
         sync: true,
         leave: function (data) {
           saveScroll(data.current.url.href);
@@ -309,18 +255,28 @@ inachGsap(function () {
             d.classList.remove("is-open");
           });
           document.documentElement.classList.add("is-transitioning");
-          window.lenis && window.lenis.stop();
-          var done = runSideBySide(data.current.container, data.next.container);
-          sideDone = done;
-          return done;
+          return runPageLeaveAnimation(data.current.container);
         },
-        enter: function () {
-          return sideDone;
+        beforeEnter: function (data) {
+          /* New page waits fixed on top, just below the viewport. */
+          gsap.set(data.next.container, {
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            y: reduce ? 0 : "100vh",
+          });
+          window.lenis && window.lenis.stop();
+        },
+        enter: function (data) {
+          return runPageEnterAnimation(data.next.container);
         },
         afterEnter: function (data) {
+          gsap.set(data.next.container, { clearProps: "position,top,left,right,zIndex,transform,opacity,visibility" });
           settleNext(data);
         },
         after: function () {
+          /* The nav logo eases back to its normal colour (CSS transition). */
           document.documentElement.classList.remove("is-transitioning");
           /* Move focus to the new content for keyboard and screen readers. */
           var m = document.querySelector(MAIN);
