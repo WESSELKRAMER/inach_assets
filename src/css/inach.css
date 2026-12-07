@@ -880,6 +880,8 @@ html body .w-webflow-badge {
     top: 0;
     width: 100%;
     height: auto;
+    /* The photo is lazy: reserve its box so nothing jumps while it loads. */
+    aspect-ratio: 1156 / 1298;
     z-index: 1;
   }
   .hero .hero_layer.is-papier {
