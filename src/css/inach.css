@@ -1050,3 +1050,4 @@ html.is-transitioning main.main-wrapper {
 .hub_network.is-live > img { display: none; }
 .botnet_svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .botnet_nodes circle, .botnet_edges path { transition: opacity .35s ease, stroke-width .35s ease; }
+.hub_caption { display: inline-block; max-width: 20rem; margin-top: 1.25rem !important; padding: .75rem 1rem; background-color: #ece6dc; font-size: .8125rem !important; line-height: 1.45; }
