@@ -845,3 +845,11 @@ html.lenis body {
     overflow: clip;
   }
 }
+
+/* Hide the "Made in Webflow" badge on the staging domain. */
+html body .w-webflow-badge {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
