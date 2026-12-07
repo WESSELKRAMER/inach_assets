@@ -1,11 +1,17 @@
-/* Map numbers count up from 0 when they scroll into view. */
+/* Key numbers count up from 0 when they scroll into view
+   (homepage map stats, Hub key figures, bot-score weights, report meta). */
 inachPage(function (root) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  var SEL = ".map_number,.hub_figure_value,.hub_signal_weight,.hub_report_metavalue";
   var obs = [];
-  root.querySelectorAll(".map_number").forEach(function (e) {
-    var t = e.textContent.trim().match(/^(\D*)(\d+)(.*)$/);
+  root.querySelectorAll(SEL).forEach(function (e) {
+    var t = e.textContent.trim().match(/^(\D*?)(\d{1,3}(?:,\d{3})+|\d+)(\D*)$/);
     if (!t) return;
-    var n = +t[2];
+    var sep = t[2].indexOf(",") > -1;
+    var n = +t[2].replace(/,/g, "");
+    var fmt = function (v) {
+      return sep ? v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : String(v);
+    };
     e.textContent = t[1] + "0" + t[3];
     var a = new IntersectionObserver(
       function (r) {
@@ -15,7 +21,7 @@ inachPage(function (root) {
         (function f(now) {
           var o = Math.min((now - i) / 1400, 1),
             s = 1 - Math.pow(1 - o, 3);
-          e.textContent = t[1] + Math.round(n * s) + t[3];
+          e.textContent = t[1] + fmt(Math.round(n * s)) + t[3];
           o < 1 && requestAnimationFrame(f);
         })(i);
       },
