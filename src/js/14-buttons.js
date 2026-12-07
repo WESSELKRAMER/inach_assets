@@ -1,5 +1,10 @@
 !(function () {
   function t() {
+    /* The diagonal of the 14x14 arrow ran into the corner, so its square cap
+       poked out past the chevron (visible in Safari). End it just short. */
+    document.querySelectorAll('path[d^="M2 12L12 2M"]').forEach(function (p) {
+      p.setAttribute("d", p.getAttribute("d").replace("M2 12L12 2M", "M2 12L11.3 2.7M"));
+    });
     document.querySelectorAll("a.button").forEach(function (t) {
       if (!t.dataset.btn) {
         t.dataset.btn = "1";
