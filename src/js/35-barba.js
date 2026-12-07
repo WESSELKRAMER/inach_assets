@@ -21,22 +21,31 @@ inachGsap(function () {
     var p = (doc.documentElement.getAttribute("data-wf-page") || "").trim();
     return p || "page";
   }
-  function tag(doc) {
-    var w = doc.querySelector(WRAP),
+  function tag(scope, ns) {
+    var w = scope.querySelector(WRAP),
       m = w && w.querySelector(MAIN);
-    if (!w || !m) return doc;
+    if (!w || !m) return scope;
     w.setAttribute("data-barba", "wrapper");
     m.setAttribute("data-barba", "container");
-    m.setAttribute("data-barba-namespace", namespace(doc));
-    return doc;
+    m.setAttribute("data-barba-namespace", ns || "page");
+    return scope;
   }
-  tag(document);
-  /* Tag every fetched page before Barba looks for its container. A page
-     without the structure has no container, so Barba falls back to a normal
-     page load. */
-  var toDoc = barba.dom.toDocument.bind(barba.dom);
+  function nsFromHtml(html) {
+    var m = /<html[^>]*\sdata-wf-page="([^"]+)"/i.exec(html || "");
+    return m ? m[1] : "page";
+  }
+  tag(document, namespace(document));
+  /* Tag every fetched page before Barba looks for its container (it parses
+     pages both as a document and as a detached element). A page without the
+     structure has no container, so Barba falls back to a normal page load. */
+  var toDoc = barba.dom.toDocument.bind(barba.dom),
+    toEl = barba.dom.toElement.bind(barba.dom);
   barba.dom.toDocument = function (html) {
-    return tag(toDoc(html));
+    var d = toDoc(html);
+    return tag(d, namespace(d));
+  };
+  barba.dom.toElement = function (html) {
+    return tag(toEl(html), nsFromHtml(html));
   };
 
   function syncHtmlAttrs(html) {
