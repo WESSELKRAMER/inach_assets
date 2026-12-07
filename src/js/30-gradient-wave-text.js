@@ -1,7 +1,9 @@
-inachGsap(function () {
+inachPage(function (root) {
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  const splits = [];
   function initGradientWaveText() {
-    document.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
+    root.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
       const sS = h.getAttribute("data-gradient-wave-scroll-start") || "top 90%";
       const sE = h.getAttribute("data-gradient-wave-scroll-end") || "center 40%";
       const cS = h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
@@ -9,7 +11,7 @@ inachGsap(function () {
       const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;
       const sV = parseFloat(h.getAttribute("data-gradient-wave-scrub")) || 0.1;
       const cE = getComputedStyle(h).color;
-      new SplitText(h, {
+      const sp = new SplitText(h, {
         type: "words,chars",
         autoSplit: true,
         onSplit(self) {
@@ -70,9 +72,9 @@ inachGsap(function () {
           return ctx;
         },
       });
+      splits.push(sp);
     });
   }
-  if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", initGradientWaveText);
-  else initGradientWaveText();
+  initGradientWaveText();
+  return () => splits.forEach((sp) => sp.revert());
 });

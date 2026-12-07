@@ -5,8 +5,8 @@
      the sides run off screen and not every item is visible at once. */
   var SIZES = [128, 113, 121, 103, 121, 120, 141, 120, 165, 141];
   var NS = "http://www.w3.org/2000/svg";
-  function init() {
-    var el = document.querySelector("[data-orbit]");
+  function init(root) {
+    var el = (root || document).querySelector("[data-orbit]");
     if (!el) return;
     var items = [].slice.call(el.querySelectorAll(".orbit_item")),
       reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -109,9 +109,11 @@
     }
 
     measure();
-    "ResizeObserver" in window ? new ResizeObserver(measure).observe(el.parentElement) : addEventListener("resize", measure);
+    var ro = null,
+      io = null;
+    "ResizeObserver" in window ? (ro = new ResizeObserver(measure)).observe(el.parentElement) : addEventListener("resize", measure);
     if (!reduce && "IntersectionObserver" in window)
-      new IntersectionObserver(function (e) {
+      (io = new IntersectionObserver(function (e) {
         var on = e[0].isIntersecting;
         if (on && !running) {
           running = !0;
@@ -119,7 +121,12 @@
           lastY = window.scrollY;
           requestAnimationFrame(tick);
         } else if (!on) running = !1;
-      }).observe(el);
+      })).observe(el);
+    return function () {
+      running = !1;
+      ro ? ro.disconnect() : removeEventListener("resize", measure);
+      io && io.disconnect();
+    };
   }
-  "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", init) : init();
+  inachPage(init);
 })();

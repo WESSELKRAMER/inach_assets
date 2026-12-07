@@ -3,14 +3,15 @@
    out one by one. Drawn on a canvas over the SVG <img>; the img is shown again
    once the animation is done. */
 !(function () {
-  function init() {
-    var box = document.querySelector(".map_visual");
+  function init(root) {
+    var box = (root || document).querySelector(".map_visual");
     var img = box && box.querySelector(".map_image");
     if (!img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("IntersectionObserver" in window) || !window.fetch) return;
 
     img.style.visibility = "hidden";
     var reveal = function () { img.style.visibility = ""; };
+    var stop = { off: false, fn: null };
 
     fetch(img.currentSrc || img.src)
       .then(function (r) { return r.text(); })
@@ -27,9 +28,13 @@
         var dotR = ((path && +path.getAttribute("stroke-width")) || 5) / 2;
         var g = svg.querySelector("g[fill]");
         var orange = (g && g.getAttribute("fill")) || "#fd622e";
-        setup(box, img, vb, dots, pins, grey, dotR, orange, reveal);
+        if (!stop.off) stop.fn = setup(box, img, vb, dots, pins, grey, dotR, orange, reveal);
       })
       .catch(reveal);
+    return function () {
+      stop.off = true;
+      stop.fn && stop.fn();
+    };
   }
 
   /* The dot path is "M x y h0 m dx dy h0 ..." — every h0 is one dot. */
@@ -124,10 +129,11 @@
     }
 
     size();
-    var t0 = 0, running = false;
+    var t0 = 0, running = false, dead = false;
     function frame(ts) {
       if (!t0) t0 = ts;
       var now = ts - t0;
+      if (dead) return;
       size();
       draw(now);
       if (now < END) requestAnimationFrame(frame);
@@ -147,7 +153,12 @@
       requestAnimationFrame(frame);
     }, { threshold: 0.35, rootMargin: "0px 0px -15% 0px" });
     io.observe(box);
+    return function () {
+      dead = true;
+      io.disconnect();
+      window.removeEventListener("resize", onResize);
+    };
   }
 
-  "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", init) : init();
+  inachPage(init);
 })();

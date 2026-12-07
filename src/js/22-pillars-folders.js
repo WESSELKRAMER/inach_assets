@@ -11,8 +11,9 @@
     if (st.closest('[data-pillars-mode="scroll"]')) return true;
     return /pillars-scroll/.test(getComputedStyle(st).counterReset);
   }
-  function init() {
-    document.querySelectorAll(".pillars_stack").forEach(function (st) {
+  function init(root) {
+    var cleanups = [];
+    (root || document).querySelectorAll(".pillars_stack").forEach(function (st) {
       var maps = [].slice.call(st.querySelectorAll(".pillars_map"));
       function num(m) {
         var r = m.className.match(/is-0(\d)/);
@@ -77,8 +78,12 @@
         });
       });
       open(1);
-      dq.addEventListener("change", function () {
+      function reset() {
         open(1);
+      }
+      dq.addEventListener("change", reset);
+      cleanups.push(function () {
+        dq.removeEventListener("change", reset);
       });
 
       /* Mobile: folders are sticky and pile up; a tab tap scrolls to the
@@ -108,6 +113,9 @@
       }
       window.addEventListener("scroll", covered, { passive: true });
       covered();
+      cleanups.push(function () {
+        window.removeEventListener("scroll", covered);
+      });
 
       /* Scroll variant: the stack pins and the folders open one by one with
          vertical scroll. A tab click then scrolls to that folder's step. */
@@ -124,7 +132,11 @@
           if (!window.gsap || !window.ScrollTrigger) return;
           gsap.registerPlugin(ScrollTrigger);
           st.classList.add("is-scroll-mode");
-          gsap.matchMedia().add("(min-width: 992px)", function () {
+          var mm = gsap.matchMedia();
+          cleanups.push(function () {
+            mm.revert();
+          });
+          mm.add("(min-width: 992px)", function () {
             trig = ScrollTrigger.create({
               trigger: st,
               pin: true,
@@ -149,6 +161,11 @@
         });
       }
     });
+    return function () {
+      cleanups.forEach(function (c) {
+        c();
+      });
+    };
   }
-  document.readyState == "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+  inachPage(init);
 })();

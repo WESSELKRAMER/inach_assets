@@ -1,10 +1,10 @@
-inachGsap(function () {
-  !(function () {
+!(function () {
     function t(t) {
       return t.split(",").map(Number);
     }
-    function e() {
-      document.querySelectorAll("[data-fx]").forEach(function (e) {
+    function e(root) {
+      (root || document).querySelectorAll("[data-fx]").forEach(function (e) {
+        if (e._A) return;
         var a = t(e.dataset.fx),
           n = a[0],
           o = a[1],
@@ -63,6 +63,5 @@ inachGsap(function () {
         opacity: a[5],
       };
     }),
-      "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", e) : e());
-  })();
-});
+      inachPage(e));
+})();

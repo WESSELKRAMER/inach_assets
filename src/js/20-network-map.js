@@ -1,6 +1,6 @@
 !(function () {
-  function e() {
-    var e = document.querySelector(".map_visual"),
+  function e(root) {
+    var e = (root || document).querySelector(".map_visual"),
       t = e && e.querySelector(".map_tooltip");
     if (e && t) {
       var n,
@@ -41,15 +41,22 @@
         t.addEventListener("mouseleave", function () {
           o(250);
         }),
-        document.addEventListener("click", function (e) {
-          t.contains(e.target) || o();
-        }),
-        document.addEventListener("keydown", function (e) {
-          if ("Escape" == e.key && i) {
-            var t = i;
-            (o(), t.focus());
-          }
-        }));
+        document.addEventListener("click", onDocClick),
+        document.addEventListener("keydown", onKey));
+      return function () {
+        clearTimeout(n);
+        document.removeEventListener("click", onDocClick);
+        document.removeEventListener("keydown", onKey);
+      };
+    }
+    function onDocClick(e) {
+      t.contains(e.target) || o();
+    }
+    function onKey(e) {
+      if ("Escape" == e.key && i) {
+        var k = i;
+        (o(), k.focus());
+      }
     }
     function s(s) {
       (clearTimeout(n),
@@ -72,5 +79,5 @@
         }, e || 0)));
     }
   }
-  "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", e) : e();
+  inachPage(e);
 })();

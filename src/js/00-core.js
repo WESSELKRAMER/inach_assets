@@ -1,3 +1,40 @@
+/* Page lifecycle. Modules that work on page content register with
+   inachPage(fn): fn(root) runs once on the first load (root = document) and
+   again after every Barba page swap (root = the new <main> container). It may
+   return a cleanup function, which runs before the next swap. Global parts
+   (nav, footer, Lenis) live outside the container and init only once. */
+(function () {
+  var fns = [],
+    cleanups = [],
+    started = false;
+  function run(fn, root) {
+    try {
+      var c = fn(root);
+      if (typeof c == "function") cleanups.push(c);
+    } catch (e) {
+      console.error("[inach]", e);
+    }
+  }
+  window.inachPage = function (fn) {
+    fns.push(fn);
+    if (started) run(fn, document);
+  };
+  window.inachPageInit = function (root) {
+    started = true;
+    fns.forEach(function (f) {
+      run(f, root || document);
+    });
+  };
+  window.inachPageDestroy = function () {
+    cleanups.splice(0).forEach(function (c) {
+      try {
+        c();
+      } catch (e) {
+        console.error("[inach]", e);
+      }
+    });
+  };
+})();
 /* Runs GSAP-dependent modules once Webflow's GSAP (+ ScrollTrigger, SplitText) is available.
    Modules wrapped in inachGsap() run in order; at window load they run regardless. */
 (function () {
@@ -14,6 +51,7 @@
       }
     });
     queue = null;
+    window.inachPageInit(document);
   }
   window.inachGsap = function (f) {
     done ? f() : queue.push(f);

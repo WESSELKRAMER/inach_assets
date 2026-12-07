@@ -8,8 +8,10 @@
     }
     return "#F5F2EC";
   }
-  function init() {
-    document.querySelectorAll(".logo_anim").forEach(function (s) {
+  function init(root) {
+    (root || document).querySelectorAll(".logo_anim").forEach(function (s) {
+      if (s.dataset.logoInit) return;
+      s.dataset.logoInit = "1";
       s.style.setProperty("--logo-bg", bgOf(s.parentElement));
       var h = s.closest("a") || s.parentElement,
         busy = 0;
@@ -34,5 +36,5 @@
       }
     });
   }
-  document.readyState == "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+  inachPage(init);
 })();

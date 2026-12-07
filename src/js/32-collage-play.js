@@ -1,13 +1,14 @@
-inachGsap(function () {
-  !(function () {
-    function e() {
+!(function () {
+    function e(root) {
+      var obs = [],
+        tls = [];
       if (
         window.gsap &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches &&
         "IntersectionObserver" in window
       ) {
         var e = inachS;
-        document.querySelectorAll("[data-fx]").forEach(function (t) {
+        (root || document).querySelectorAll("[data-fx]").forEach(function (t) {
           var n = t._A;
           if (n && n.length && t.dataset.fxT) {
             for (
@@ -36,19 +37,23 @@ inachGsap(function () {
               }),
                 (i += d));
             }
-            (new IntersectionObserver(
-              function (e) {
-                e[0].isIntersecting && !s && ((s = !0), a.restart());
-              },
-              { rootMargin: "-50% 0px -50% 0px" },
-            ).observe(t),
-              new IntersectionObserver(function (e) {
+            var o1 = new IntersectionObserver(
+                function (e) {
+                  e[0].isIntersecting && !s && ((s = !0), a.restart());
+                },
+                { rootMargin: "-50% 0px -50% 0px" },
+              ),
+              o2 = new IntersectionObserver(function (e) {
                 !e[0].isIntersecting && s && ((s = !1), a.pause(0));
-              }).observe(t));
+              });
+            (o1.observe(t), o2.observe(t), obs.push(o1, o2), tls.push(a));
           }
         });
       }
+      return function () {
+        obs.forEach(function (o) { o.disconnect(); });
+        tls.forEach(function (t) { t.kill(); });
+      };
     }
-    "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", e) : e();
-  })();
-});
+    inachPage(e);
+})();

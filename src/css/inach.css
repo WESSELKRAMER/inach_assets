@@ -923,3 +923,12 @@ html body .w-webflow-badge {
 html {
   scrollbar-gutter: stable;
 }
+
+/* Page transitions (35-barba.js): main gets focus after a swap for screen
+   readers; no visible ring on a non-interactive container. */
+main.main-wrapper:focus {
+  outline: none;
+}
+html.is-transitioning {
+  cursor: progress;
+}

@@ -1,8 +1,8 @@
 /* Hero h1: words rise out of their line one by one with a slight paper-like tilt.
    Letters run the same colour wave as the section headings (faint → accent orange → ink),
    and the closing full stop lands last with a small stamp, settling from orange into ink. */
-inachGsap(function () {
-  var h = document.querySelector(".hero h1");
+inachPage(function (root) {
+  var h = root.querySelector(".hero h1");
   if (!h || !window.SplitText || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var ACCENT = "#fd622e";
@@ -58,5 +58,8 @@ inachGsap(function () {
     }
   }
 
-  document.readyState === "complete" ? play() : window.addEventListener("load", play);
+  document.readyState === "complete" ? play() : window.addEventListener("load", play, { once: true });
+  return function () {
+    window.removeEventListener("load", play);
+  };
 });
