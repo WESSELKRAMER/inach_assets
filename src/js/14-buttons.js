@@ -46,4 +46,14 @@
     });
   }
   inachPage(t);
+  /* Theme switch: re-read each icon square's colour (the class colour
+     changes with dark mode) and move it onto the animated bg span again. */
+  document.addEventListener("inach:theme", function () {
+    document.querySelectorAll(".btn_icon_bg").forEach(function (d) {
+      var e = d.parentElement;
+      e.style.backgroundColor = "";
+      d.style.backgroundColor = getComputedStyle(e).backgroundColor;
+      e.style.backgroundColor = "transparent";
+    });
+  });
 })();
