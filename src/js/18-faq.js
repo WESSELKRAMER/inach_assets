@@ -8,7 +8,7 @@
     var items = (root || document).querySelectorAll("details.hub_faq_item");
     var offs = [];
     items.forEach(function (d) {
-      var q = d.querySelector("summary"), a = d.querySelector(".hub_faq_a"), anim = null;
+      var q = d.querySelector("summary"), a = d.querySelector(".hub_faq_a"), anim = null, fade = null;
       if (!q || !a) return;
       function finish(open) {
         d.open = open;
