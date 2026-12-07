@@ -85,7 +85,7 @@
     data.edges.forEach(function (e) {
       var inter = data.nodes[e.a].c !== data.nodes[e.b].c;
       e.inter = inter;
-      e.el = el("path", { fill: "none", stroke: "#313130", "stroke-width": inter ? 0.9 : 0.7, "stroke-opacity": inter ? 0.32 : 0.45, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": reduce ? 0 : 1 }, gE);
+      e.el = el("path", { fill: "none", stroke: "#313130", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "stroke-opacity": inter ? 0.32 : 0.45, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": reduce ? 0 : 1 }, gE);
     });
     data.nodes.forEach(function (n, i) {
       n.el = el("circle", { r: n.r, fill: COLORS[n.c], stroke: "rgba(23,20,18,.18)", "stroke-width": 1 }, gN);
@@ -153,7 +153,7 @@
       data.edges.forEach(function (e) {
         var on = c < 0 || data.nodes[e.a].c === c || data.nodes[e.b].c === c;
         e.el.style.opacity = c < 0 ? "" : on ? "1" : ".12";
-        e.el.style.strokeWidth = c >= 0 && on ? "1.3" : "";
+        e.el.style.strokeWidth = c >= 0 && on ? "1.6" : "";
       });
       if (reduce) frame(performance.now());
     }
