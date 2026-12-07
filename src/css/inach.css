@@ -999,3 +999,41 @@ html.is-transitioning main.main-wrapper {
 [data-typewriter-marker="done"]{opacity:0;transition:opacity .4s ease}
 @keyframes typewriter-blink{50%{opacity:0}}
 .tw_sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Hub ---------- */
+.hub_feature { transition: background-color .3s ease; }
+.hub_feature:hover { background-color: #e5ddd0; }
+.hub_faq_q::-webkit-details-marker { display: none; }
+.hub_faq_q::after { content: "+"; flex: none; font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform .3s ease; }
+.hub_faq_item[open] > .hub_faq_q::after { transform: rotate(45deg); }
+.hub_faq_q:hover { color: #b8441a; }
+
+/* Report body (CMS rich text) */
+.hub_report_body h2 { margin: 2.5em 0 .6em; font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.hub_report_body h3 { margin: 2em 0 .5em; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+.hub_report_body p, .hub_report_body ul, .hub_report_body ol { margin: 0 0 1.1em; }
+.hub_report_body li { margin-bottom: .4em; }
+.hub_report_body a { color: #b8441a; text-underline-offset: .15em; }
+.hub_report_body blockquote { margin: 2em 0; padding-left: 1.25rem; border-left: 2px solid #fd622e; font-size: 1.3rem; line-height: 1.45; }
+.hub_report_body figure { margin: 2.5em 0; max-width: 100%; }
+.hub_report_body figure img, .hub_report_body svg { display: block; max-width: 100%; height: auto; }
+.hub_report_body figcaption { margin-top: .6em; font-size: .875rem; color: #6b665e; }
+
+/* Textgain charts pasted as HTML embed: map their default palette onto ours */
+.hub_report_body figure.wordcloud, .hub_report_body figure.barchart { display: block !important; font-family: "Helvetica Neue", Arial, sans-serif !important; }
+.hub_report_body :is(.wordcloud, .barchart) svg { font-family: inherit; }
+.hub_report_body :is(.wordcloud, .barchart) [font-family] { font-family: "Helvetica Neue", Arial, sans-serif; }
+.hub_report_body :is(.wordcloud, .barchart) [fill="rgba(0, 38, 76, 1.00)"] { fill: #b8441a; }
+.hub_report_body :is(.wordcloud, .barchart) [stroke="rgba(0, 38, 76, 1.00)"] { stroke: #b8441a; }
+.hub_report_body :is(.wordcloud, .barchart) [fill="rgba(78, 154, 230, 1.00)"] { fill: #fd622e; }
+.hub_report_body :is(.wordcloud, .barchart) [stroke="rgba(78, 154, 230, 1.00)"] { stroke: #fd622e; }
+.hub_report_body :is(.wordcloud, .barchart) [fill="rgba(178, 217, 255, 1.00)"] { fill: #f2c29f; }
+.hub_report_body :is(.wordcloud, .barchart) [stroke="rgba(178, 217, 255, 1.00)"] { stroke: #f2c29f; }
+.hub_report_body :is(.wordcloud, .barchart) :is([fill="rgba(0, 0, 0, 1.00)"], [fill="rgba(0,0,0,1)"]) { fill: #313130; }
+.hub_report_body :is(.wordcloud, .barchart) [stroke="rgba(0, 0, 0, 1.00)"] { stroke: #313130; }
+.hub_report_body :is(.wordcloud, .barchart) [fill="rgba(128, 128, 128, 1.00)"] { fill: #8a857c; }
+.hub_report_body :is(.wordcloud, .barchart) [stroke="rgba(128, 128, 128, 1.00)"] { stroke: #8a857c; }
+.hub_report_body .wordcloud :is(b, [font-weight="bold"]) { fill: #b8441a; }
+@media (max-width: 767px) {
+  .hub_report_body h2 { font-size: 1.45rem; }
+}
