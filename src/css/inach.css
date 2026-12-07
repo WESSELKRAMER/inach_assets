@@ -965,3 +965,6 @@ html.is-loading body::after {
     width: 4.5rem;
   }
 }
+
+/* Desktop language toggle fills the nav pill: equal top/bottom/right inset */
+@media (min-width:992px){.nav_menu>.lang_switch{align-self:stretch;height:auto}}
