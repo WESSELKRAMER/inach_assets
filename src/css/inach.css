@@ -858,3 +858,59 @@ html body .w-webflow-badge {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* Hero on tablet/mobile: the photo runs full width, the paper peeks out
+   behind it, and the memo sits below the photo with a little overlap. */
+@media (max-width: 991px) {
+  .hero .hero_visual {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .hero .hero_stage {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .hero .hero_layer.is-foto {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+  }
+  .hero .hero_layer.is-papier {
+    left: 6%;
+    top: -4%;
+    width: 88%;
+    height: auto;
+  }
+  .hero .hero_layer.is-stralen {
+    left: 1%;
+    top: 44%;
+    width: 20%;
+    z-index: 2;
+  }
+  .hero .hero_layer.is-briefje {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 45%;
+    margin: -3rem 0 0 var(--_layout---container--margin, 1.25rem);
+    z-index: 3;
+  }
+  /* Dropdown chevrons in the full-screen menu, scaled to the larger type. */
+  .nav_menu .nav_chev {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@media (max-width: 479px) {
+  .hero .hero_layer.is-briefje {
+    width: 62%;
+    margin-top: -2.5rem;
+  }
+}
