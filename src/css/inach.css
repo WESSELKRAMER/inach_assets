@@ -1068,3 +1068,27 @@ html.is-transitioning main.main-wrapper {
 .hub_back { display: inline-flex !important; align-items: center; gap: .6em; }
 .hub_back::before { content: ""; width: 14px; height: 14px; flex: none; transform: rotate(-90deg); transition: transform .3s ease; }
 .hub_back:hover::before { transform: rotate(-90deg) translate(-2px, -2px); }
+
+/* Report charts rebuilt from Textgain SVGs (src/js/25-report-charts.js) */
+.hub_report_body figure.has-rchart { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; }
+.hub_report_body figure.has-rchart > div { display: block !important; width: 100% !important; text-align: left !important; }
+.rchart { display: block; width: 100%; margin: 0; }
+.rchart--wordcloud { max-width: 600px; }
+.rchart--barchart { max-width: 680px; }
+.rchart_svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rchart_word { font-family: "Public Sans", sans-serif; font-weight: 500; fill: #313130; cursor: default;
+  opacity: 0; transform: translateY(10px) scale(.92); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1), fill .25s ease; }
+.rchart_word.is-threat { fill: #b8441a; font-weight: 600; }
+.rchart.is-in .rchart_word { opacity: 1; transform: none; }
+.rchart_cloud.is-hovering .rchart_word { opacity: .25; transition-delay: 0s !important; }
+.rchart_cloud.is-hovering .rchart_word.is-active { opacity: 1; fill: #fd622e; }
+.rchart_label, .rchart_tick { font-family: "Martian Mono", monospace; font-size: 10px; letter-spacing: .08em; fill: #313130; }
+.rchart_tick { fill: #8a857c; letter-spacing: .04em; }
+.rchart_grid { stroke: #d6cdbf; stroke-width: 1; }
+.rchart_grid.is-axis { stroke: #313130; }
+.rchart_seg { transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity .25s ease; }
+.rchart.is-in .rchart_seg { transform: scaleX(1); }
+.rchart_bars.is-hovering .rchart_row .rchart_seg { opacity: .3; transition-delay: 0s !important; }
+.rchart_bars.is-hovering .rchart_row.is-active .rchart_seg { opacity: 1; }
+.rchart_legend .rchart_tick { fill: #313130; }
+@media (prefers-reduced-motion: reduce) { .rchart_word, .rchart_seg { transition: none; } }
