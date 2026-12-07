@@ -82,6 +82,79 @@ inachGsap(function () {
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
+  /* Back/forward safety. Registered before barba.init so it runs first.
+     - Clicking back while a transition runs: Barba (preventRunning) ignores
+       it but the URL has already changed, so content and URL would disagree.
+       Do a normal page load of the new URL instead.
+     - Hash-only history steps are not page changes: keep them from Barba. */
+  var lastUrl = location.href;
+  function noHash(u) {
+    return u.split("#")[0];
+  }
+  window.addEventListener("popstate", function (e) {
+    var now = location.href,
+      prev = lastUrl;
+    lastUrl = now;
+    if (noHash(now) === noHash(prev)) {
+      e.stopImmediatePropagation();
+      return;
+    }
+    if (barba.transitions && barba.transitions.isRunning) {
+      e.stopImmediatePropagation();
+      location.reload();
+    }
+  });
+
+  /* Remember the scroll position per URL so back/forward lands where the
+     visitor left that page (links still start at the top). */
+  var SCROLL_KEY = "inach-scroll";
+  function scrollStore() {
+    try {
+      return JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveScroll(url) {
+    try {
+      var s = scrollStore();
+      s[noHash(url)] = window.scrollY;
+      sessionStorage.setItem(SCROLL_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
+  function isHistory(data) {
+    return data.trigger === "back" || data.trigger === "forward" || data.trigger === "popstate";
+  }
+
+  /* Returning from the browser's back/forward cache can leave a page frozen
+     mid-transition. Repair it; reload if it was caught mid-swap. */
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    var root = document.documentElement;
+    if (root.classList.contains("is-transitioning")) {
+      location.reload();
+      return;
+    }
+    var m = document.querySelector(MAIN);
+    m && gsap.set(m, { clearProps: "opacity,visibility,transform" });
+    window.lenis && window.lenis.start();
+  });
+
+  /* If a transition stalls (script error in a hook, hung fetch), finish with
+     a normal page load rather than leaving the visitor on a blank screen. */
+  var guard;
+  barba.hooks.before(function (data) {
+    clearTimeout(guard);
+    var href = data.next && data.next.url && data.next.url.href;
+    guard = setTimeout(function () {
+      if (barba.transitions && barba.transitions.isRunning && href) location.href = href;
+    }, 10000);
+  });
+  barba.hooks.after(function () {
+    clearTimeout(guard);
+    lastUrl = location.href;
+  });
+
   barba.init({
     preventRunning: true,
     timeout: 8000,
@@ -104,6 +177,7 @@ inachGsap(function () {
       {
         name: "fade",
         leave: function (data) {
+          saveScroll(data.current.url.href);
           window.inachCloseMenu && window.inachCloseMenu();
           document.querySelectorAll(".nav_dd.is-open").forEach(function (d) {
             d.classList.remove("is-open");
@@ -132,6 +206,13 @@ inachGsap(function () {
           window.inachPageInit && window.inachPageInit(data.next.container);
           window.ScrollTrigger && ScrollTrigger.refresh();
           window.lenis && window.lenis.resize();
+          if (isHistory(data)) {
+            var y = scrollStore()[noHash(data.next.url.href)];
+            if (y > 0) {
+              window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y);
+              window.ScrollTrigger && ScrollTrigger.update();
+            }
+          }
           return gsap.to(data.next.container, {
             autoAlpha: 1,
             y: 0,
