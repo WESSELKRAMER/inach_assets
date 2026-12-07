@@ -1092,3 +1092,11 @@ html.is-transitioning main.main-wrapper {
 .rchart_bars.is-hovering .rchart_row.is-active .rchart_seg { opacity: 1; }
 .rchart_legend .rchart_tick { fill: #313130; }
 @media (prefers-reduced-motion: reduce) { .rchart_word, .rchart_seg { transition: none; } }
+
+/* Network caption: wider, overlaps the illustration, frosted glass */
+.hub_caption { position: relative; z-index: 1; max-width: 27rem !important; margin-top: -3.5rem !important;
+  background-color: rgba(236, 230, 220, .55) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* Who it's for: 2 x 2 */
+.hub_cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 3.5rem !important; }
+@media (max-width: 767px) { .hub_cards { grid-template-columns: minmax(0, 1fr) !important; row-gap: 2.5rem !important; } }

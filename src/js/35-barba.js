@@ -212,7 +212,16 @@ inachGsap(function () {
     toTop();
     reinitWebflow();
     window.inachPageInit && window.inachPageInit(data.next.container);
-    window.ScrollTrigger && ScrollTrigger.refresh();
+    /* ScrollTrigger caches the scroll position and restores it after a
+       refresh: that cached value still belongs to the old (longer) page and
+       would throw the new page down to its bottom. Forget it and re-pin top. */
+    if (window.ScrollTrigger) {
+      ScrollTrigger.clearScrollMemory && ScrollTrigger.clearScrollMemory("manual");
+      ScrollTrigger.update();
+      ScrollTrigger.refresh();
+      toTop();
+      ScrollTrigger.update();
+    }
     if (window.lenis) {
       window.lenis.resize();
       window.lenis.start();
