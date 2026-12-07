@@ -1,3 +1,9 @@
+/* Font smoothing for all browsers (macOS WebKit/Blink + Firefox). */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
 .logo_anim {
   overflow: visible;
 }
@@ -457,6 +463,9 @@ html.lenis body {
   /* overflow+radius alone leaks transformed children in Safari; clip-path
      keeps the arrow inside the dark square during the swap. */
   clip-path: inset(0 round 0.25rem);
+  /* Safari: force the mask onto its own layer so it clips the animated arrow. */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
 }
 .btn_icon_list,
 .btn_icon_list > span {
