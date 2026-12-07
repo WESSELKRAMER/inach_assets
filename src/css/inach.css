@@ -916,3 +916,14 @@ html body .w-webflow-badge {
     margin-top: -2.5rem;
   }
 }
+
+/* Always reserve the scrollbar's space, so the layout doesn't shift when
+   scrolling is locked (menu open) or during future page transitions.
+   Lenis locks with overflow: clip, which drops the gutter; hidden keeps it. */
+html {
+  scrollbar-gutter: stable;
+}
+html.lenis.lenis-stopped,
+html.is-menu-open {
+  overflow: hidden;
+}
