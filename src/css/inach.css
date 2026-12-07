@@ -572,7 +572,9 @@ html.lenis body {
   /* Webflow gives .nav_logo a fixed width; shrink it with the logo
      (6.5rem svg + 2 x 1rem padding) so the pill hugs the wordmark. */
   width: 8.5rem;
-  padding: 0 1rem;
+  /* The wordmark has extra room below (the speech-bubble tail), so nudge it
+     down a hair: slightly less space at the bottom of the pill. */
+  padding: 0.125rem 1rem 0;
   background-color: #fbf8f3;
 }
 .nav.is-scrolled .nav_logo svg {
@@ -660,3 +662,34 @@ html.lenis body {
 
 /* pillars: the stack clips the back folders, so round its bottom like the bodies */
 .pillars_stack{border-radius:0 0 .5rem .5rem}
+
+/* Pillar tab toggle: stroke as heavy as the CTA arrows (~2px). */
+.pillars_toggle {
+  border-width: 0.125rem;
+}
+.pillars_toggle_h {
+  height: 0.125rem;
+}
+.pillars_toggle_v {
+  width: 0.125rem;
+}
+
+/* Crowd collage label ("Human Rights"): live text on a peach slip that hugs
+   the words, instead of the loosely cropped flattened image. */
+.label_layer {
+  container-type: inline-size;
+}
+.collage_label {
+  display: inline-block;
+  margin: 0;
+  padding: 0.16em 0.3em 0.24em 0.22em;
+  background-color: #f2c29f;
+  color: #171412;
+  font-family: "Concrette S", serif;
+  font-size: 27cqw;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  transform: rotate(-1.5deg);
+  transform-origin: 0 0;
+}
