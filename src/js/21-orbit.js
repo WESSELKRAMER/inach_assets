@@ -52,10 +52,11 @@
         zoom = mobile.matches ? 2.15 : tablet.matches ? 1.55 : 1,
         s = (W / 1440) * zoom,
         rx = 590 * s,
-        ry = rx * (tablet.matches ? 0.42 : 0.56),
+        ry = rx * (tablet.matches ? 0.3 : 0.56),
+        grow = tablet.matches ? 1.3 : 1,
         H;
       if (tablet.matches) {
-        H = Math.round(2 * ry + 230 * s);
+        H = Math.round(2 * ry + 300 * s);
         el.style.height = H + "px";
       } else {
         el.style.height = "";
@@ -68,7 +69,7 @@
       ring.setAttribute("rx", rx);
       ring.setAttribute("ry", ry);
       items.forEach(function (it, i) {
-        it.style.width = (SIZES[i] || 120) * s + "px";
+        it.style.width = (SIZES[i] || 120) * s * grow + "px";
       });
       place();
     }
