@@ -1037,3 +1037,9 @@ html.is-transitioning main.main-wrapper {
 @media (max-width: 767px) {
   .hub_report_body h2 { font-size: 1.45rem; }
 }
+.hub_faq_a p, .hub_faq_a ul { margin: 0 0 .9em; }
+.hub_faq_a > :last-child { margin-bottom: 0; }
+.hub_faq_a ul { padding-left: 1.2em; }
+.hub_faq_a li { margin-bottom: .45em; }
+.hub_faq_a strong { font-weight: 600; }
+.hub_network_img { display: block; width: 100%; height: auto; }
