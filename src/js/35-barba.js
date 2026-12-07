@@ -266,6 +266,7 @@ inachGsap(function () {
             right: 0,
             y: reduce ? 0 : "100vh",
           });
+          window.inachTypewriterPrep && window.inachTypewriterPrep(data.next.container);
           window.lenis && window.lenis.stop();
         },
         enter: function (data) {
