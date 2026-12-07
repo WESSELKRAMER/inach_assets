@@ -1,9 +1,10 @@
-/* Homepage loader: the INACH mark assembles on paper (arcs settle, the three
+/* Page loader: the INACH mark assembles on paper (arcs settle, the three
    bars grow from the middle, colour runs from accent orange into ink), waits
    for the page to load, then the paper lifts away and the hero plays.
 
-   A tiny inline script in the site <head> adds html.is-loading on the
-   homepage before first paint, so a plain paper screen covers the page until
+   A tiny inline script in the site <head> adds html.is-loading before first
+   paint, on any page but only on the first page of a visit (sessionStorage
+   "inach-visited"; ?noloader skips it), so a plain paper screen covers the page until
    this takes over (no flash of content). It also clears itself after 6s as a
    safety net. The hero collage is a Webflow IX3 interaction on a custom
    trigger "inach-hero", emitted below once the loader is done (and on every
