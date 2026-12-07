@@ -7,6 +7,13 @@
         t = document.querySelector(".nav_menu");
       if (e && t) {
         ((t.id = t.id || "nav-menu"), e.setAttribute("aria-controls", t.id));
+        /* Mobile: the Donate button lives at the bottom of the full-screen
+           menu. Clone the header one (CSS hides each in the other context). */
+        var cta = document.querySelector(".nav_inner > a.button");
+        if (cta && !t.querySelector(".nav_menu_cta")) {
+          var c = cta.cloneNode(!0);
+          (c.classList.add("nav_menu_cta"), t.appendChild(c));
+        }
         var n = e.querySelectorAll(".nav_toggle_line");
         (e.addEventListener("click", function (e) {
           (e.preventDefault(), a(!t.classList.contains("is-open")));
@@ -23,6 +30,8 @@
       }
       function a(a) {
         (t.classList.toggle("is-open", a),
+          document.documentElement.classList.toggle("is-menu-open", a),
+          window.lenis && (a ? window.lenis.stop() : window.lenis.start()),
           e.setAttribute("aria-expanded", a ? "true" : "false"),
           e.setAttribute("aria-label", a ? "Close menu" : "Open menu"),
           2 == n.length &&
@@ -60,8 +69,12 @@
   "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", t) : t();
 })(),
   (function () {
-    var e = document.querySelector(".nav");
+    var e = document.querySelector(".nav"),
+      d = matchMedia("(min-width: 992px)");
     if (e) {
+      d.addEventListener("change", function () {
+        d.matches || e.classList.remove("is-hidden");
+      });
       var t = scrollY;
       (addEventListener("scroll", n, { passive: !0 }), n());
     }
@@ -70,7 +83,8 @@
         a = n - t;
       if ((e.classList.toggle("is-scrolled", n > 40), !(Math.abs(a) < 6))) {
         var r = e.querySelector(".nav_dd.is-open,.nav_menu.is-open");
-        (a > 0 && n > 240 && !r && !e.contains(document.activeElement)
+        /* Only hide on scroll on desktop; on mobile the nav stays put. */
+        (a > 0 && n > 240 && !r && !e.contains(document.activeElement) && d.matches
           ? e.classList.add("is-hidden")
           : a < 0 && e.classList.remove("is-hidden"),
           (t = n));

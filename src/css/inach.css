@@ -728,3 +728,93 @@ html.lenis body {
     margin: -2.75rem auto -1.5rem;
   }
 }
+
+/* Mobile nav: full-screen menu with a short reveal, Donate at the bottom,
+   and no hide-on-scroll. */
+.nav_menu_cta {
+  display: none;
+}
+@media (max-width: 991px) {
+  .nav.is-hidden {
+    transform: none;
+  }
+  .nav_inner > a.button {
+    display: none;
+  }
+  .nav_logo,
+  .nav_toggle {
+    position: relative;
+    z-index: 61;
+  }
+  .nav_menu {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 60;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 6.5rem 1.25rem 1.5rem;
+    border-radius: 0;
+    background-color: #fbf8f3;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.55s cubic-bezier(0.625, 0.05, 0, 1),
+      visibility 0s linear 0.55s;
+  }
+  .nav_menu.is-open {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  .nav_menu > .nav_link,
+  .nav_menu > .nav_dd > .nav_dd_toggle {
+    font-size: 1.75rem;
+    padding: 0.625rem 0.875rem;
+  }
+  .nav_menu > * {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  .nav_menu.is-open > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+  }
+  .nav_menu.is-open > :nth-child(1) { transition-delay: 0.15s; }
+  .nav_menu.is-open > :nth-child(2) { transition-delay: 0.2s; }
+  .nav_menu.is-open > :nth-child(3) { transition-delay: 0.25s; }
+  .nav_menu.is-open > :nth-child(4) { transition-delay: 0.3s; }
+  .nav_menu.is-open > :nth-child(5) { transition-delay: 0.35s; }
+  .nav_menu.is-open > :nth-child(6) { transition-delay: 0.4s; }
+  .nav_menu > .lang_switch {
+    align-self: flex-start;
+    margin: 1rem 0 0 0.875rem;
+  }
+  .nav_menu_cta {
+    display: flex;
+    margin-top: auto;
+    justify-content: space-between;
+  }
+  html.is-menu-open,
+  html.is-menu-open body {
+    overflow: hidden;
+  }
+}
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+  .nav_menu,
+  .nav_menu > * {
+    transition: none !important;
+  }
+}
