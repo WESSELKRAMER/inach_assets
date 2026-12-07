@@ -746,11 +746,15 @@ html.lenis body {
     position: relative;
     z-index: 61;
   }
-  .nav_menu {
+  .nav_inner .nav_menu {
     display: flex;
     position: fixed;
     inset: 0;
     top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    margin: 0;
     height: 100vh;
     height: 100dvh;
     z-index: 60;
@@ -768,7 +772,7 @@ html.lenis body {
       clip-path 0.55s cubic-bezier(0.625, 0.05, 0, 1),
       visibility 0s linear 0.55s;
   }
-  .nav_menu.is-open {
+  .nav_inner .nav_menu.is-open {
     visibility: visible;
     clip-path: inset(0);
     transition: clip-path 0.6s cubic-bezier(0.625, 0.05, 0, 1);
