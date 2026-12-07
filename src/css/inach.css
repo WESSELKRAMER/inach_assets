@@ -1118,3 +1118,13 @@ html.is-transitioning main.main-wrapper {
 
 /* Audience cards: hairline like the FAQ instead of a heavy 2px rule */
 .hub_card { border-top: 1px solid rgba(23, 20, 18, .12) !important; }
+
+/* Audience cards: square icon left of label + text (icon chosen by data-icon) */
+.hub_card[data-icon] { display: grid !important; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1.25rem; align-content: start; }
+.hub_card[data-icon] > * { grid-column: 2; }
+.hub_card[data-icon]::before { content: ""; grid-column: 1; grid-row: 1 / span 3; width: 3.5rem; height: 3.5rem; background: #ece6dc center / 1.75rem 1.75rem no-repeat; }
+.hub_card[data-icon="news"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fd622e' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 5h14v14H3zM17 9h4v10h-4M6 9h8M6 12h8M6 15h5'/%3E%3C/svg%3E"); }
+.hub_card[data-icon="townhall"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fd622e' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 9.5L12 4l9 5.5zM3 20h18M6 12.5v5M10 12.5v5M14 12.5v5M18 12.5v5'/%3E%3C/svg%3E"); }
+.hub_card[data-icon="people"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fd622e' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Ccircle cx='8' cy='8.5' r='3'/%3E%3Ccircle cx='16.5' cy='8.5' r='3'/%3E%3Cpath d='M2.5 19.5v-1a5.5 5.5 0 0 1 11 0v1M14.5 14.3a5.5 5.5 0 0 1 7.5 4.7v.5'/%3E%3C/svg%3E"); }
+.hub_card[data-icon="scales"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fd622e' stroke-width='1.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M12 4v15M7.5 20h9M4.5 7h15M4.5 7L2 13h5zM19.5 7L17 13h5zM2 13a2.5 2.5 0 0 0 5 0M17 13a2.5 2.5 0 0 0 5 0'/%3E%3C/svg%3E"); }
+@media (max-width: 479px) { .hub_card[data-icon] { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: 1rem; } .hub_card[data-icon]::before { width: 2.75rem; height: 2.75rem; background-size: 1.4rem 1.4rem; } }
