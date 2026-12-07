@@ -454,6 +454,9 @@ html.lenis body {
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
+  /* overflow+radius alone leaks transformed children in Safari; clip-path
+     keeps the arrow inside the dark square during the swap. */
+  clip-path: inset(0 round 0.25rem);
 }
 .btn_icon_list,
 .btn_icon_list > span {
@@ -466,6 +469,11 @@ html.lenis body {
 .btn_icon_list > span + span {
   transform: translate(-100%, 100%);
 }
+/* Up-arrow buttons (Back to top): the arrow leaves upward and the new one
+   rises from below instead of moving diagonally. */
+.button.is-up .btn_icon_list > span + span {
+  transform: translateY(100%);
+}
 @media (hover: hover) and (pointer: fine) {
   .button:hover .btn_text {
     transform: translateY(-1.5em);
@@ -476,6 +484,9 @@ html.lenis body {
   .button:hover .btn_icon_list {
     transform: translate(100%, -100%);
   }
+  .button.is-up:hover .btn_icon_list {
+    transform: translateY(-100%);
+  }
 }
 .button:focus-visible .btn_text {
   transform: translateY(-1.5em);
@@ -485,6 +496,9 @@ html.lenis body {
 }
 .button:focus-visible .btn_icon_list {
   transform: translate(100%, -100%);
+}
+.button.is-up:focus-visible .btn_icon_list {
+  transform: translateY(-100%);
 }
 [data-arrow]::after {
   content: "";

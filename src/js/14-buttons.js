@@ -3,6 +3,8 @@
     document.querySelectorAll("a.button").forEach(function (t) {
       if (!t.dataset.btn) {
         t.dataset.btn = "1";
+        /* Back to top uses an upward arrow: swap it vertically (CSS .is-up). */
+        if (/back to top/i.test(t.textContent)) t.classList.add("is-up");
         var e = t.querySelector(".button_icon"),
           n = [].filter.call(t.children, function (t) {
             return t !== e && "SPAN" == t.tagName;
