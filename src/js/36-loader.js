@@ -23,7 +23,15 @@
   inachPage(function (scope) {
     if (!scope.querySelector(".hero")) return;
     var dead = false;
+    /* IX3 is only listening once the page has loaded; without the loader
+       (e.g. ?noloader) the promise resolves earlier than that. */
+    function whenLoaded(fn) {
+      document.readyState === "complete" ? fn() : window.addEventListener("load", fn, { once: true });
+    }
     window.inachLoaderDone.then(function () {
+      whenLoaded(emit);
+    });
+    function emit() {
       if (dead) return;
       try {
         var ix = window.Webflow && Webflow.require("ix3");
@@ -32,7 +40,7 @@
       } catch (e) {
         console.error("[inach] hero emit", e);
       }
-    });
+    }
     return function () {
       dead = true;
     };
