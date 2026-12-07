@@ -554,6 +554,8 @@ html.lenis body {
   min-height: 2.75rem;
 }
 .nav_logo {
+  /* 80% of the Webflow size (11.25rem); the scrolled pill keeps 6.5rem. */
+  width: 9rem;
   display: flex;
   align-items: center;
   height: 2.75rem;
