@@ -1,6 +1,15 @@
 (function () {
   var dq = matchMedia("(min-width: 992px)"),
     rm = matchMedia("(prefers-reduced-motion: reduce)");
+  /* Variant switch: ?pillars=scroll|click for quick comparison, otherwise
+     the Webflow component variant "Scroll" sets --pillars-mode: scroll on the
+     stack (or a data-pillars-mode="scroll" attribute anywhere above it). */
+  function isScroll(st) {
+    var q = location.search.match(/[?&]pillars=(scroll|click)/);
+    if (q) return q[1] == "scroll";
+    if (st.closest('[data-pillars-mode="scroll"]')) return true;
+    return getComputedStyle(st).getPropertyValue("--pillars-mode").trim() == "scroll";
+  }
   function init() {
     document.querySelectorAll(".pillars_stack").forEach(function (st) {
       var maps = [].slice.call(st.querySelectorAll(".pillars_map"));
@@ -35,12 +44,12 @@
           if (v) v.style.transition = "transform .3s ease";
         }
         t.addEventListener("click", function () {
-          open(k);
+          go(k);
         });
         t.addEventListener("keydown", function (e) {
           if (e.key == "Enter" || e.key == " ") {
             e.preventDefault();
-            open(k);
+            go(k);
           }
         });
       });
@@ -48,6 +57,45 @@
       dq.addEventListener("change", function () {
         open(1);
       });
+
+      /* Scroll variant: the stack pins and the folders open one by one with
+         vertical scroll. A tab click then scrolls to that folder's step. */
+      var trig = null,
+        cur = 1;
+      function go(k) {
+        if (!trig) return open(k);
+        var y = trig.start + ((k - 1 + 0.5) / maps.length) * (trig.end - trig.start);
+        window.lenis ? window.lenis.scrollTo(y, { duration: 1 }) : window.scrollTo({ top: y, behavior: "smooth" });
+      }
+      if (isScroll(st) && !rm.matches) {
+        inachGsap(function () {
+          if (!window.gsap || !window.ScrollTrigger) return;
+          gsap.registerPlugin(ScrollTrigger);
+          st.classList.add("is-scroll-mode");
+          gsap.matchMedia().add("(min-width: 992px)", function () {
+            trig = ScrollTrigger.create({
+              trigger: st,
+              pin: true,
+              start: function () {
+                return "top top+=" + Math.max(16, (innerHeight - st.offsetHeight) / 2);
+              },
+              end: function () {
+                return "+=" + Math.round(innerHeight * 0.7 * (maps.length - 1));
+              },
+              invalidateOnRefresh: true,
+              onUpdate: function (self) {
+                var n = 1 + Math.min(maps.length - 1, Math.floor(self.progress * maps.length));
+                if (n != cur) open((cur = n));
+              },
+            });
+            return function () {
+              trig = null;
+              cur = 1;
+              open(1);
+            };
+          });
+        });
+      }
     });
   }
   document.readyState == "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
