@@ -1043,3 +1043,10 @@ html.is-transitioning main.main-wrapper {
 .hub_faq_a li { margin-bottom: .45em; }
 .hub_faq_a strong { font-weight: 600; }
 .hub_network_img { display: block; width: 100%; height: auto; }
+
+/* Bot network visual (src/js/24-bot-network.js) */
+.hub_network { position: relative; aspect-ratio: 800 / 780; }
+.hub_network > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hub_network.is-live > img { display: none; }
+.botnet_svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.botnet_nodes circle, .botnet_edges path { transition: opacity .35s ease, stroke-width .35s ease; }
