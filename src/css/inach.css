@@ -1100,3 +1100,7 @@ html.is-transitioning main.main-wrapper {
 /* Who it's for: 2 x 2 */
 .hub_cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; row-gap: 3.5rem !important; }
 @media (max-width: 767px) { .hub_cards { grid-template-columns: minmax(0, 1fr) !important; row-gap: 2.5rem !important; } }
+
+/* Hub: no hard rules between sections; "Who it's for" sits on a subtle tint */
+.hub_section { border-top: 0 !important; }
+#who-its-for.hub_section { background-color: #ece6dc !important; }

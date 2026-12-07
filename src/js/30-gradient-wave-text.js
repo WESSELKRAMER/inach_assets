@@ -29,6 +29,33 @@ inachPage(function (root) {
               else aC.delete(c);
             });
           };
+          const wave = () => {
+            const n = Math.round(pr.value * chars.length);
+            chars.forEach((c, i) => {
+              if (i < n && !aC.has(c)) {
+                aC.add(c);
+                gsap.killTweensOf(c);
+                gsap
+                  .timeline()
+                  .to(c, { color: cW, duration: wD * 0.3, ease: "power2.out" })
+                  .to(c, { color: cE, duration: wD * 0.7, ease: "power2.in" });
+              }
+            });
+          };
+          /* data-gradient-wave-load: play once on page load instead of on scroll
+             (for headings that are already in view, like a page H1). */
+          if (h.hasAttribute("data-gradient-wave-load")) {
+            return gsap.context(() => {
+              gsap.set(chars, { color: cS });
+              gsap.to(pr, {
+                value: 1,
+                ease: "none",
+                delay: parseFloat(h.getAttribute("data-gradient-wave-load")) || 0.3,
+                duration: Math.min(Math.max(chars.length * 0.028, 0.9), 2),
+                onUpdate: wave,
+              });
+            }, h);
+          }
           const ctx = gsap.context(() => {
             gsap.set(chars, { color: cS });
             gsap.to(pr, {
