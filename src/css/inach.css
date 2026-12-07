@@ -1104,3 +1104,6 @@ html.is-transitioning main.main-wrapper {
 /* Hub: no hard rules between sections; "Who it's for" sits on a subtle tint */
 .hub_section { border-top: 0 !important; }
 #who-its-for.hub_section { background-color: #ece6dc !important; }
+/* Caption: pulled further up into the network and nudged left into the gutter */
+.hub_caption { margin-top: -8rem !important; margin-left: -2.5rem !important; }
+@media (max-width: 991px) { .hub_caption { margin-top: -4rem !important; margin-left: 0 !important; } }
