@@ -13,16 +13,20 @@ inachPage(function (root) {
     return;
   }
   gsap.registerPlugin(ScrollTrigger, SplitText);
-  const splits = [];
+  const splits = [], offs = [];
+  /* Dark mode: the default ink start colour flips to paper. */
+  const dark = () => document.documentElement.classList.contains("is-dark");
+  const startColor = (a) => (dark() && /23,\s*20,\s*18/.test(a) ? a.replace(/23,\s*20,\s*18/, "245, 242, 236") : a);
   function initGradientWaveText() {
     root.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
       const sS = h.getAttribute("data-gradient-wave-scroll-start") || "top 90%";
       const sE = h.getAttribute("data-gradient-wave-scroll-end") || "center 40%";
-      const cS = h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
+      const cA = h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
+      let cS = startColor(cA);
       const cW = h.getAttribute("data-gradient-wave-color-wave") || "#F84131";
       const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;
       const sV = parseFloat(h.getAttribute("data-gradient-wave-scrub")) || 0.1;
-      const cE = getComputedStyle(h).color;
+      let cE = getComputedStyle(h).color;
       const sp = new SplitText(h, {
         type: "words,chars",
         autoSplit: true,
@@ -31,6 +35,18 @@ inachPage(function (root) {
           const aC = new Set();
           const pr = { value: 0 };
           let rdy = false;
+          /* Theme switch: retint chars already played (text colour) and
+             those still waiting (start colour). */
+          const onTheme = () => {
+            cE = getComputedStyle(h).color;
+            cS = startColor(cA);
+            chars.forEach((c) => {
+              gsap.killTweensOf(c);
+              gsap.to(c, { color: aC.has(c) ? cE : cS, duration: 0.4, ease: "power1.out" });
+            });
+          };
+          document.addEventListener("inach:theme", onTheme);
+          offs.push(() => document.removeEventListener("inach:theme", onTheme));
           const sync = () => {
             const n = Math.round(pr.value * chars.length);
             chars.forEach((c, i) => {
@@ -116,5 +132,8 @@ inachPage(function (root) {
     });
   }
   initGradientWaveText();
-  return () => splits.forEach((sp) => sp.revert());
+  return () => {
+    offs.forEach((f) => f());
+    splits.forEach((sp) => sp.revert());
+  };
 });
