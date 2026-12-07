@@ -1,6 +1,6 @@
 /* Page transitions with Barba. Only <main class="main-wrapper"> is swapped;
-   nav and footer (with the newsletter form) stay in place. The content fades
-   out and lifts a little, the new page fades in from just below.
+   nav and footer (with the newsletter form) stay in place. Transition: side
+   by side in 3D (see runSideBySide); the footer is hidden while it runs.
 
    Webflow pages need no extra attributes: the wrapper and container are
    tagged here, both on this page and on every page Barba fetches. After each
@@ -156,6 +156,118 @@ inachGsap(function () {
     lastUrl = location.href;
   });
 
+  /* ---- Side-by-side transition ---- */
+  var sideDone = Promise.resolve();
+  var EASE = "power3.inOut";
+  if (window.CustomEase) {
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create("osmo", "0.625, 0.05, 0, 1");
+    EASE = "osmo";
+  }
+
+  function runSideBySide(current, next) {
+    var parent = current.parentElement || document.body;
+    var scrollY = window.scrollY || 0;
+
+    /* Wrap the current page so it can move without breaking its layout,
+       and keep it visually frozen at the scroll position it was left at. */
+    var wrapper = document.createElement("div");
+    wrapper.className = "page-transition__wrapper";
+    parent.insertBefore(wrapper, current);
+    wrapper.appendChild(current);
+    window.lenis ? window.lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0);
+
+    gsap.set(parent, { perspective: "100vw", transformStyle: "preserve-3d", overflow: "clip" });
+    gsap.set(wrapper, {
+      position: "fixed",
+      top: 0,
+      left: 0,
+      right: 0,
+      width: "100%",
+      height: "100vh",
+      overflow: "clip",
+      zIndex: 2,
+      transformStyle: "preserve-3d",
+      willChange: "transform",
+      clipPath: "rect(0% 100% 100% 0% round 0em)",
+    });
+    gsap.set(current, {
+      position: "absolute",
+      top: -scrollY,
+      left: 0,
+      width: "100%",
+      willChange: "transform, opacity",
+      backfaceVisibility: "hidden",
+    });
+    gsap.set(next, {
+      position: "fixed",
+      top: 0,
+      left: 0,
+      right: 0,
+      width: "100%",
+      height: "100vh",
+      overflow: "clip",
+      zIndex: 1,
+      transformStyle: "preserve-3d",
+      willChange: "transform, opacity",
+      backfaceVisibility: "hidden",
+      xPercent: reduce ? 0 : 175,
+      z: reduce ? 0 : "-100vw",
+      autoAlpha: 1,
+      clipPath: reduce ? "none" : "rect(0% 100% 100% 0% round 1.5em)",
+    });
+
+    return new Promise(function (resolve) {
+      function finish() {
+        /* Unwrap and drop the old page (Barba skips it once it is gone). */
+        wrapper.remove();
+        gsap.set(parent, { clearProps: "perspective,transformStyle,overflow" });
+        gsap.set(next, {
+          clearProps:
+            "position,top,left,right,inset,width,height,overflow,zIndex,transformStyle,willChange,backfaceVisibility,transform,clipPath,opacity,visibility",
+        });
+        resolve();
+      }
+      if (reduce) {
+        gsap.set(wrapper, { autoAlpha: 0 });
+        finish();
+        return;
+      }
+      gsap
+        .timeline({ defaults: { ease: EASE }, onComplete: finish })
+        .to(wrapper, { z: "-100vw", duration: 0.9, clipPath: "rect(0% 100% 100% 0% round 1.5em)" }, 0)
+        .to(wrapper, { xPercent: -175, duration: 1, overwrite: "auto" }, 0.25)
+        .to(next, { xPercent: 0, duration: 1, overwrite: "auto" }, "<")
+        .to(next, { z: 0, duration: 0.9, overwrite: "auto", clipPath: "rect(0% 100% 100% 0% round 0em)" }, ">-=0.4");
+    });
+  }
+
+  /* The new page is in place: tear down the old page's modules, then start
+     Webflow and our modules on the new content. */
+  function settleNext(data) {
+    window.inachPageDestroy && window.inachPageDestroy();
+    if (window.ScrollTrigger)
+      ScrollTrigger.getAll().forEach(function (t) {
+        t.kill();
+      });
+    syncHtmlAttrs(data.next.html);
+    toTop();
+    reinitWebflow();
+    window.inachPageInit && window.inachPageInit(data.next.container);
+    window.ScrollTrigger && ScrollTrigger.refresh();
+    if (window.lenis) {
+      window.lenis.resize();
+      window.lenis.start();
+    }
+    if (isHistory(data)) {
+      var y = scrollStore()[noHash(data.next.url.href)];
+      if (y > 0) {
+        window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y);
+        window.ScrollTrigger && ScrollTrigger.update();
+      }
+    }
+  }
+
   barba.init({
     preventRunning: true,
     timeout: 8000,
@@ -176,7 +288,14 @@ inachGsap(function () {
     },
     transitions: [
       {
-        name: "fade",
+        /* Side by side (after Osmo's "Side by Side Page Transition"): both
+           pages are visible at once in 3D space. The current page is pushed
+           back and slides off to the left while the new page slides in from
+           the right and comes forward; both get rounded corners in motion.
+           Barba adds the next container first (sync), the leave timeline
+           drives everything, and enter simply waits for it. */
+        name: "side-by-side",
+        sync: true,
         leave: function (data) {
           saveScroll(data.current.url.href);
           window.inachCloseMenu && window.inachCloseMenu();
@@ -184,43 +303,16 @@ inachGsap(function () {
             d.classList.remove("is-open");
           });
           document.documentElement.classList.add("is-transitioning");
-          return gsap.to(data.current.container, {
-            autoAlpha: 0,
-            y: -10,
-            duration: reduce ? 0 : 0.35,
-            ease: "power2.in",
-          });
+          window.lenis && window.lenis.stop();
+          var done = runSideBySide(data.current.container, data.next.container);
+          sideDone = done;
+          return done;
         },
-        beforeEnter: function (data) {
-          /* Tear down the old page: our modules, then any leftover triggers. */
-          window.inachPageDestroy && window.inachPageDestroy();
-          if (window.ScrollTrigger)
-            ScrollTrigger.getAll().forEach(function (t) {
-              t.kill();
-            });
-          syncHtmlAttrs(data.next.html);
-          gsap.set(data.next.container, { autoAlpha: 0, y: reduce ? 0 : 14 });
-          toTop();
+        enter: function () {
+          return sideDone;
         },
-        enter: function (data) {
-          reinitWebflow();
-          window.inachPageInit && window.inachPageInit(data.next.container);
-          window.ScrollTrigger && ScrollTrigger.refresh();
-          window.lenis && window.lenis.resize();
-          if (isHistory(data)) {
-            var y = scrollStore()[noHash(data.next.url.href)];
-            if (y > 0) {
-              window.lenis ? window.lenis.scrollTo(y, { immediate: true, force: true }) : window.scrollTo(0, y);
-              window.ScrollTrigger && ScrollTrigger.update();
-            }
-          }
-          return gsap.to(data.next.container, {
-            autoAlpha: 1,
-            y: 0,
-            duration: reduce ? 0 : 0.55,
-            ease: "power2.out",
-            clearProps: "opacity,visibility,transform",
-          });
+        afterEnter: function (data) {
+          settleNext(data);
         },
         after: function () {
           document.documentElement.classList.remove("is-transitioning");

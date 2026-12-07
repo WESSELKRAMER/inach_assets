@@ -970,3 +970,17 @@ html.is-loading body::after {
 
 /* Desktop language toggle fills the nav pill: equal top/bottom/right inset */
 @media (min-width:992px){.nav_menu>.lang_switch{align-self:stretch;height:auto}}
+
+/* Side-by-side page transition: dark stage behind the two pages, opaque
+   paper pages, footer out of the way while both pages are fixed. */
+html.is-transitioning,
+html.is-transitioning body,
+html.is-transitioning .page-wrapper {
+  background-color: #171412;
+}
+html.is-transitioning main.main-wrapper {
+  background-color: #f5f2ec;
+}
+html.is-transitioning .page-wrapper > .footer {
+  visibility: hidden;
+}
