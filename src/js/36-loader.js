@@ -55,7 +55,7 @@
   window.scrollTo(0, 0);
 
   var t0 = performance.now(),
-    MIN = reduce ? 400 : 1500,
+    MIN = reduce ? 400 : 1250,
     MAX = 3500;
   var loaded = new Promise(function (r) {
     document.readyState === "complete" ? r() : window.addEventListener("load", r, { once: true });
@@ -87,7 +87,7 @@
           keyframes: [{ fill: "#b8441a", duration: 0.25 }, { fill: "#171412", duration: 0.45 }],
           ease: "power1.inOut",
           stagger: { each: 0.06, from: "center" },
-        }, 0.35);
+        }, 0.3);
     } else if (g) {
       g.set(svg, { autoAlpha: 1 });
     }
