@@ -177,7 +177,13 @@ inachGsap(function () {
     wrapper.appendChild(current);
     window.lenis ? window.lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0);
 
-    gsap.set(parent, { perspective: "100vw", transformStyle: "preserve-3d", overflow: "clip" });
+    /* Vanishing point in the middle of the screen, not of the (tall) wrapper. */
+    gsap.set(parent, {
+      perspective: "100vw",
+      perspectiveOrigin: "50% " + window.innerHeight / 2 + "px",
+      transformStyle: "preserve-3d",
+      overflow: "clip",
+    });
     gsap.set(wrapper, {
       position: "fixed",
       top: 0,
@@ -221,7 +227,7 @@ inachGsap(function () {
       function finish() {
         /* Unwrap and drop the old page (Barba skips it once it is gone). */
         wrapper.remove();
-        gsap.set(parent, { clearProps: "perspective,transformStyle,overflow" });
+        gsap.set(parent, { clearProps: "perspective,perspectiveOrigin,transformStyle,overflow" });
         gsap.set(next, {
           clearProps:
             "position,top,left,right,inset,width,height,overflow,zIndex,transformStyle,willChange,backfaceVisibility,transform,clipPath,opacity,visibility",

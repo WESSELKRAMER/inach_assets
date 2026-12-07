@@ -984,3 +984,8 @@ html.is-transitioning main.main-wrapper {
 html.is-transitioning .page-wrapper > .footer {
   visibility: hidden;
 }
+/* Nav logo stays readable on the dark stage. */
+html.is-transitioning .nav:not(.is-scrolled) .nav_logo {
+  color: #f5f2ec;
+  --logo-bg: #171412;
+}
