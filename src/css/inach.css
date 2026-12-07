@@ -994,7 +994,7 @@ html.is-transitioning main.main-wrapper {
 }
 
 /* Typewriter on section labels (16-typewriter.js, Osmo Typewriter Effect). */
-[data-typewriter-marker]{display:inline-block;width:.0625em;height:.825em;margin-left:.0625em;background-color:currentColor;vertical-align:-.05em}
+[data-typewriter-marker]{display:inline-block;width:.0625em;height:.825em;margin-left:.0625em;background-color:#fd622e;vertical-align:-.05em}
 [data-typewriter-marker="blink"]{animation:typewriter-blink 1s steps(1) infinite}
 [data-typewriter-marker="done"]{opacity:0;transition:opacity .4s ease}
 @keyframes typewriter-blink{50%{opacity:0}}
@@ -1108,3 +1108,11 @@ html.is-transitioning main.main-wrapper {
 .hub_caption { margin-top: -8rem !important; margin-left: -2.5rem !important; }
 @media (max-width: 991px) { .hub_caption { margin-top: -4rem !important; margin-left: 0 !important; } }
 .hub_caption { display: block !important; width: fit-content; }
+
+/* "Who it's for": footer paper colour with the same folder tab */
+#who-its-for.hub_section { position: relative; margin-top: 48px; background-color: #fbf8f3 !important; }
+#who-its-for > .footer_tab { position: absolute; top: -48px; left: 0; }
+
+/* Back link: CTA arrow lying flat, pointing left */
+.hub_back::before { transform: rotate(-135deg); }
+.hub_back:hover::before { transform: translateX(-3px) rotate(-135deg); }
