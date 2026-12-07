@@ -1148,5 +1148,5 @@ html.is-transitioning main.main-wrapper {
 
 /* Load-played wave headings (e.g. Hub H1) stay hidden until the wave is set up,
    so after a Barba transition the ink text doesn't flash first. Fallback: show after 4s. */
-[data-gradient-wave-load]:not(.is-wave-ready) { opacity: 0; animation: inach-wave-fallback 0s linear 4s forwards; }
+:is([data-gradient-wave-load], main h1:not(.hero h1):not([data-wave-off])):not(.is-wave-ready) { opacity: 0; animation: inach-wave-fallback 0s linear 4s forwards; }
 @keyframes inach-wave-fallback { to { opacity: 1; } }

@@ -1,4 +1,13 @@
 inachPage(function (root) {
+  /* Every page H1 plays the wave on load by default (the homepage hero H1 has
+     its own animation in 34-hero-title.js). Opt out with data-wave-off. */
+  root.querySelectorAll("h1").forEach((h) => {
+    if (h.closest(".hero") || h.hasAttribute("data-wave-off") || h.hasAttribute("data-gradient-wave-text")) return;
+    h.setAttribute("data-gradient-wave-text", "");
+    h.setAttribute("data-gradient-wave-load", "0.3");
+    h.setAttribute("data-gradient-wave-color-wave", "#fd622e");
+    h.setAttribute("data-gradient-wave-color-start", "rgba(23, 20, 18, 0.15)");
+  });
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) {
     root.querySelectorAll("[data-gradient-wave-load]").forEach((h) => h.classList.add("is-wave-ready"));
     return;
