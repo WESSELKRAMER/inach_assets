@@ -1,5 +1,8 @@
 inachPage(function (root) {
-  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) {
+    root.querySelectorAll("[data-gradient-wave-load]").forEach((h) => h.classList.add("is-wave-ready"));
+    return;
+  }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const splits = [];
   function initGradientWaveText() {
@@ -47,6 +50,7 @@ inachPage(function (root) {
           if (h.hasAttribute("data-gradient-wave-load")) {
             return gsap.context(() => {
               gsap.set(chars, { color: cS });
+              h.classList.add("is-wave-ready");
               gsap.to(pr, {
                 value: 1,
                 ease: "none",
