@@ -3,6 +3,18 @@
    again after every Barba page swap (root = the new <main> container). It may
    return a cleanup function, which runs before the next swap. Global parts
    (nav, footer, Lenis) live outside the container and init only once. */
+/* Resolves when the homepage loader has cleared (or right away when there
+   is no loader); hero animations wait for it. */
+(function () {
+  var r;
+  window.inachLoaderDone = new Promise(function (x) {
+    r = x;
+  });
+  window.inachLoaderResolve = function () {
+    window.__inachLoaderDone = true;
+    r();
+  };
+})();
 (function () {
   var fns = [],
     cleanups = [],

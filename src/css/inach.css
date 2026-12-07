@@ -932,3 +932,36 @@ main.main-wrapper:focus {
 html.is-transitioning {
   cursor: progress;
 }
+
+/* Homepage loader (36-loader.js). html.is-loading is set by an inline script
+   in the site <head> so the paper covers the page before first paint. */
+html.is-loading body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #f5f2ec;
+}
+.page_loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f2ec;
+}
+.page_loader_mark {
+  width: 3.75rem;
+  height: auto;
+  overflow: visible;
+  visibility: hidden;
+}
+.page_loader_mark path {
+  fill: #171412;
+}
+@media (min-width: 992px) {
+  .page_loader_mark {
+    width: 4.5rem;
+  }
+}

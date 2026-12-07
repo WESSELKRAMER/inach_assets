@@ -58,8 +58,15 @@ inachPage(function (root) {
     }
   }
 
-  document.readyState === "complete" ? play() : window.addEventListener("load", play, { once: true });
+  /* Wait for the homepage loader (if any) and for fonts/images. */
+  var dead = false;
+  function start() {
+    if (dead) return;
+    document.readyState === "complete" ? play() : window.addEventListener("load", play, { once: true });
+  }
+  window.inachLoaderDone.then(start);
   return function () {
+    dead = true;
     window.removeEventListener("load", play);
   };
 });
