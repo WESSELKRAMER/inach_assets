@@ -1295,3 +1295,70 @@ h1, h2, h3, h4, h5, h6, [class*="heading-"] { text-wrap: balance; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
   background-color: inherit; pointer-events: none;
 }
+
+
+/* Hub sheets as DOM (sharp at any size) instead of PNGs. Geometry from the
+   Figma "Hub drawer" (1144 x 388 visible): every size is in drawer units
+   (--u = 1/1144 of the drawer width), so the cards scale exactly like the
+   old images did. The outer .hub_sheet keeps the old box (the rotated
+   bounding box) and hover lift; the paper inside carries the base tilt. */
+.hub_sheets { --u: calc(100cqw / 1144); }
+img.hub_sheet { display: none; }
+div.hub_sheet { pointer-events: auto; }
+.hub_sheet.is-report { aspect-ratio: 546 / 874; }
+.hub_sheet.is-speaker { aspect-ratio: 526 / 862; }
+.hub_sheet.is-monitoring { aspect-ratio: 518 / 860; }
+.hub_sheet.is-figures { aspect-ratio: 548 / 874; }
+.hub_sheet_paper {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(244 * var(--u)); height: calc(420 * var(--u)); box-sizing: border-box;
+  padding: calc(22 * var(--u)); overflow: hidden;
+  background-color: #fff; border: 1px solid #efe6d7; border-radius: calc(3 * var(--u));
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+}
+.hub_sheet.is-report { --tilt: -4deg; }
+.hub_sheet.is-speaker { --tilt: 2.5deg; }
+.hub_sheet.is-monitoring { --tilt: -2deg; }
+.hub_sheet.is-figures { --tilt: 4deg; }
+.hub_sheet.is-figures .hub_sheet_paper { background-color: #f8f8a2; }
+.hub_sheet_label {
+  margin: 0; color: #6b625b; font-family: "Martian Mono", monospace;
+  font-size: calc(11 * var(--u)); line-height: 1.4; letter-spacing: 0; font-weight: 400;
+}
+.hub_sheet_title {
+  margin: calc(8.6 * var(--u)) 0 0; width: calc(200 * var(--u)); color: #171412;
+  font-family: "Public Sans", sans-serif; font-weight: 500;
+  font-size: calc(20 * var(--u)); line-height: 1.22; letter-spacing: 0; text-wrap: wrap;
+}
+.hub_sheet_dots {
+  position: absolute; left: calc(26 * var(--u)); top: calc(122 * var(--u));
+  width: calc(182.2 * var(--u)); height: calc(124.12 * var(--u));
+  transform: rotate(-4deg); transform-origin: 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 182.2 124.12' fill='%23e0a17a'%3E%3Ccircle cx='1.1' cy='2.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='2.06' r='1.1'/%3E%3Ccircle cx='31.1' cy='2.06' r='1.1'/%3E%3Ccircle cx='46.1' cy='2.06' r='1.26'/%3E%3Ccircle cx='61.1' cy='2.06' r='1.69'/%3E%3Ccircle cx='76.1' cy='2.06' r='1.96'/%3E%3Ccircle cx='91.1' cy='2.06' r='2.06'/%3E%3Ccircle cx='106.1' cy='2.06' r='1.96'/%3E%3Ccircle cx='121.1' cy='2.06' r='1.69'/%3E%3Ccircle cx='136.1' cy='2.06' r='1.26'/%3E%3Ccircle cx='151.1' cy='2.06' r='1.1'/%3E%3Ccircle cx='166.1' cy='2.06' r='1.1'/%3E%3Ccircle cx='181.1' cy='2.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='17.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='17.06' r='1.1'/%3E%3Ccircle cx='31.1' cy='17.06' r='1.45'/%3E%3Ccircle cx='46.1' cy='17.06' r='2.09'/%3E%3Ccircle cx='61.1' cy='17.06' r='2.61'/%3E%3Ccircle cx='76.1' cy='17.06' r='2.97'/%3E%3Ccircle cx='91.1' cy='17.06' r='3.1'/%3E%3Ccircle cx='106.1' cy='17.06' r='2.97'/%3E%3Ccircle cx='121.1' cy='17.06' r='2.61'/%3E%3Ccircle cx='136.1' cy='17.06' r='2.09'/%3E%3Ccircle cx='151.1' cy='17.06' r='1.45'/%3E%3Ccircle cx='166.1' cy='17.06' r='1.1'/%3E%3Ccircle cx='181.1' cy='17.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='32.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='32.06' r='1.25'/%3E%3Ccircle cx='31.1' cy='32.06' r='2.05'/%3E%3Ccircle cx='46.1' cy='32.06' r='2.8'/%3E%3Ccircle cx='61.1' cy='32.06' r='3.46'/%3E%3Ccircle cx='76.1' cy='32.06' r='3.94'/%3E%3Ccircle cx='91.1' cy='32.06' r='4.13'/%3E%3Ccircle cx='106.1' cy='32.06' r='3.94'/%3E%3Ccircle cx='121.1' cy='32.06' r='3.46'/%3E%3Ccircle cx='136.1' cy='32.06' r='2.8'/%3E%3Ccircle cx='151.1' cy='32.06' r='2.05'/%3E%3Ccircle cx='166.1' cy='32.06' r='1.25'/%3E%3Ccircle cx='181.1' cy='32.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='47.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='47.06' r='1.58'/%3E%3Ccircle cx='31.1' cy='47.06' r='2.45'/%3E%3Ccircle cx='46.1' cy='47.06' r='3.31'/%3E%3Ccircle cx='61.1' cy='47.06' r='4.12'/%3E%3Ccircle cx='76.1' cy='47.06' r='4.83'/%3E%3Ccircle cx='91.1' cy='47.06' r='5.16'/%3E%3Ccircle cx='106.1' cy='47.06' r='4.83'/%3E%3Ccircle cx='121.1' cy='47.06' r='4.12'/%3E%3Ccircle cx='136.1' cy='47.06' r='3.31'/%3E%3Ccircle cx='151.1' cy='47.06' r='2.45'/%3E%3Ccircle cx='166.1' cy='47.06' r='1.58'/%3E%3Ccircle cx='181.1' cy='47.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='62.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='62.06' r='1.7'/%3E%3Ccircle cx='31.1' cy='62.06' r='2.6'/%3E%3Ccircle cx='46.1' cy='62.06' r='3.5'/%3E%3Ccircle cx='61.1' cy='62.06' r='4.4'/%3E%3Ccircle cx='76.1' cy='62.06' r='5.3'/%3E%3Ccircle cx='91.1' cy='62.06' r='6.2'/%3E%3Ccircle cx='106.1' cy='62.06' r='5.3'/%3E%3Ccircle cx='121.1' cy='62.06' r='4.4'/%3E%3Ccircle cx='136.1' cy='62.06' r='3.5'/%3E%3Ccircle cx='151.1' cy='62.06' r='2.6'/%3E%3Ccircle cx='166.1' cy='62.06' r='1.7'/%3E%3Ccircle cx='181.1' cy='62.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='77.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='77.06' r='1.58'/%3E%3Ccircle cx='31.1' cy='77.06' r='2.45'/%3E%3Ccircle cx='46.1' cy='77.06' r='3.31'/%3E%3Ccircle cx='61.1' cy='77.06' r='4.12'/%3E%3Ccircle cx='76.1' cy='77.06' r='4.83'/%3E%3Ccircle cx='91.1' cy='77.06' r='5.17'/%3E%3Ccircle cx='106.1' cy='77.06' r='4.83'/%3E%3Ccircle cx='121.1' cy='77.06' r='4.12'/%3E%3Ccircle cx='136.1' cy='77.06' r='3.31'/%3E%3Ccircle cx='151.1' cy='77.06' r='2.45'/%3E%3Ccircle cx='166.1' cy='77.06' r='1.58'/%3E%3Ccircle cx='181.1' cy='77.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='92.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='92.06' r='1.25'/%3E%3Ccircle cx='31.1' cy='92.06' r='2.05'/%3E%3Ccircle cx='46.1' cy='92.06' r='2.8'/%3E%3Ccircle cx='61.1' cy='92.06' r='3.46'/%3E%3Ccircle cx='76.1' cy='92.06' r='3.94'/%3E%3Ccircle cx='91.1' cy='92.06' r='4.13'/%3E%3Ccircle cx='106.1' cy='92.06' r='3.94'/%3E%3Ccircle cx='121.1' cy='92.06' r='3.46'/%3E%3Ccircle cx='136.1' cy='92.06' r='2.8'/%3E%3Ccircle cx='151.1' cy='92.06' r='2.05'/%3E%3Ccircle cx='166.1' cy='92.06' r='1.25'/%3E%3Ccircle cx='181.1' cy='92.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='107.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='107.06' r='1.1'/%3E%3Ccircle cx='31.1' cy='107.06' r='1.45'/%3E%3Ccircle cx='46.1' cy='107.06' r='2.09'/%3E%3Ccircle cx='61.1' cy='107.06' r='2.61'/%3E%3Ccircle cx='76.1' cy='107.06' r='2.97'/%3E%3Ccircle cx='91.1' cy='107.06' r='3.1'/%3E%3Ccircle cx='106.1' cy='107.06' r='2.97'/%3E%3Ccircle cx='121.1' cy='107.06' r='2.61'/%3E%3Ccircle cx='136.1' cy='107.06' r='2.09'/%3E%3Ccircle cx='151.1' cy='107.06' r='1.45'/%3E%3Ccircle cx='166.1' cy='107.06' r='1.1'/%3E%3Ccircle cx='181.1' cy='107.06' r='1.1'/%3E%3Ccircle cx='1.1' cy='122.06' r='1.1'/%3E%3Ccircle cx='16.1' cy='122.06' r='1.1'/%3E%3Ccircle cx='31.1' cy='122.06' r='1.1'/%3E%3Ccircle cx='46.1' cy='122.06' r='1.26'/%3E%3Ccircle cx='61.1' cy='122.06' r='1.69'/%3E%3Ccircle cx='76.1' cy='122.06' r='1.96'/%3E%3Ccircle cx='91.1' cy='122.06' r='2.06'/%3E%3Ccircle cx='106.1' cy='122.06' r='1.96'/%3E%3Ccircle cx='121.1' cy='122.06' r='1.69'/%3E%3Ccircle cx='136.1' cy='122.06' r='1.26'/%3E%3Ccircle cx='151.1' cy='122.06' r='1.1'/%3E%3Ccircle cx='166.1' cy='122.06' r='1.1'/%3E%3Ccircle cx='181.1' cy='122.06' r='1.1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hub_sheet_photo {
+  position: absolute; left: calc(14 * var(--u)); top: calc(14 * var(--u));
+  width: calc(216 * var(--u)); height: calc(264 * var(--u)); max-width: none; object-fit: cover;
+}
+.hub_sheet.is-speaker .hub_sheet_label { position: absolute; left: calc(14 * var(--u)); top: calc(292 * var(--u)); }
+.hub_sheet_lines {
+  position: absolute; left: calc(22 * var(--u)); top: calc(142 * var(--u)); width: calc(200 * var(--u)); height: calc(130 * var(--u));
+  background:
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(0 * var(--u)) / calc(196 * var(--u)) calc(4 * var(--u)) no-repeat,
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(18 * var(--u)) / calc(180 * var(--u)) calc(4 * var(--u)) no-repeat,
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(36 * var(--u)) / calc(200 * var(--u)) calc(4 * var(--u)) no-repeat,
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(54 * var(--u)) / calc(150 * var(--u)) calc(4 * var(--u)) no-repeat,
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(90 * var(--u)) / calc(192 * var(--u)) calc(4 * var(--u)) no-repeat,
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(108 * var(--u)) / calc(176 * var(--u)) calc(4 * var(--u)) no-repeat,
+    linear-gradient(#efe6d7, #efe6d7) 0 calc(126 * var(--u)) / calc(110 * var(--u)) calc(4 * var(--u)) no-repeat;
+}
+.hub_sheet_bars {
+  position: absolute; left: calc(22 * var(--u)); top: calc(138 * var(--u));
+  display: flex; align-items: flex-end; gap: calc(12 * var(--u)); height: calc(172 * var(--u));
+}
+.hub_sheet_bar { display: block; flex: none; width: calc(30 * var(--u)); border-radius: calc(2 * var(--u)) calc(2 * var(--u)) 0 0; }
+.hub_sheet_bar:nth-child(1) { height: calc(106 * var(--u)); background-color: #fd7a4c; }
+.hub_sheet_bar:nth-child(2) { height: calc(138 * var(--u)); background-color: #a8432a; }
+.hub_sheet_bar:nth-child(3) { height: calc(120 * var(--u)); background-color: #79210d; }
+.hub_sheet_bar:nth-child(4) { height: calc(172 * var(--u)); background-color: #fd622e; }
+.hub_sheet_bar:nth-child(5) { height: calc(154 * var(--u)); background-color: #f2c29f; }
