@@ -1179,6 +1179,7 @@ html.is-theme-anim *::before,
 html.is-theme-anim *::after {
   transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important;
 }
+html.is-theme-anim [data-gradient-wave-text],
 html.is-theme-anim [data-gradient-wave-text] *,
 html.is-theme-anim .button_icon { transition: none !important; }
 
