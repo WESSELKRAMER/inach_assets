@@ -1021,7 +1021,7 @@ html.is-transitioning main.main-wrapper {
 .hub_faq_q::after { content: "+"; flex: none; font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform .3s ease; }
 .hub_faq_item[open] > .hub_faq_q::after { transform: rotate(45deg); }
 .hub_faq_item.is-closing > .hub_faq_q::after { transform: none; }
-.hub_head > .text-link[data-arrow] { display: inline-flex; margin-top: 1.5rem; }
+.hub_head > .text-link[data-arrow] { display: block; align-self: flex-start; margin-top: 1.5rem; }
 .hub_faq_q:hover { color: #b8441a; }
 
 /* Report body (CMS rich text) */
