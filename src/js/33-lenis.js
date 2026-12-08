@@ -3,6 +3,9 @@ inachGsap(function () {
     if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var l = new Lenis({ anchors: !0, lerp: 0.1 });
       window.lenis = l;
+      /* The page loader owns the screen until it lifts (36-loader.js starts Lenis again). */
+      var h = document.documentElement;
+      if (h.classList.contains("is-loading") || h.classList.contains("has-loader")) l.stop();
       if (window.gsap && window.ScrollTrigger) {
         l.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(function (t) {

@@ -945,6 +945,13 @@ html.is-transitioning {
 
 /* Homepage loader (36-loader.js). html.is-loading is set by an inline script
    in the site <head> so the paper covers the page before first paint. */
+/* No scrolling while the loader is up; the gutter stays reserved so the
+   page does not shift sideways when the scrollbar returns. */
+html.is-loading,
+html.has-loader {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
 html.is-loading body::after {
   content: "";
   position: fixed;
