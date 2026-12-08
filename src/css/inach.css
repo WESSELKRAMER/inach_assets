@@ -1231,8 +1231,15 @@ html.is-dark .theme_side_icon {
 @media (max-width: 991px) {
   .nav_menu > .theme_toggle {
     align-self: flex-start; width: auto; height: 32px;
-    margin: .5rem 0 0 .875rem; padding: 0 .75rem 0 .625rem; gap: .5rem;
-    justify-content: flex-start; align-items: center;
+    margin: 2.5rem 0 0 .875rem; padding: 0 .75rem 0 .625rem; gap: .5rem;
+    justify-content: flex-start; align-items: center; overflow: visible;
+  }
+  /* Hairline between the language switch and the theme toggle, running
+     from the text edge of the menu links to the right edge of the menu. */
+  .nav_menu > .theme_toggle::after {
+    content: ""; position: absolute; left: -1px; top: calc(-1.25rem - 1px);
+    width: calc(100vw - 4.25rem); height: 1px;
+    background-color: var(--_thema---line); pointer-events: none;
   }
   .nav_menu > .theme_toggle::before { width: 16px; height: 16px; flex: none; }
   .theme_toggle_label {
