@@ -26,7 +26,15 @@ inachPage(function (root) {
       const cW = h.getAttribute("data-gradient-wave-color-wave") || "#F84131";
       const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;
       const sV = parseFloat(h.getAttribute("data-gradient-wave-scrub")) || 0.1;
-      let cE = getComputedStyle(h).color;
+      /* Played chars end without an inline colour so they inherit the
+         heading's colour and follow a theme switch by themselves. */
+      const ink = () => getComputedStyle(h).color;
+      const played = (c) =>
+        gsap
+          .timeline()
+          .to(c, { color: cW, duration: wD * 0.3, ease: "power2.out" })
+          .to(c, { color: ink(), duration: wD * 0.7, ease: "power2.in" })
+          .set(c, { clearProps: "color" });
       const sp = new SplitText(h, {
         type: "words,chars",
         autoSplit: true,
@@ -35,14 +43,14 @@ inachPage(function (root) {
           const aC = new Set();
           const pr = { value: 0 };
           let rdy = false;
-          /* Theme switch: retint chars already played (text colour) and
-             those still waiting (start colour). */
+          /* Theme switch: played chars inherit (no inline colour); chars
+             still waiting move to the new start colour. */
           const onTheme = () => {
-            cE = getComputedStyle(h).color;
             cS = startColor(cA);
             chars.forEach((c) => {
               gsap.killTweensOf(c);
-              gsap.to(c, { color: aC.has(c) ? cE : cS, duration: 0.4, ease: "power1.out" });
+              if (aC.has(c)) gsap.set(c, { clearProps: "color" });
+              else gsap.to(c, { color: cS, duration: 0.45, ease: "power1.out" });
             });
           };
           document.addEventListener("inach:theme", onTheme);
@@ -52,7 +60,7 @@ inachPage(function (root) {
             chars.forEach((c, i) => {
               const on = i < n;
               gsap.killTweensOf(c);
-              gsap.set(c, { color: on ? cE : cS });
+              gsap.set(c, on ? { clearProps: "color" } : { color: cS });
               if (on) aC.add(c);
               else aC.delete(c);
             });
@@ -63,10 +71,7 @@ inachPage(function (root) {
               if (i < n && !aC.has(c)) {
                 aC.add(c);
                 gsap.killTweensOf(c);
-                gsap
-                  .timeline()
-                  .to(c, { color: cW, duration: wD * 0.3, ease: "power2.out" })
-                  .to(c, { color: cE, duration: wD * 0.7, ease: "power2.in" });
+                played(c);
               }
             });
           };
@@ -111,10 +116,7 @@ inachPage(function (root) {
                   if (on && !aC.has(c)) {
                     aC.add(c);
                     gsap.killTweensOf(c);
-                    gsap
-                      .timeline()
-                      .to(c, { color: cW, duration: wD * 0.3, ease: "power2.out" })
-                      .to(c, { color: cE, duration: wD * 0.7, ease: "power2.in" });
+                    played(c);
                   }
                   if (!on && aC.has(c)) {
                     aC.delete(c);
