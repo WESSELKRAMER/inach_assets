@@ -60,13 +60,13 @@
       var col = t < 0.02 ? "rgb(" + c + ")" : "rgb(" + Math.round(c[0] + (h[0] - c[0]) * t) + "," + Math.round(c[1] + (h[1] - c[1]) * t) + "," + Math.round(c[2] + (h[2] - c[2]) * t) + ")";
       if (col !== last) { ctx.fillStyle = col; last = col; }
       ctx.beginPath();
-      ctx.arc(p.x + p.dx, p.y + p.dy, p.r * (1 + 0.28 * t), 0, 6.2832);
+      ctx.arc(p.x + p.dx, p.y + p.dy, p.r * (1 + 0.1 * t), 0, 6.2832);
       ctx.fill();
     }
   }
 
   /* One step of the spring simulation for an icon; returns true while moving. */
-  var R = 95, PUSH = 7, K = 0.075, DAMP = 0.8;
+  var R = 80, PUSH = 3, K = 0.075, DAMP = 0.8;
   function step(ic) {
     var r = ic.box.getBoundingClientRect();
     if (!r.width) return false;
@@ -81,11 +81,11 @@
           var f = 1 - dist / R; f = f * f * (3 - 2 * f);
           tx = (ddx / (dist || 1)) * PUSH * f;
           ty = (ddy / (dist || 1)) * PUSH * f;
-          tt = f;
+          tt = f * 0.45;
         }
       }
       /* Scroll ripple: a soft vertical lag that varies by column. */
-      ty += sv * 5 * (0.6 + 0.4 * Math.sin(p.x * 0.035 + p.y * 0.01));
+      ty += sv * 2 * (0.6 + 0.4 * Math.sin(p.x * 0.035 + p.y * 0.01));
       p.vx = (p.vx + (tx - p.dx) * K) * DAMP;
       p.vy = (p.vy + (ty - p.dy) * K) * DAMP;
       p.dx += p.vx; p.dy += p.vy;
@@ -119,9 +119,9 @@
         var ddx = p.x - px, ddy = p.y - py, dist = Math.sqrt(ddx * ddx + ddy * ddy);
         if (dist < 160) {
           var f = 1 - dist / 160;
-          p.vx += (ddx / (dist || 1)) * 4.5 * f;
-          p.vy += (ddy / (dist || 1)) * 4.5 * f;
-          p.t = Math.max(p.t, f * 0.8);
+          p.vx += (ddx / (dist || 1)) * 2 * f;
+          p.vy += (ddy / (dist || 1)) * 2 * f;
+          p.t = Math.max(p.t, f * 0.35);
         }
       });
     });
