@@ -1197,14 +1197,14 @@ html.is-dark .theme_toggle::before {
   transform: rotate(90deg);
 }
 
-/* Side tab (desktop): a fixed tab on the right edge, text reading bottom
+/* Side tab (desktop): a fixed tab at the bottom right edge, text reading bottom
    to top, as in Figma. Lives in the footer component (outside the Barba
    container and outside the nav, which slides away on scroll). On mobile
    the toggle in the hamburger menu takes over. */
 .theme_side {
-  position: fixed; right: 0; top: 50%; z-index: 40;
+  position: fixed; right: 0; bottom: 2.5rem; z-index: 40;
   display: flex; align-items: center; gap: 8px;
-  writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl; transform: rotate(180deg);
   padding: 12px; margin: 0; border: 0; border-radius: 0 .5rem .5rem 0;
   background-color: var(--_thema---surface-alt); color: var(--_thema---text);
   font-family: "Public Sans", sans-serif; font-size: .8125rem; line-height: 20px; font-weight: 400;
