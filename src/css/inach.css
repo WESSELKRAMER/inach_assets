@@ -1288,3 +1288,10 @@ html.is-dark .hub_card[data-icon]::before { background-color: var(--_thema---sur
    its own line. SplitText measures lines after layout, so the wave and
    hero animations follow the balanced breaks. */
 h1, h2, h3, h4, h5, h6, [class*="heading-"] { text-wrap: balance; }
+
+/* Hub folder: the tab and panel meet on a sub-pixel edge, which lets the
+   collage show through as a hairline. Extend the tab 1px into the panel. */
+.hub_tab::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background-color: inherit; pointer-events: none;
+}
