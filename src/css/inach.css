@@ -1225,6 +1225,21 @@ html.is-dark .theme_side_icon {
 }
 @media (min-width: 992px) { .nav_menu > .theme_toggle { display: none; } }
 @media (max-width: 991px) { .theme_side { display: none; } }
+/* Mobile menu: toggle as a labelled pill under the language switch, left
+   edge and height matched to it. */
+.theme_toggle_label { display: none; }
+@media (max-width: 991px) {
+  .nav_menu > .theme_toggle {
+    align-self: flex-start; width: auto; height: 32px;
+    margin: .5rem 0 0 .875rem; padding: 0 .75rem 0 .625rem; gap: .5rem;
+    justify-content: flex-start; align-items: center;
+  }
+  .nav_menu > .theme_toggle::before { width: 16px; height: 16px; flex: none; }
+  .theme_toggle_label {
+    display: block; font-family: "Martian Mono", monospace;
+    font-size: .8125rem; line-height: 1; letter-spacing: 0; white-space: nowrap;
+  }
+}
 
 /* Palette / fixed colours used directly by Webflow classes. */
 html.is-dark .hero_text,
