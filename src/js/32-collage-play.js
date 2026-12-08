@@ -1,7 +1,8 @@
 !(function () {
     function e(root) {
       var obs = [],
-        tls = [];
+        tls = [],
+        holds = [];
       if (
         window.gsap &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches &&
@@ -37,6 +38,20 @@
               }),
                 (i += d));
             }
+            /* Loop: play, hold 4s, play back to the start, hold 1.5s, again. */
+            var hold = null;
+            (function (tl) {
+              function later(sec, fn) {
+                hold && hold.kill();
+                hold = gsap.delayedCall(sec, fn);
+              }
+              tl.eventCallback("onComplete", function () {
+                later(4, function () { tl.reverse(); });
+              });
+              tl.eventCallback("onReverseComplete", function () {
+                later(1.5, function () { tl.play(); });
+              });
+            })(a);
             var o1 = new IntersectionObserver(
                 function (e) {
                   e[0].isIntersecting && !s && ((s = !0), a.restart());
@@ -44,15 +59,16 @@
                 { rootMargin: "-50% 0px -50% 0px" },
               ),
               o2 = new IntersectionObserver(function (e) {
-                !e[0].isIntersecting && s && ((s = !1), a.pause(0));
+                !e[0].isIntersecting && s && ((s = !1), hold && hold.kill(), a.pause(0));
               });
-            (o1.observe(t), o2.observe(t), obs.push(o1, o2), tls.push(a));
+            (o1.observe(t), o2.observe(t), obs.push(o1, o2), tls.push(a), holds.push(function () { hold && hold.kill(); }));
           }
         });
       }
       return function () {
         obs.forEach(function (o) { o.disconnect(); });
         tls.forEach(function (t) { t.kill(); });
+        holds.forEach(function (h) { h(); });
       };
     }
     inachPage(e);

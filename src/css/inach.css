@@ -1361,3 +1361,12 @@ div.hub_sheet { pointer-events: auto; }
 .hub_sheet_bar:nth-child(3) { height: calc(120 * var(--u)); background-color: #79210d; }
 .hub_sheet_bar:nth-child(4) { height: calc(172 * var(--u)); background-color: #fd622e; }
 .hub_sheet_bar:nth-child(5) { height: calc(154 * var(--u)); background-color: #f2c29f; }
+
+/* Text selection in the brand orange. */
+::selection { background-color: #fd622e; color: #fff; }
+
+/* "Scroll to explore" a touch smaller. */
+.hero_scroll .label { font-size: 0.625rem; }
+
+/* Latest: less air between the heading block and the cards. */
+@media (min-width: 768px) { .latest_head { margin-bottom: 2.25rem; } }
