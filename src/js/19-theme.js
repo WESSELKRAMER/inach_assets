@@ -14,6 +14,9 @@
       b.setAttribute("aria-label", d ? "Light mode" : "Dark mode");
       b.setAttribute("title", d ? "Light mode" : "Dark mode");
     });
+    document.querySelectorAll("[data-theme-label]").forEach(function (l) {
+      l.textContent = d ? "Light mode" : "Dark mode";
+    });
   }
   function set(d) {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
