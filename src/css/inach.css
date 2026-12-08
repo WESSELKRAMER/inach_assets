@@ -1203,7 +1203,7 @@ html.is-dark .theme_toggle::before {
    the toggle in the hamburger menu takes over. */
 .theme_side {
   position: fixed; right: 0; top: 50%; z-index: 40;
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 8px;
   writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
   padding: 12px; margin: 0; border: 0; border-radius: 0 .5rem .5rem 0;
   background-color: var(--_thema---surface-alt); color: var(--_thema---text);
@@ -1213,14 +1213,14 @@ html.is-dark .theme_toggle::before {
 .theme_side:hover { padding-right: 18px; }
 .theme_side:focus-visible { outline: 2px solid #fd622e; outline-offset: 2px; }
 .theme_side_icon {
-  width: 14px; height: 14px; flex: none; background-color: currentColor;
+  width: 18px; height: 18px; flex: none; background-color: currentColor;
   -webkit-mask: var(--ti) center / contain no-repeat; mask: var(--ti) center / contain no-repeat;
-  --ti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z'/%3E%3C/svg%3E");
+  --ti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z'/%3E%3C/svg%3E");
   transition: transform .45s cubic-bezier(.22,.61,.36,1);
 }
 html.is-dark .theme_side { background-color: #322e2b; }
 html.is-dark .theme_side_icon {
-  --ti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'/%3E%3C/svg%3E");
+  --ti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Cpath d='M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7'/%3E%3C/svg%3E");
   transform: rotate(90deg);
 }
 @media (min-width: 992px) { .nav_menu > .theme_toggle { display: none; } }
