@@ -665,6 +665,15 @@ html.lenis body {
 /* pillars: the stack clips the back folders, so round its bottom like the bodies */
 .pillars_stack{border-radius:0 0 .5rem .5rem}
 
+/* Desktop: an open back folder is partly covered by the folders in front
+   (they drop 30.5rem), so centre its content in the visible part: the
+   covered band is 7rem, so lift text and artwork by half of that. Uses the
+   translate property so it stacks with the artwork's own transforms. */
+@media (min-width: 992px) {
+  .pillars_map:not(.is-01) .pillars_text,
+  .pillars_map:not(.is-01) .pillars_image { translate: 0 -3.5rem; }
+}
+
 /* Pillar tab toggle: stroke as heavy as the CTA arrows (~2px). */
 .pillars_toggle {
   border-width: 0.125rem;
@@ -710,7 +719,6 @@ html.lenis body {
   .pillars_map.is-01 { top: 1rem; z-index: 1; }
   .pillars_map.is-02 { top: 4rem; z-index: 2; }
   .pillars_map.is-03 { top: 7rem; z-index: 3; }
-  .pillars_map.is-04 { top: 10rem; z-index: 4; }
   .pillars_body > * {
     transition: opacity 0.3s ease;
   }
