@@ -1388,3 +1388,11 @@ div.hub_sheet { pointer-events: auto; }
   .hub_faq_grid:not(:has(> .hub_head)) .hub_faq_a { padding: 0 0 1.25rem 0; }
 }
 html.is-dark .hub_faq_list, html.is-dark .hub_faq_item { border-color: var(--_thema---line); }
+
+/* Newsletter success/error: W98 dialog message (sunken field + icon) */
+.footer_form_success, .footer_form_error { margin: 0; padding: 0; background: none; text-align: left; }
+.footer_form_message { display: flex; align-items: flex-start; gap: .875rem; padding: .875rem 1rem; border: 1px solid var(--_palet---ink--400); background-color: var(--_palet---neutral--white); color: var(--_palet---ink--900); font-size: 1rem; line-height: 1.45; }
+.footer_form_message::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; margin-top: -.0625rem; border: 1px solid var(--_palet---ink--900); background: var(--_palet---highlight--orange-500) center / 70% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23171412' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.footer_form_error .footer_form_message::before { background-color: var(--_palet---brand--red); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5v7M8 12v1.5' fill='none' stroke='%23f5f2ec' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E"); }
+html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
+.footer_issue [data-arrow] { white-space: nowrap; }
