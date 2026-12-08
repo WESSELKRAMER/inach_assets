@@ -1283,3 +1283,8 @@ html.is-dark .hub_card[data-icon]::before { background-color: var(--_thema---sur
 @media (max-width: 991px) {
   html.is-dark .nav_inner .nav_menu { background-color: var(--_thema---surface); }
 }
+
+/* Headings: balance the lines so a title never ends with a single word on
+   its own line. SplitText measures lines after layout, so the wave and
+   hero animations follow the balanced breaks. */
+h1, h2, h3, h4, h5, h6, [class*="heading-"] { text-wrap: balance; }
