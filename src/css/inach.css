@@ -1559,3 +1559,8 @@ html:not(.is-dark) .support_panel { background-color: var(--_palet---neutral--sa
   mix-blend-mode: multiply;
   opacity: 0.1;
 }
+/* Primary CTA: white icon square, arrow in the button colour */
+.button:not(.is-outline):not(.is-ink) .button_icon,
+.button:not(.is-outline):not(.is-ink) .btn_icon_bg { background-color: #fff; color: var(--_palet---brand--lilac-deep, #3f2d9e); }
+.button:not(.is-outline):not(.is-ink):hover .button_icon,
+.button:not(.is-outline):not(.is-ink):hover .btn_icon_bg { color: #2d1f7a; }
