@@ -1426,6 +1426,6 @@ html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
 .hub_signal .hub_signal_title, .hub_signal .hub_card_text { color: #fff; }
 /* One tint per card: dark red, rust, lilac (lilac is light, so ink text) */
 .hub_signal:nth-child(1) { background-color: var(--_palet---brand--red, #79210d); }
-.hub_signal:nth-child(3) { background-color: #aeb6f6; color: var(--_palet---ink--900, #171412); }
+.hub_signal:nth-child(3) { background-color: var(--_palet---brand--lilac, #aeb6f6); color: var(--_palet---ink--900, #171412); }
 .hub_signal:nth-child(3) .hub_signal_weight { color: var(--_palet---brand--red, #79210d); }
 .hub_signal:nth-child(3) .hub_signal_title, .hub_signal:nth-child(3) .hub_card_text { color: var(--_palet---ink--900, #171412); }
