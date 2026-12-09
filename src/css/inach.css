@@ -1487,7 +1487,7 @@ html.is-dark .hub_report_body .w-richtext > p:last-child { border-color: var(--_
   padding-inline: 1rem;
   transition: background-color .35s ease, color .35s ease;
 }
-.hub_row_arrow { transition: transform .35s cubic-bezier(.625, .05, 0, 1); }
+.hub_row_arrow { align-self: center; transition: transform .35s cubic-bezier(.625, .05, 0, 1); }
 .hub_row_title { transition: transform .35s cubic-bezier(.625, .05, 0, 1); }
 @media (hover: hover) {
   .hub_row:hover { background-color: var(--_palet---neutral--white, #fff); }
