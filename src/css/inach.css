@@ -1529,3 +1529,6 @@ html.is-dark .team_caption { color: var(--_thema---text-subtle); }
 .team_stage { max-width: 50rem; }
 .team_img_window { aspect-ratio: auto; }
 html.is-dark .team_shape { opacity: .35; }
+.team_window_wrap > .footer_window { width: 100%; max-width: none; margin: 0; }
+.team_window_wrap .footer_window_status { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 479px) { .team_window_wrap .footer_window_status { grid-template-columns: minmax(0, 1fr); } }
