@@ -1427,7 +1427,7 @@ html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
 /* One tint per card: dark red, rust, lilac (lilac is light, so ink text) */
 .hub_signal:nth-child(1) { background-color: var(--_palet---brand--red, #79210d); }
 .hub_signal:nth-child(3) { background-color: var(--_palet---brand--lilac, #aeb6f6); color: var(--_palet---ink--900, #171412); }
-.hub_signal:nth-child(3) .hub_signal_weight { color: var(--_palet---brand--red, #79210d); }
+.hub_signal:nth-child(3) .hub_signal_weight { color: #2b2a6b; }
 .hub_signal:nth-child(3) .hub_signal_title, .hub_signal:nth-child(3) .hub_card_text { color: var(--_palet---ink--900, #171412); }
 
 /* Hub report list: category as an orange tag */
@@ -1435,8 +1435,9 @@ html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
   justify-self: start;
   align-self: center;
   width: max-content;
-  padding: 0.3em 0.6em 0.25em;
-  border-radius: 0.25rem;
+  padding: 0.3em 0.5em 0.25em;
+  border-radius: 0.1875rem;
+  font-size: 0.625rem;
   background-color: var(--_palet---highlight--orange-500, #fd622e);
   color: var(--_palet---ink--900, #171412);
   line-height: 1.2;
@@ -1475,3 +1476,6 @@ html.is-dark .hub_network { background-color: var(--_palet---dark--900, #1b1917)
 }
 html.is-dark .hub_report { background-color: var(--_palet---dark--800, #272421); border-color: var(--_thema---line); }
 html.is-dark .hub_report_body .w-richtext > p:last-child { border-color: var(--_thema---line); color: inherit; opacity: .7; }
+
+/* Hub network caption: small radius */
+.hub_caption { border-radius: 0.375rem; }
