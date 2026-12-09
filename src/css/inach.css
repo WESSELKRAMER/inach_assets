@@ -1525,3 +1525,7 @@ html.is-dark .page_header_inner:has(.hub_report_meta) .hub_report_metaitem + .hu
 .team_caption { text-align: left; }
 html.is-dark .team_window { background-color: var(--_palet---dark--800, #272421); border-color: var(--_thema---line); }
 html.is-dark .team_caption { color: var(--_thema---text-subtle); }
+/* Team photo window: keep the photo near its native size and full frame */
+.team_stage { max-width: 50rem; }
+.team_img_window { aspect-ratio: auto; }
+html.is-dark .team_shape { opacity: .35; }
