@@ -1542,8 +1542,8 @@ html:not(.is-dark) .support_panel { background-color: var(--_palet---neutral--sa
 .hub_note { border-left-color: var(--_palet---brand--lilac, #b4a1ff); }
 
 /* Trial: primary CTA in dark lilac (outline/ink variants keep their own look) */
-.button:not(.is-outline):not(.is-ink) { background-color: var(--_palet---brand--lilac-deep, #3f2d9e); border-color: var(--_palet---brand--lilac-deep, #3f2d9e); }
-.button:not(.is-outline):not(.is-ink):hover { background-color: #2d1f7a; border-color: #2d1f7a; }
+.button:not(.is-outline):not(.is-ink):not(.is-white) { background-color: var(--_palet---brand--lilac-deep, #3f2d9e); border-color: var(--_palet---brand--lilac-deep, #3f2d9e); }
+.button:not(.is-outline):not(.is-ink):not(.is-white):hover { background-color: #2d1f7a; border-color: #2d1f7a; }
 
 /* Team window: deep lilac title bar + a very light ordered-dither overlay on the photo */
 .team_window_wrap .footer_window_bar { background-color: var(--_palet---brand--lilac-deep, #3f2d9e); }
@@ -1560,7 +1560,7 @@ html:not(.is-dark) .support_panel { background-color: var(--_palet---neutral--sa
   opacity: 0.1;
 }
 /* Primary CTA: white icon square, arrow in the button colour */
-.button:not(.is-outline):not(.is-ink) .button_icon,
-.button:not(.is-outline):not(.is-ink) .btn_icon_bg { background-color: #fff; color: var(--_palet---brand--lilac-deep, #3f2d9e); }
-.button:not(.is-outline):not(.is-ink):hover .button_icon,
-.button:not(.is-outline):not(.is-ink):hover .btn_icon_bg { color: #2d1f7a; }
+.button:not(.is-outline):not(.is-ink):not(.is-white) .button_icon,
+.button:not(.is-outline):not(.is-ink):not(.is-white) .btn_icon_bg { background-color: #fff; color: var(--_palet---brand--lilac-deep, #3f2d9e); }
+.button:not(.is-outline):not(.is-ink):not(.is-white):hover .button_icon,
+.button:not(.is-outline):not(.is-ink):not(.is-white):hover .btn_icon_bg { color: #2d1f7a; }
