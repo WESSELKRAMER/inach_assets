@@ -1498,3 +1498,29 @@ html.is-dark .hub_report_body .w-richtext > p:last-child { border-color: var(--_
   html.is-dark .hub_row:hover { background-color: var(--_palet---dark--800, #272421); }
 }
 @media (max-width: 767px) { .hub_row { margin-inline: -.75rem; padding-inline: .75rem; } }
+
+/* Report header figures: two equal columns, aligned at the top, with a divider */
+.page_header_inner:has(.hub_report_meta) .hub_report_meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  max-width: 42rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(23, 20, 18, .15);
+  align-items: start;
+}
+.page_header_inner:has(.hub_report_meta) .hub_report_metaitem { align-items: center; padding: 0 1.5rem; }
+.page_header_inner:has(.hub_report_meta) .hub_report_metaitem + .hub_report_metaitem { border-left: 1px solid rgba(23, 20, 18, .15); }
+html.is-dark .page_header_inner:has(.hub_report_meta) .hub_report_meta,
+html.is-dark .page_header_inner:has(.hub_report_meta) .hub_report_metaitem + .hub_report_metaitem { border-color: var(--_thema---line); }
+.page_header_inner:has(.hub_report_meta) .hub_report_metavalue { white-space: nowrap; }
+@media (max-width: 479px) {
+  .page_header_inner:has(.hub_report_meta) .hub_report_metaitem { padding: 0 .75rem; }
+  .page_header_inner:has(.hub_report_meta) .hub_report_metavalue { font-size: 1.375rem; }
+}
+
+/* Team photo options (about) */
+.team_caption, .team_window_bar { font-family: "Martian Mono", monospace; }
+html.is-dark .team_window { background-color: var(--_palet---dark--800, #272421); border-color: var(--_thema---line); }
+html.is-dark .team_caption { color: var(--_thema---text-subtle); }
