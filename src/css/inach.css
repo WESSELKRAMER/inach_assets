@@ -1398,3 +1398,24 @@ html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
 .footer_issue [data-arrow] { white-space: nowrap; }
 /* Touch devices (incl. tablets/landscape phones): nav always stays in view */
 @media (hover: none), (pointer: coarse) { .nav.is-hidden { transform: none; } }
+
+/* Text-link underline: drawn as a background line so it can animate.
+   Hover: the line slides out to the right, then redraws left -> right. */
+.text-link {
+  border-bottom: 0;
+  padding-bottom: calc(0.125rem + 1px);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+}
+.text-link:hover,
+.text-link:focus-visible {
+  animation: text-link-line 0.8s cubic-bezier(0.625, 0.05, 0, 1);
+}
+@keyframes text-link-line {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  45% { background-size: 0% 1px; background-position: 100% 100%; }
+  45.01% { background-size: 0% 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-link:hover, .text-link:focus-visible { animation: none; }
+}
