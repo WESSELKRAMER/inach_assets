@@ -1522,5 +1522,6 @@ html.is-dark .page_header_inner:has(.hub_report_meta) .hub_report_metaitem + .hu
 
 /* Team photo options (about) */
 .team_caption, .team_window_bar { font-family: "Martian Mono", monospace; }
+.team_caption { text-align: left; }
 html.is-dark .team_window { background-color: var(--_palet---dark--800, #272421); border-color: var(--_thema---line); }
 html.is-dark .team_caption { color: var(--_thema---text-subtle); }
