@@ -47,25 +47,13 @@
   "loading" == document.readyState ? document.addEventListener("DOMContentLoaded", t) : t();
 })(),
   (function () {
-    var e = document.querySelector(".nav"),
-      d = matchMedia("(min-width: 992px) and (hover: hover) and (pointer: fine)");
+    /* Nav always stays in view; it only gets .is-scrolled (tighter padding). */
+    var e = document.querySelector(".nav");
     if (e) {
-      d.addEventListener("change", function () {
-        d.matches || e.classList.remove("is-hidden");
-      });
-      var t = scrollY;
-      (addEventListener("scroll", n, { passive: !0 }), n());
+      addEventListener("scroll", n, { passive: !0 });
+      n();
     }
     function n() {
-      var n = scrollY,
-        a = n - t;
-      if ((e.classList.toggle("is-scrolled", n > 40), !(Math.abs(a) < 6))) {
-        var r = e.querySelector(".nav_dd.is-open,.nav_menu.is-open");
-        /* Only hide on scroll on desktop with a mouse; on mobile/touch the nav stays put. */
-        (a > 0 && n > 240 && !r && !e.contains(document.activeElement) && d.matches
-          ? e.classList.add("is-hidden")
-          : a < 0 && e.classList.remove("is-hidden"),
-          (t = n));
-      }
+      e.classList.toggle("is-scrolled", scrollY > 40);
     }
   })());
