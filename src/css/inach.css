@@ -694,7 +694,7 @@ html.lenis body {
   display: inline-block;
   margin: 0;
   padding: 0.16em 0.3em 0.24em 0.22em;
-  background-color: #f2c29f;
+  background-color: var(--_palet---brand--lilac-light, #d2d7fa);
   color: #171412;
   font-family: "Concrette S", serif;
   font-size: 17.55cqw; /* 65% of the original 27cqw */
@@ -1429,3 +1429,23 @@ html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
 .hub_signal:nth-child(3) { background-color: var(--_palet---brand--lilac, #aeb6f6); color: var(--_palet---ink--900, #171412); }
 .hub_signal:nth-child(3) .hub_signal_weight { color: var(--_palet---brand--red, #79210d); }
 .hub_signal:nth-child(3) .hub_signal_title, .hub_signal:nth-child(3) .hub_card_text { color: var(--_palet---ink--900, #171412); }
+
+/* Hub report list: category as an orange tag */
+.hub_row > .label.is-accent {
+  justify-self: start;
+  align-self: center;
+  width: max-content;
+  padding: 0.3em 0.6em 0.25em;
+  border-radius: 0.25rem;
+  background-color: var(--_palet---highlight--orange-500, #fd622e);
+  color: var(--_palet---ink--900, #171412);
+  line-height: 1.2;
+}
+
+/* Hub network graph: sits on a light panel (same as the footer) */
+.hub_network {
+  background-color: var(--_palet---neutral--paper-light, #fbf8f3);
+  border-radius: var(--_layout---radius--small, 0.5rem);
+  padding: 1.5rem;
+}
+html.is-dark .hub_network { background-color: var(--_palet---dark--900, #1b1917); }
