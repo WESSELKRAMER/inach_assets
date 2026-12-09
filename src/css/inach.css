@@ -295,16 +295,7 @@ html.lenis body {
   outline: 2px solid var(--_thema---accent);
   outline-offset: 6px;
 }
-.support_card {
-  transition:
-    border-color 0.25s,
-    transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
-}
-.support_card:not(.is-soon):hover,
-.support_card:not(.is-soon):focus-within {
-  border-color: var(--_thema---accent);
-  transform: translateY(-0.25rem);
-}
+/* support cards: no hover effect */
 .support_card.is-soon {
   cursor: default;
   opacity: 0.55;
