@@ -307,6 +307,8 @@ html.lenis body {
 }
 .support_card.is-soon {
   cursor: default;
+  opacity: 0.55;
+  filter: grayscale(1);
 }
 .map_pin {
   position: absolute;
