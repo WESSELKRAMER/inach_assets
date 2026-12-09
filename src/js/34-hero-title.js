@@ -5,8 +5,8 @@ inachPage(function (root) {
   var h = root.querySelector(".hero h1");
   if (!h || !window.SplitText || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var ACCENT = "#fd622e";
-  var FAINT = document.documentElement.classList.contains("is-dark") ? "rgba(245,242,236,0.15)" : "rgba(23,20,18,0.15)";
+  var ACCENT = "#f4481e";
+  var FAINT = document.documentElement.classList.contains("is-dark") ? "rgba(250,245,231,0.15)" : "rgba(23,20,18,0.15)";
 
   gsap.set(h, { autoAlpha: 0 });
 

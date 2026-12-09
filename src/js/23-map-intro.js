@@ -27,7 +27,7 @@
         var grey = (path && path.getAttribute("stroke")) || "#a2948a";
         var dotR = ((path && +path.getAttribute("stroke-width")) || 5) / 2;
         var g = svg.querySelector("g[fill]");
-        var orange = (g && g.getAttribute("fill")) || "#fd622e";
+        var orange = (g && g.getAttribute("fill")) || "#f4481e";
         if (!stop.off) stop.fn = setup(box, img, vb, dots, pins, grey, dotR, orange, reveal);
       })
       .catch(reveal);

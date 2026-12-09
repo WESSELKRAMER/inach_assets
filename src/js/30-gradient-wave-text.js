@@ -5,7 +5,7 @@ inachPage(function (root) {
     if (h.closest(".hero") || h.hasAttribute("data-wave-off") || h.hasAttribute("data-gradient-wave-text")) return;
     h.setAttribute("data-gradient-wave-text", "");
     h.setAttribute("data-gradient-wave-load", "0.3");
-    h.setAttribute("data-gradient-wave-color-wave", "#fd622e");
+    h.setAttribute("data-gradient-wave-color-wave", "#f4481e");
     h.setAttribute("data-gradient-wave-color-start", "rgba(23, 20, 18, 0.15)");
   });
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) {

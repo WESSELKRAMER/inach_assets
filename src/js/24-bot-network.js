@@ -7,7 +7,7 @@
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var W = 800, H = 780;
-  var COLORS = ["#fd622e", "#e39a6b", "#5e4b3c", "#313130", "#8a857c", "#b8441a", "#f2b48c"];
+  var COLORS = ["#f4481e", "#e39a6b", "#5e4b3c", "#313130", "#8a857c", "#932f1e", "#f2b48c"];
   var SIZES = [14, 11, 10, 9, 10, 11, 9];
 
   function rng(seed) {
@@ -131,7 +131,7 @@
         if (t > nextPulse && pulses.length < 14) {
           var pool = data.edges.filter(function (e) { return active < 0 || data.nodes[e.a].c === active || data.nodes[e.b].c === active; });
           var e = pool[Math.floor(Math.random() * pool.length)];
-          if (e) pulses.push({ e: e, t: t, dur: 1.1 + Math.random() * 1.1, dir: Math.random() < 0.5, el: el("circle", { r: 3.6, fill: "#fd622e", stroke: "#f5f2ec", "stroke-width": 1.2 }, gP) });
+          if (e) pulses.push({ e: e, t: t, dur: 1.1 + Math.random() * 1.1, dir: Math.random() < 0.5, el: el("circle", { r: 3.6, fill: "#f4481e", stroke: "#faf5e7", "stroke-width": 1.2 }, gP) });
           nextPulse = t + (active < 0 ? 0.28 : 0.12);
         }
         pulses = pulses.filter(function (p) {

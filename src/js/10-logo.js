@@ -48,7 +48,7 @@
       if (b && b != "transparent" && !/rgba\(.*,\s*0\)$/.test(b)) return b;
       e = e.parentElement;
     }
-    return "#F5F2EC";
+    return "#faf5e7";
   }
   function init(root) {
     (root || document).querySelectorAll(".logo_anim").forEach(function (s) {

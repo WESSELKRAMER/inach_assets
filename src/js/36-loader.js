@@ -92,8 +92,8 @@
           ease: "expo.out",
           stagger: { each: 0.07, from: "center" },
         }, 0.22)
-        .fromTo(all, { fill: "#fd622e" }, {
-          keyframes: [{ fill: "#b8441a", duration: 0.25 }, { fill: "#171412", duration: 0.45 }],
+        .fromTo(all, { fill: "#f4481e" }, {
+          keyframes: [{ fill: "#932f1e", duration: 0.25 }, { fill: "#171412", duration: 0.45 }],
           ease: "power1.inOut",
           stagger: { each: 0.06, from: "center" },
         }, 0.3);
