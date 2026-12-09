@@ -1543,3 +1543,7 @@ html:not(.is-dark) .support_panel .support_card:not(.is-soon):focus-within { bor
 
 /* Bot score note: lilac rule to match the signal cards */
 .hub_note { border-left-color: var(--_palet---brand--lilac, #b4a1ff); }
+
+/* Trial: primary CTA in dark lilac (outline/ink variants keep their own look) */
+.button:not(.is-outline):not(.is-ink) { background-color: #3f2d9e; border-color: #3f2d9e; }
+.button:not(.is-outline):not(.is-ink):hover { background-color: #2d1f7a; border-color: #2d1f7a; }
