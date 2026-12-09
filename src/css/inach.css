@@ -1419,3 +1419,8 @@ html.is-dark .footer_form_message { background-color: #121110; color: #f5f2ec; }
 @media (prefers-reduced-motion: reduce) {
   .text-link:hover, .text-link:focus-visible { animation: none; }
 }
+
+/* Hub signals (bot score): coloured cards with white text */
+.hub_signal { background-color: var(--_palet---brand--rust, #b8441a); color: #fff; }
+.hub_signal .hub_signal_weight { color: #f2c29f; }
+.hub_signal .hub_signal_title, .hub_signal .hub_card_text { color: #fff; }
