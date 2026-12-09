@@ -648,8 +648,8 @@ html.lenis body {
    headings. Each letter flushes accent orange as it rolls, through rust,
    back to its own colour (keyframes without 0%/100% use the base colour). */
 @keyframes inach-wave {
-  30% { color: #f4481e; }
-  60% { color: #932f1e; }
+  30% { color: #b4a1ff; }
+  60% { color: #8f7be8; }
 }
 .footer_wordmark .logo_letter.is-1 { --wd: 0.08s; }
 .footer_wordmark .logo_letter.is-2 { --wd: 0.21s; }
@@ -1432,7 +1432,7 @@ html.is-dark .footer_form_message { background-color: #121110; color: #faf5e7; }
 .hub_signal:nth-child(3) .hub_signal_weight { color: #2d1f7a; }
 .hub_signal:nth-child(3) .hub_signal_title, .hub_signal:nth-child(3) .hub_card_text { color: var(--_palet---ink--900, #171412); }
 
-/* Hub report list: category as an orange tag */
+/* Hub report list: category as a lilac tag */
 .hub_row > .label.is-accent {
   justify-self: start;
   align-self: center;
@@ -1440,7 +1440,7 @@ html.is-dark .footer_form_message { background-color: #121110; color: #faf5e7; }
   padding: 0.3em 0.5em 0.25em;
   border-radius: 0.1875rem;
   font-size: 0.625rem;
-  background-color: var(--_palet---highlight--orange-500, #f4481e);
+  background-color: var(--_palet---brand--lilac, #b4a1ff);
   color: var(--_palet---ink--900, #171412);
   line-height: 1.2;
 }
@@ -1532,3 +1532,9 @@ html.is-dark .team_shape { opacity: .35; }
 .team_window_wrap > .footer_window { width: 100%; max-width: none; margin: 0; }
 .team_window_wrap .footer_window_status { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 479px) { .team_window_wrap .footer_window_status { grid-template-columns: minmax(0, 1fr); } }
+
+/* Support block: lilac theme (light mode; dark keeps the theme panel) */
+html:not(.is-dark) .support_panel { background-color: var(--_palet---brand--lilac, #b4a1ff); }
+html:not(.is-dark) .support_panel .support_card .label { color: #2d1f7a; }
+html:not(.is-dark) .support_panel .support_card:not(.is-soon):hover,
+html:not(.is-dark) .support_panel .support_card:not(.is-soon):focus-within { border-color: #2d1f7a; }
