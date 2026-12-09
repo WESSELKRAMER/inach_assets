@@ -1564,3 +1564,9 @@ html:not(.is-dark) .support_panel { background-color: var(--_palet---neutral--sa
 .button:not(.is-outline):not(.is-ink):not(.is-white) .btn_icon_bg { background-color: #fff; color: var(--_palet---brand--lilac-deep, #3f2d9e); }
 .button:not(.is-outline):not(.is-ink):not(.is-white):hover .button_icon,
 .button:not(.is-outline):not(.is-ink):not(.is-white):hover .btn_icon_bg { color: #2d1f7a; }
+/* Outline CTA: same lilac as primary, on the outline (light mode) */
+html:not(.is-dark) .button.is-outline { border-color: var(--_palet---brand--lilac-deep, #3f2d9e); color: var(--_palet---brand--lilac-deep, #3f2d9e); }
+html:not(.is-dark) .button.is-outline .button_icon,
+html:not(.is-dark) .button.is-outline .btn_icon_bg { background-color: var(--_palet---brand--lilac-deep, #3f2d9e); color: #fff; }
+html:not(.is-dark) .button.is-outline:hover { border-color: #2d1f7a; color: #2d1f7a; }
+html:not(.is-dark) .button.is-outline:hover .btn_icon_bg { background-color: #2d1f7a; }
