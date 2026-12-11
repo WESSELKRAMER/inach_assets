@@ -1977,7 +1977,7 @@ html.is-dark .content_article .content_facts .content_detail + .content_detail {
 .content_body { max-width: none; }
 /* Tinted sections become rounded panels, same width as the Support panel */
 .content_section.is-tint { background: none; padding: 0; margin-top: var(--sub-space); }
-.content_section.is-tint > .container { display: block; width: var(--sub-panel); max-width: none; margin-inline: auto; padding: var(--_layout---space--block, 4rem); border-radius: var(--_layout---radius--medium, 1rem); background-color: #fdeee6; }
+.content_section.is-tint > .container { display: block; width: var(--sub-panel); max-width: none; margin-inline: auto; padding: var(--_layout---space--block, 4rem); border-radius: var(--_layout---radius--medium, 1rem); background-color: #ede2cb; }
 .content_section.is-tint:nth-of-type(even) > .container { background-color: #dcd3ff; }
 .content_section.is-tint > .container > * { grid-column: auto; }
 .content_section.is-tint .content_split { grid-template-columns: repeat(10, minmax(0, 1fr)); }
