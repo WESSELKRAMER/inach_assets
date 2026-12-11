@@ -3,7 +3,7 @@
    module renders the rest and plays it when it scrolls into view.
    Every visual only shows facts from the page text (or is marked as an
    illustration). Optional data-title overrides the caption.
-   Types: cap, gap, fee, rings, summit, modules, report, cases. */
+   Types: cap, gap, fee, rings, summit, modules, report, cases, network, safenet. */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -216,6 +216,73 @@
     h("span", null, "Per country, per platform: response time, feedback and removal rate.", foot);
   };
 
+  /* Network: members around one secretariat, held together by the board. */
+  R.network = function (v) {
+    caption(v, v.dataset.title || "How our network works");
+    var N = +(v.dataset.count || 39);
+    var svg = s("svg", { viewBox: "0 0 480 330", class: "viz_svg viz_net_svg", role: "img", "aria-label": N + " member organisations connected through one secretariat, guided by the board" }, v);
+    var C = [240, 165], Rr = 128;
+    s("circle", { cx: C[0], cy: C[1], r: Rr + 18, class: "viz_net_board" }, svg);
+    var dots = s("g", { class: "viz_net_dots" }, svg);
+    for (var i = 0; i < N; i++) {
+      var a = (i / N) * Math.PI * 2 - Math.PI / 2;
+      var r = Rr - (i % 3) * 16;
+      var x = C[0] + Math.cos(a) * r, y = C[1] + Math.sin(a) * r;
+      var ln = s("line", { x1: C[0], y1: C[1], x2: x.toFixed(1), y2: y.toFixed(1), class: "viz_net_line" }, dots);
+      ln.style.setProperty("--d", (0.4 + i * 0.03).toFixed(2) + "s");
+      var c = s("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 6, class: "viz_net_dot" + (i % 7 === 0 ? " is-lilac" : "") }, dots);
+      c.style.setProperty("--d", (0.2 + i * 0.03).toFixed(2) + "s");
+    }
+    for (var k = 0; k < 5; k++) {
+      var t = Math.floor((k * N) / 5) + 2;
+      var aa = (t / N) * Math.PI * 2 - Math.PI / 2, rr = Rr - (t % 3) * 16;
+      var pl = s("circle", { r: 3.5, class: "viz_net_pulse" }, svg);
+      pl.style.offsetPath = "path('M" + (C[0] + Math.cos(aa) * rr).toFixed(1) + " " + (C[1] + Math.sin(aa) * rr).toFixed(1) + " L" + C[0] + " " + C[1] + "')";
+      pl.style.setProperty("--d", 2 + k * 0.7 + "s");
+    }
+    s("circle", { cx: C[0], cy: C[1], r: 46, class: "viz_net_core" }, svg);
+    s("text", { x: C[0], y: C[1] + 5, "text-anchor": "middle", class: "viz_net_t" }, svg).textContent = "Secretariat";
+    var lg = h("div", "viz_legend", null, v);
+    h("span", "viz_key is-orange", "<b class='viz_count' data-to='" + N + "'>0</b> member organisations", lg);
+    h("span", "viz_key is-ink", "Secretariat: the connector", lg);
+    h("span", "viz_key is-ring", "Board: guards the mission", lg);
+  };
+
+  /* SafeNet project results: 21 partners, 14,899 cases, 32% removed. */
+  R.safenet = function (v) {
+    caption(v, v.dataset.title || "SafeNet in numbers", "2023–2024");
+    var nums = h("div", "viz_sn_nums", null, v);
+    [["21", "partners"], ["14899", "cases reported"], ["32", "removed", "%"]].forEach(function (n) {
+      var d = h("div", "viz_sn_num", null, nums);
+      var b = h("b", null, null, d);
+      h("span", "viz_count", "0", b).dataset.to = n[0];
+      if (n[2]) b.appendChild(document.createTextNode(n[2]));
+      h("span", null, n[1], d);
+    });
+    var grid = h("div", "viz_sn_grid", null, v);
+    for (var i = 0; i < 100; i++) {
+      var c = h("span", i < 32 ? "is-on" : null, null, grid);
+      c.style.setProperty("--d", (i < 32 ? 0.6 + i * 0.035 : 0.2 + (i % 10) * 0.02) + "s");
+    }
+    var lg = h("div", "viz_legend", null, v);
+    h("span", "viz_key is-orange", "Removed after our report", lg);
+    h("span", "viz_key is-sand", "Still online", lg);
+  };
+
+  function countUp(v) {
+    v.querySelectorAll(".viz_count[data-to]").forEach(function (b) {
+      var to = +b.dataset.to, t0 = null, dur = 1400;
+      var fmt = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+      if (reduce) { b.textContent = fmt(to); return; }
+      requestAnimationFrame(function step(t) {
+        if (t0 == null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        b.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    });
+  }
+
   /* Bands, statements and photo bands: add .is-in when they enter. */
   inachPage(function (root) {
     var els = root.querySelectorAll(".content_band, .content_statement, .content_photo_fig");
@@ -240,6 +307,7 @@
           es.forEach(function (e) {
             if (!e.isIntersecting) return;
             e.target.classList.add("is-in");
+            countUp(e.target);
             io.unobserve(e.target);
           });
         }, { threshold: 0.35 })
@@ -251,7 +319,7 @@
       v.innerHTML = "";
       v.classList.add("viz-" + v.dataset.viz);
       try { fn(v); } catch (e) { console.error("[inach viz]", e); return; }
-      if (io) io.observe(v); else v.classList.add("is-in");
+      if (io) io.observe(v); else { v.classList.add("is-in"); countUp(v); }
     });
     return function () { if (io) io.disconnect(); };
   });
