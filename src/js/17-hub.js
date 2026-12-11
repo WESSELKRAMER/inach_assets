@@ -6,6 +6,11 @@ inachPage(function (root) {
     var slug = a.getAttribute("data-hub-slug");
     if (slug) a.setAttribute("href", "/reports/" + slug);
   });
+  /* Same for news, project and member cards: data-cms-base + data-cms-slug. */
+  root.querySelectorAll("a[data-cms-slug][data-cms-base]").forEach(function (a) {
+    var slug = a.getAttribute("data-cms-slug");
+    if (slug) a.setAttribute("href", a.getAttribute("data-cms-base") + slug);
+  });
 });
 
 /* Audience card icons: soft fade-in when they scroll into view. */
