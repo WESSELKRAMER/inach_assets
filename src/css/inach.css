@@ -1794,7 +1794,10 @@ html.is-dark .viz_rings_legend { color: var(--_thema---text-muted); }
   .viz_case > :nth-child(3) { display: none; }
   .viz_rep_field { grid-template-columns: 5.5rem 1fr; }
   .viz_rings { grid-template-columns: 1fr; }
-  .viz_rep_stamp { top: auto; bottom: .75rem; }
+  .viz_rep_stamp { position: static; justify-self: start; margin-top: .375rem; transform: rotate(-4deg) scale(1.5); }
+  .viz.is-in .viz_rep_stamp { transform: rotate(-4deg); }
+  .viz_fee_svg .viz_tick { font-size: 20px; }
+  .viz_fee_svg .viz_fee_note { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .viz *, .viz *::after { transition: none !important; animation: none !important; }
