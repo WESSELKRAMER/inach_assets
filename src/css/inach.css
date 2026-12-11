@@ -1628,3 +1628,19 @@ html.is-dark .content_head .text-l, html.is-dark .content_body .text-l, html.is-
 html.is-dark .content_timeline, html.is-dark .content_timeline_row, html.is-dark .content_people, html.is-dark .content_person, html.is-dark .content_facts { border-color: var(--_thema---line); }
 html.is-dark .content_note, html.is-dark .content_empty { color: var(--_thema---text-subtle); }
 html.is-dark .content_rich a { color: #b4a1ff; }
+
+/* v1.9.40 — CMS cards, article images, members */
+.content_card > img { width: calc(100% + 4rem); max-width: none; margin: -2rem -2rem .5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .5rem .5rem 0 0; display: block; background-color: #f1e7d3; }
+.content_members_slot .content_card > img { width: 100%; margin: 0 0 .5rem; aspect-ratio: 3 / 1; object-fit: contain; object-position: left center; border-radius: 0; background-color: transparent; }
+.content_card > img:not([src]), .content_card > img[src=""], .content_article > img:not([src]), .content_article > img[src=""] { display: none; }
+.content_article > img { width: 100%; max-width: 44rem; height: auto; border-radius: .5rem; margin-bottom: 2.5rem; display: block; }
+.content_article .button[href="#"], .content_article .button:not([href]) { display: none; }
+.content_list_slot .w-dyn-items, .content_projects_slot .w-dyn-items, .content_members_slot .w-dyn-items { display: grid; }
+.content_cards > .w-dyn-item { display: flex; }
+.content_cards > .w-dyn-item > .content_card { flex: 1; }
+.content_members_slot { margin-top: 2.5rem; }
+@media screen and (max-width: 991px) {
+  .content_card > img { width: calc(100% + 3rem); margin: -1.5rem -1.5rem .5rem; }
+  .content_members_slot .content_card > img { width: 100%; margin: 0 0 .5rem; }
+}
+html.is-dark .content_card > img { background-color: var(--_thema---surface); }
