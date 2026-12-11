@@ -2024,3 +2024,11 @@ html.is-dark .content_section.is-tint .content_head .text-l, html.is-dark .conte
 html.is-dark .content_band { background-color: #b4a1ff; }
 html.is-dark .content_band.is-rust { background-color: #e9b48d; }
 html.is-dark .content_photo_cap { background-color: #dcd3ff; color: #171412; }
+/* v1.9.48 — Page header follows the homepage hero: starts at column 1 */
+.page_header > .container > .page_header_inner { grid-column: 1 / 9; }
+.page_header > .container:has(.page_hero) > .page_header_inner { grid-column: 1 / 7; }
+.page_header > .container > :has(> .page_hero), .page_header > .container > .page_hero { grid-column: 7 / 13; }
+@media screen and (max-width: 991px) {
+  .page_header > .container > .page_header_inner, .page_header > .container:has(.page_hero) > .page_header_inner,
+  .page_header > .container > :has(> .page_hero), .page_header > .container > .page_hero { grid-column: 1 / -1; }
+}
