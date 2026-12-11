@@ -216,6 +216,22 @@
     h("span", null, "Per country, per platform: response time, feedback and removal rate.", foot);
   };
 
+  /* Bands, statements and photo bands: add .is-in when they enter. */
+  inachPage(function (root) {
+    var els = root.querySelectorAll(".content_band, .content_statement, .content_photo_fig");
+    if (!els.length) return;
+    if (reduce || !("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.3 });
+    els.forEach(function (e) { io.observe(e); });
+    return function () { io.disconnect(); };
+  });
+
   inachPage(function (root) {
     var vs = root.querySelectorAll(".viz[data-viz]");
     if (!vs.length) return;
