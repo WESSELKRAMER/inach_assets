@@ -35,6 +35,7 @@
         var L = 1e9, T = 1e9, Rt = -1e9, Bt = -1e9, pad = 32, fade = 64;
         inner.querySelectorAll('.label, h1, h2, h3, p, .button, .text-l').forEach(function (el) {
           var z = el.getBoundingClientRect();
+          if (!/^A$|BUTTON/.test(el.tagName)) { var rg = document.createRange(); rg.selectNodeContents(el); z = rg.getBoundingClientRect(); } // tight text box
           if (!z.width) return;
           L = Math.min(L, z.left); T = Math.min(T, z.top); Rt = Math.max(Rt, z.right); Bt = Math.max(Bt, z.bottom);
         });
@@ -65,7 +66,7 @@
         var wy = Math.cos(v * 4.2 - t * 0.18 + sc * 1.6);
         for (var x = 0; x < W; x++, p += 4) {
           var u = x / W;
-          var val = 0.1 + 0.2 * v + 0.07 * Math.sin(u * 5.5 + t * 0.23 + sc * 2.2) * wy;
+          var val = 0.14 + 0.22 * v + 0.07 * Math.sin(u * 5.5 + t * 0.23 + sc * 2.2) * wy;
           var dx = (u - px) * asp * 0.55, dy = v - py;
           val += (0.16 + amp) * Math.exp(-(dx * dx + dy * dy) * k);
           var ex = (u - cx) / rx, ey = (v - cy) / ry; ex *= ex; ey *= ey; var e = Math.sqrt(Math.sqrt(ex * ex + ey * ey)); // rounded rectangle
@@ -73,7 +74,7 @@
           var m = (e - 1) / ((fx / rx + fy / ry) * 0.5);
           if (m < 1) val *= m * m * (3 - 2 * m);
           if (val > B[by + (x & 7)]) {
-            d[p] = INK[0]; d[p + 1] = INK[1]; d[p + 2] = INK[2]; d[p + 3] = 46;
+            d[p] = INK[0]; d[p + 1] = INK[1]; d[p + 2] = INK[2]; d[p + 3] = 58;
           } else d[p + 3] = 0;
         }
       }
