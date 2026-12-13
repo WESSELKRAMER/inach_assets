@@ -20,6 +20,8 @@
     var W = 0, H = 0, cell = 6, img = null, w = 0, h = 0;
     var px = 0.72, py = 0.62, tx = px, ty = py, hover = false, amp = 0, ampT = 0;
     var raf = 0, visible = false, last = 0, t0 = performance.now();
+    var inner = band.querySelector('.content_band_inner') || band.querySelector('.container');
+    var cx = 0.5, cy = 0.5, rx = 0.3, ry = 0.3, fx = 0.1, fy = 0.1; // clear zone around the text
 
     function size() {
       var r = band.getBoundingClientRect();
@@ -29,6 +31,12 @@
       H = Math.max(1, Math.ceil(h / cell));
       cv.width = W; cv.height = H;
       img = ctx.createImageData(W, H);
+      if (inner) { // ellipse around the text block, with a soft edge
+        var q = inner.getBoundingClientRect(), pad = 40, fade = 72;
+        cx = (q.left + q.width / 2 - r.left) / w; cy = (q.top + q.height / 2 - r.top) / h;
+        rx = (q.width / 2 + pad) / w * 1.18; ry = (q.height / 2 + pad) / h * 1.18;
+        fx = fade / w; fy = fade / h;
+      }
       draw(performance.now());
     }
 
@@ -54,6 +62,10 @@
           var val = 0.06 + 0.2 * v + 0.07 * Math.sin(u * 5.5 + t * 0.23 + sc * 2.2) * wy;
           var dx = (u - px) * asp * 0.55, dy = v - py;
           val += (0.16 + amp) * Math.exp(-(dx * dx + dy * dy) * k);
+          var ex = (u - cx) / rx, ey = (v - cy) / ry, e = Math.sqrt(ex * ex + ey * ey);
+          if (e < 1) { d[p + 3] = 0; continue; }
+          var m = (e - 1) / ((fx / rx + fy / ry) * 0.5);
+          if (m < 1) val *= m * m * (3 - 2 * m);
           if (val > B[by + (x & 7)]) {
             d[p] = INK[0]; d[p + 1] = INK[1]; d[p + 2] = INK[2]; d[p + 3] = 46;
           } else d[p + 3] = 0;

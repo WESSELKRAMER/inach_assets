@@ -2036,3 +2036,5 @@ html.is-dark .content_photo_cap { background-color: #dcd3ff; color: #171412; }
 .content_band_dither { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; opacity: 0; transition: opacity 1.4s ease; }
 .content_band.is-in .content_band_dither { opacity: 1; }
 .content_band.is-rust .content_band_dither { filter: hue-rotate(150deg) saturate(.6); }
+/* v1.9.50 — Bands: dither only, no circle art */
+.content_band .content_band_art { display: none; }
