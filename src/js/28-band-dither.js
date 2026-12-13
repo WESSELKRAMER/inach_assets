@@ -32,9 +32,15 @@
       cv.width = W; cv.height = H;
       img = ctx.createImageData(W, H);
       if (inner) { // ellipse around the text block, with a soft edge
-        var q = inner.getBoundingClientRect(), pad = 40, fade = 72;
-        cx = (q.left + q.width / 2 - r.left) / w; cy = (q.top + q.height / 2 - r.top) / h;
-        rx = (q.width / 2 + pad) / w * 1.18; ry = (q.height / 2 + pad) / h * 1.18;
+        var L = 1e9, T = 1e9, Rt = -1e9, Bt = -1e9, pad = 32, fade = 64;
+        inner.querySelectorAll('.label, h1, h2, h3, p, .button, .text-l').forEach(function (el) {
+          var z = el.getBoundingClientRect();
+          if (!z.width) return;
+          L = Math.min(L, z.left); T = Math.min(T, z.top); Rt = Math.max(Rt, z.right); Bt = Math.max(Bt, z.bottom);
+        });
+        if (Rt < L) { var q = inner.getBoundingClientRect(); L = q.left; T = q.top; Rt = q.right; Bt = q.bottom; }
+        cx = ((L + Rt) / 2 - r.left) / w; cy = ((T + Bt) / 2 - r.top) / h;
+        rx = ((Rt - L) / 2 + pad) / w; ry = ((Bt - T) / 2 + pad) / h;
         fx = fade / w; fy = fade / h;
       }
       draw(performance.now());
@@ -59,10 +65,10 @@
         var wy = Math.cos(v * 4.2 - t * 0.18 + sc * 1.6);
         for (var x = 0; x < W; x++, p += 4) {
           var u = x / W;
-          var val = 0.06 + 0.2 * v + 0.07 * Math.sin(u * 5.5 + t * 0.23 + sc * 2.2) * wy;
+          var val = 0.1 + 0.2 * v + 0.07 * Math.sin(u * 5.5 + t * 0.23 + sc * 2.2) * wy;
           var dx = (u - px) * asp * 0.55, dy = v - py;
           val += (0.16 + amp) * Math.exp(-(dx * dx + dy * dy) * k);
-          var ex = (u - cx) / rx, ey = (v - cy) / ry, e = Math.sqrt(ex * ex + ey * ey);
+          var ex = (u - cx) / rx, ey = (v - cy) / ry; ex *= ex; ey *= ey; var e = Math.sqrt(Math.sqrt(ex * ex + ey * ey)); // rounded rectangle
           if (e < 1) { d[p + 3] = 0; continue; }
           var m = (e - 1) / ((fx / rx + fy / ry) * 0.5);
           if (m < 1) val *= m * m * (3 - 2 * m);
