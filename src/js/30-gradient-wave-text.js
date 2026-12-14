@@ -16,13 +16,16 @@ inachPage(function (root) {
   const splits = [], offs = [];
   /* Dark mode: the default ink start colour flips to paper. */
   const dark = () => document.documentElement.classList.contains("is-dark");
-  const startColor = (a) => (dark() && /23,\s*20,\s*18/.test(a) ? a.replace(/23,\s*20,\s*18/, "245, 242, 236") : a);
+  /* Headings on a light surface (paper collage, peach pillar) keep the ink
+     start colour in dark mode too. */
+  const LIGHT = ".crowd_content, .pillars_body.is-empowerment, [data-light-surface]";
+  const startColor = (a, h) => (dark() && !(h && h.closest(LIGHT)) && /23,\s*20,\s*18/.test(a) ? a.replace(/23,\s*20,\s*18/, "245, 242, 236") : a);
   function initGradientWaveText() {
     root.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
       const sS = h.getAttribute("data-gradient-wave-scroll-start") || "top 90%";
       const sE = h.getAttribute("data-gradient-wave-scroll-end") || "center 40%";
       const cA = h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
-      let cS = startColor(cA);
+      let cS = startColor(cA, h);
       /* Wave colour follows the palette: old orange/peach attributes in
          Webflow map to lilac (on dark panels: light lilac). */
       const WAVE = { "#fd622e": "#b4a1ff", "#f4481e": "#b4a1ff", "#f84131": "#b4a1ff", "#f2c29f": "#dcd3ff", "#e9b48d": "#dcd3ff" };
@@ -50,7 +53,7 @@ inachPage(function (root) {
           /* Theme switch: played chars inherit (no inline colour); chars
              still waiting move to the new start colour. */
           const onTheme = () => {
-            cS = startColor(cA);
+            cS = startColor(cA, h);
             chars.forEach((c) => {
               gsap.killTweensOf(c);
               if (aC.has(c)) gsap.set(c, { clearProps: "color" });

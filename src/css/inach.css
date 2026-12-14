@@ -2039,12 +2039,23 @@ html.is-dark .content_photo_cap { background-color: #dcd3ff; color: #171412; }
 /* v1.9.50 — Bands: dither only, no circle art */
 .content_band .content_band_art { display: none; }
 /* v1.9.54 — Inline text links in the primary button colour */
-main p a:not([class]), main li a:not([class]), main .w-richtext a, main .content_rich a, main .content_body a:not([class]) { color: var(--_palet---brand--lilac-deep, #3f2d9e); text-decoration-thickness: 1px; text-underline-offset: .18em; transition: color .2s ease; }
-main p a:not([class]):hover, main li a:not([class]):hover, main .w-richtext a:hover, main .content_rich a:hover { color: #2d1f7a; }
-html.is-dark main p a:not([class]), html.is-dark main li a:not([class]), html.is-dark main .w-richtext a, html.is-dark main .content_rich a, html.is-dark main .content_body a:not([class]) { color: var(--_palet---brand--lilac, #b4a1ff); }
-html.is-dark main p a:not([class]):hover, html.is-dark main li a:not([class]):hover, html.is-dark main .w-richtext a:hover { color: #dcd3ff; }
+main :is(p, li) a:not([class*="button"]):not([class*="btn"]):not([class*="link"]):not([class*="card"]), main .w-richtext a, main .content_rich a { color: var(--_palet---brand--lilac-deep, #3f2d9e); text-decoration-thickness: 1px; text-underline-offset: .18em; transition: color .2s ease; }
+main :is(p, li) a:not([class*="button"]):not([class*="btn"]):not([class*="link"]):not([class*="card"]):hover, main .w-richtext a:hover, main .content_rich a:hover { color: #2d1f7a; }
+html.is-dark main :is(p, li) a:not([class*="button"]):not([class*="btn"]):not([class*="link"]):not([class*="card"]), html.is-dark main .w-richtext a, html.is-dark main .content_rich a { color: var(--_palet---brand--lilac, #b4a1ff); }
+html.is-dark main :is(p, li) a:not([class*="button"]):not([class*="btn"]):not([class*="link"]):not([class*="card"]):hover, html.is-dark main .w-richtext a:hover, html.is-dark main .content_rich a:hover { color: #dcd3ff; }
 
 /* Hero rays: hard block shadow (like the other collage cut-outs) and a light dither in the red */
 .hero_rays { filter: drop-shadow(.3rem .3rem 0 #171412); }
 .hero_ray::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at center, rgba(23, 20, 18, .32) .7px, transparent 1.15px), radial-gradient(circle at center, rgba(23, 20, 18, .22) .7px, transparent 1.15px); background-size: 4px 4px, 4px 4px; background-position: 0 0, 2px 2px; -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 45%, transparent 85%); mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 45%, transparent 85%); pointer-events: none; }
 html.is-dark .hero_rays { filter: drop-shadow(.3rem .3rem 0 #000); }
+
+/* Dark mode: light surfaces keep light-mode text (peach pillar, paper crowd collage, white pillar sheets) */
+html.is-dark .pillars_tab.is-empowerment, html.is-dark .pillars_body.is-empowerment, html.is-dark .crowd_content {
+  --_thema---text: #171412; --_thema---text-muted: #4f4842; --_thema---text-subtle: #6b625b; --_thema---text-faint: #a39991;
+  color: #171412;
+}
+html.is-dark .pillars_tab.is-empowerment :is(span, p, h2, h3, .label),
+html.is-dark .pillars_body.is-empowerment :is(h2, h3, p, .heading-l, .label),
+html.is-dark .crowd_content :is(h1, h2, h3, p, .heading-l, .heading-xl, .label) { color: #171412; }
+html.is-dark .crowd_content :is(.text-m, .text-l), html.is-dark .pillars_body.is-empowerment :is(.text-m, .text-l) { color: #3b3531; }
+html.is-dark .pillars_sheet .label { color: #6b625b; }
