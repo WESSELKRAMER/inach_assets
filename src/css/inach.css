@@ -2059,10 +2059,6 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 .nav_link, .nav_dd_toggle { white-space: nowrap; }
 @media screen and (min-width: 992px) and (max-width: 1279px) { .nav_menu .nav_link { padding-left: 8px; padding-right: 6px; font-size: 14px; } }
 /* v1.9.59 — Peach #f0c2a0 where Wessel asked for it */
-.hub_panel, .hub_tab, html.is-dark .hub_panel, html.is-dark .hub_tab { background-color: #f0c2a0; color: #171412; }
-.hub_panel :is(h2, .heading-l, p, .text-m), html.is-dark .hub_panel :is(h2, .heading-l, p, .text-m) { color: #171412; }
-.hub_panel .text-m, html.is-dark .hub_panel .text-m { color: #3b3531; }
-.hub_tab, .hub_tab *, html.is-dark .hub_tab, html.is-dark .hub_tab * { color: #171412; }
 .team_shape { background-color: #f0c2a0; }
 .hub_feature { background-color: #f0c2a0; }
 .hub_feature .label, .hub_feature [class*="label"] { color: #932f1e; }
