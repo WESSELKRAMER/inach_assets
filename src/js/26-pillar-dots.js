@@ -28,6 +28,7 @@
   }
 
   /* Shared pointer state (page coordinates) and scroll velocity. */
+  var SAFARI = document.documentElement.classList.contains("is-safari");
   var ptr = { x: -1e4, y: -1e4, on: false }, lastY = window.scrollY, scrollV = 0;
   var icons = [], raf = 0;
 
@@ -44,7 +45,7 @@
     return ic;
   }
   function size(ic) {
-    var r = ic.box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = ic.box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, SAFARI ? 1.5 : 2);
     if (!r.width) return;
     ic.s = r.width / W;
     ic.cv.width = Math.round(r.width * dpr);
@@ -139,7 +140,9 @@
     window.addEventListener("touchend", function () { ptr.on = false; wake(); }, { passive: true });
     document.addEventListener("pointerleave", function () { ptr.on = false; wake(); });
     window.addEventListener("pointerdown", function (e) { pulse(e.pageX, e.pageY); }, { passive: true });
-    window.addEventListener("scroll", function () {
+    /* Safari: no scroll-driven wobble; redrawing the dot canvases on every
+       scroll frame made scrolling heavy there. */
+    if (!SAFARI) window.addEventListener("scroll", function () {
       var y = window.scrollY; scrollV += (y - lastY) * 0.5; lastY = y;
       if (icons.some(function (ic) { return ic.live; })) wake();
     }, { passive: true });

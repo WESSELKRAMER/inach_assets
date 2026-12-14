@@ -2080,10 +2080,14 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 @media screen and (min-width: 992px) and (max-width: 1439px) {
   .page_header > .container > :has(> .page_hero), .page_header > .container > .page_hero { padding-left: clamp(1.5rem, 4vw, 3.5rem); }
 }
-/* Safari: animated collage layers get their own layer so loops don't repaint the big PNGs */
-[data-fx] [data-l][data-s] { will-change: transform, opacity; }
 /* Pause endless animations off screen (see 37-offscreen-pause.js) */
 .is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
 /* Donate bar: the match label always fits; the grant part gives way */
 .viz_gap_grant { flex: 0 1 85%; min-width: 0; overflow: hidden; }
 .viz_gap_match { flex: 1 0 auto; }
+/* v1.9.66 — Safari rendering: the footer wordmark animates in its own layer so its
+   repaint doesn't spill over the footer; in Safari only the roll plays (no colour wave,
+   which repainted the whole masked SVG every frame). */
+.footer_wordmark .logo_anim { will-change: transform; }
+html.is-safari .footer_wordmark .is-logo-anim .logo_letter { animation: inach-roll 0.55s cubic-bezier(0.55, 0, 0.2, 1) both; animation-delay: var(--wd); }
+html.is-safari .footer_wordmark .is-logo-anim .logo_globe { animation: none; }

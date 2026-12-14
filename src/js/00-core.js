@@ -1,3 +1,7 @@
+/* Safari flag for rendering-heavy fallbacks (html.is-safari). */
+(function () {
+  if (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)) document.documentElement.classList.add("is-safari");
+})();
 /* Page lifecycle. Modules that work on page content register with
    inachPage(fn): fn(root) runs once on the first load (root = document) and
    again after every Barba page swap (root = the new <main> container). It may
