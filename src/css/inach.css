@@ -2066,3 +2066,7 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 .team_shape { background-color: #f0c2a0; }
 .hub_feature { background-color: #f0c2a0; }
 .hub_feature .label, .hub_feature [class*="label"] { color: #932f1e; }
+/* v1.9.60 — Page headers without a hero visual line up with the content below (columns 2/12) */
+@media screen and (min-width: 992px) {
+  .page_header > .container:not(:has(.page_hero)) > .page_header_inner { grid-column: 2 / 10; }
+}
