@@ -28,7 +28,7 @@ inachPage(function (root) {
       let cS = startColor(cA, h);
       /* Wave colour follows the palette: old orange/peach attributes in
          Webflow map to lilac (on dark panels: light lilac). */
-      const WAVE = { "#fd622e": "#b4a1ff", "#f4481e": "#b4a1ff", "#f84131": "#b4a1ff", "#f2c29f": "#dcd3ff", "#e9b48d": "#dcd3ff", "#f0c2a0": "#dcd3ff" };
+      const WAVE = { "#fd622e": "#b4a1ff", "#f4481e": "#b4a1ff", "#f84131": "#b4a1ff", "#f2c29f": "#dcd3ff", "#e9b48d": "#dcd3ff" };
       const cWa = (h.getAttribute("data-gradient-wave-color-wave") || "#F84131").toLowerCase();
       const cW = WAVE[cWa] || cWa;
       const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;
