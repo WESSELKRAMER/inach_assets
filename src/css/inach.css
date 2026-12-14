@@ -2076,3 +2076,9 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 /* Grey "fade" spans inside wave headings (members_fade on /network) fought the
    highlight: played chars inherit their colour, so the last lines stayed grey. */
 [data-gradient-wave-text] [class*="_fade"] { color: inherit; }
+/* v1.9.64 — Header with hero visual: more air between text and visual on small desktops */
+@media screen and (min-width: 992px) and (max-width: 1439px) {
+  .page_header > .container > :has(> .page_hero), .page_header > .container > .page_hero { padding-left: clamp(1.5rem, 4vw, 3.5rem); }
+}
+/* Safari: animated collage layers get their own layer so loops don't repaint the big PNGs */
+[data-fx] [data-l][data-s] { will-change: transform, opacity; }
