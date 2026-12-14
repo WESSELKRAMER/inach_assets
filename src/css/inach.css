@@ -2087,3 +2087,29 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 .footer_wordmark .logo_anim { will-change: transform; }
 html.is-safari .footer_wordmark .is-logo-anim .logo_letter { animation: inach-roll 0.55s cubic-bezier(0.55, 0, 0.2, 1) both; animation-delay: var(--wd); }
 html.is-safari .footer_wordmark .is-logo-anim .logo_globe { animation: none; }
+
+/* Orbit: Network card, dashes run from one computer to the other.
+   Positions are in pixels of the 330x234 source PNG. */
+.orbit_net { display: block; }
+.orbit_net > img { display: block; width: 100%; height: auto; }
+.orbit_net_flow {
+  position: absolute;
+  left: calc(114 / 330 * 100%);
+  top: calc(125 / 234 * 100%);
+  width: calc(103 / 330 * 100%);
+  height: calc(4 / 234 * 100%);
+  overflow: hidden;
+  background: #fffeff;
+}
+.orbit_net_flow > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(119 / 103 * 100%);
+  background: repeating-linear-gradient(90deg, #f64821 0 calc(7 / 119 * 100%), transparent 0 calc(16 / 119 * 100%));
+  transform: translateX(calc(-16 / 119 * 100%));
+  animation: orbit-net-flow 1.1s steps(4) infinite;
+}
+@keyframes orbit-net-flow { to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .orbit_net_flow > span { animation: none; } }

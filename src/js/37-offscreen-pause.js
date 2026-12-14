@@ -3,7 +3,7 @@
    CPU every frame, even off screen. */
 inachPage(function (root) {
   if (!("IntersectionObserver" in window)) return;
-  const els = (root || document).querySelectorAll(".viz, .content_band, [data-typewriter-marker]");
+  const els = (root || document).querySelectorAll(".viz, .content_band, [data-typewriter-marker], [data-orbit]");
   if (!els.length) return;
   const io = new IntersectionObserver((en) => {
     en.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting));

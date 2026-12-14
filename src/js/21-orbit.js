@@ -8,6 +8,20 @@
   function init(root) {
     var el = (root || document).querySelector("[data-orbit]");
     if (!el) return;
+    /* The Network card is a flat PNG; wrap it so a strip of marching dashes
+       can sit exactly over the dotted line between the two computers. */
+    var net = el.querySelector('img.orbit_item[src*="orbit-network"]');
+    if (net && !net.parentElement.classList.contains("orbit_net")) {
+      var wrap = document.createElement("span"),
+        flow = document.createElement("span");
+      wrap.className = "orbit_item orbit_net";
+      flow.className = "orbit_net_flow";
+      flow.innerHTML = "<span></span>";
+      net.classList.remove("orbit_item");
+      net.parentElement.insertBefore(wrap, net);
+      wrap.appendChild(net);
+      wrap.appendChild(flow);
+    }
     var items = [].slice.call(el.querySelectorAll(".orbit_item")),
       reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
       tablet = matchMedia("(max-width: 991px)"),
