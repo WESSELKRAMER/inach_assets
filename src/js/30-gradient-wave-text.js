@@ -23,7 +23,16 @@ inachPage(function (root) {
   function initGradientWaveText() {
     root.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
       const sS = h.getAttribute("data-gradient-wave-scroll-start") || "top 90%";
-      const sE = h.getAttribute("data-gradient-wave-scroll-end") || "center 40%";
+      /* Default end: the wave is done once the heading's top reaches 45% of the
+         viewport, or its bottom reaches 85% (tall headings), whichever comes
+         first, and never past the end of the page. With "center 40%" tall
+         headings stayed half faded while fully in view. */
+      const sE = h.getAttribute("data-gradient-wave-scroll-end") || (() => {
+        const r = h.getBoundingClientRect(), y = window.scrollY + r.top, vh = window.innerHeight;
+        const start = y - vh * 0.9;
+        const end = Math.min(y - vh * 0.45, y + r.height - vh * 0.85, ScrollTrigger.maxScroll(window) - 2);
+        return Math.max(end, start + 40);
+      });
       /* Hub panel is peach now: ink start colour and a rust wave. */
       const onPeach = !!h.closest(".hub_panel");
       const cA = onPeach ? "rgba(23, 20, 18, 0.2)" : h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
