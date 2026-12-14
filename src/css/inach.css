@@ -2073,3 +2073,6 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 /* Less air between a header without hero and the first section */
 .page_header:not(:has(.page_hero)) { padding-bottom: 0; }
 .page_header:not(:has(.page_hero)) + .content_section { padding-top: var(--_layout---space--block, 4rem); }
+/* Grey "fade" spans inside wave headings (members_fade on /network) fought the
+   highlight: played chars inherit their colour, so the last lines stayed grey. */
+[data-gradient-wave-text] [class*="_fade"] { color: inherit; }
