@@ -8,6 +8,7 @@
     { re: /c01-base-v3\.png/, from: [180, 161, 255] },
     { re: /c03-base-lila-v2\.png/, from: [220, 211, 255] },
     { re: /crowd-(vlak|straal\d)-v2\.png/, from: [244, 72, 30] },
+    { re: /orbit-est-2002\.png/, from: [252, 246, 238] },
   ];
   const cache = new Map();
   function recolor(src, from) {
