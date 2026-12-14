@@ -408,7 +408,7 @@ html.lenis body {
 .briefje {
   width: 98%;
   margin: 2.2cqw auto;
-  padding: 6.72cqw 7.24cqw 9.82cqw;
+  padding: 6.72cqw 7.24cqw 7.2cqw;
   transform: rotate(2.5deg);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6.72cqw), calc(100% - 14.99cqw) 100%, 0 100%);
 }
