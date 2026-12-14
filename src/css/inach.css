@@ -2070,3 +2070,6 @@ html.is-dark .pillars_sheet .label { color: #6b625b; }
 @media screen and (min-width: 992px) {
   .page_header > .container:not(:has(.page_hero)) > .page_header_inner { grid-column: 2 / 10; }
 }
+/* Less air between a header without hero and the first section */
+.page_header:not(:has(.page_hero)) { padding-bottom: 0; }
+.page_header:not(:has(.page_hero)) + .content_section { padding-top: var(--_layout---space--block, 4rem); }
