@@ -59,8 +59,8 @@ inachPage(function (root) {
           };
           document.addEventListener("inach:theme", onTheme);
           offs.push(() => document.removeEventListener("inach:theme", onTheme));
-          const sync = () => {
-            const n = Math.round(pr.value * chars.length);
+          const sync = (p) => {
+            const n = Math.round((p == null ? pr.value : p) * chars.length);
             chars.forEach((c, i) => {
               const on = i < n;
               gsap.killTweensOf(c);
@@ -104,16 +104,19 @@ inachPage(function (root) {
                 start: sS,
                 end: sE,
                 scrub: sV,
-                onRefresh: () => {
+                /* After a refresh or re-split, colours follow the scroll
+                   position at once (no wave), so a finished heading never
+                   falls back to the start colour. */
+                onRefresh: (st) => {
                   rdy = false;
-                  sync();
+                  sync(st.progress);
                   requestAnimationFrame(() => {
                     rdy = true;
                   });
                 },
               },
               onUpdate: () => {
-                if (!rdy) return;
+                if (!rdy) return sync();
                 const n = Math.round(pr.value * chars.length);
                 chars.forEach((c, i) => {
                   const on = i < n;
