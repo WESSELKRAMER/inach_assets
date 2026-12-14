@@ -18,19 +18,21 @@ inachPage(function (root) {
   const dark = () => document.documentElement.classList.contains("is-dark");
   /* Headings on a light surface (paper collage, peach pillar) keep the ink
      start colour in dark mode too. */
-  const LIGHT = ".crowd_content, .pillars_body.is-empowerment, [data-light-surface]";
+  const LIGHT = ".crowd_content, .pillars_body.is-empowerment, .hub_panel, [data-light-surface]";
   const startColor = (a, h) => (dark() && !(h && h.closest(LIGHT)) && /23,\s*20,\s*18/.test(a) ? a.replace(/23,\s*20,\s*18/, "245, 242, 236") : a);
   function initGradientWaveText() {
     root.querySelectorAll("[data-gradient-wave-text]").forEach((h) => {
       const sS = h.getAttribute("data-gradient-wave-scroll-start") || "top 90%";
       const sE = h.getAttribute("data-gradient-wave-scroll-end") || "center 40%";
-      const cA = h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
+      /* Hub panel is peach now: ink start colour and a rust wave. */
+      const onPeach = !!h.closest(".hub_panel");
+      const cA = onPeach ? "rgba(23, 20, 18, 0.2)" : h.getAttribute("data-gradient-wave-color-start") || "rgba(255,255,255,0.2)";
       let cS = startColor(cA, h);
       /* Wave colour follows the palette: old orange/peach attributes in
          Webflow map to lilac (on dark panels: light lilac). */
       const WAVE = { "#fd622e": "#b4a1ff", "#f4481e": "#b4a1ff", "#f84131": "#b4a1ff", "#f2c29f": "#dcd3ff", "#e9b48d": "#dcd3ff" };
       const cWa = (h.getAttribute("data-gradient-wave-color-wave") || "#F84131").toLowerCase();
-      const cW = WAVE[cWa] || cWa;
+      const cW = onPeach ? "#932f1e" : WAVE[cWa] || cWa;
       const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;
       const sV = parseFloat(h.getAttribute("data-gradient-wave-scrub")) || 0.1;
       /* Played chars end without an inline colour so they inherit the
