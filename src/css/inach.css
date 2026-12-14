@@ -845,7 +845,7 @@ html.lenis body {
   overflow: visible;
 }
 .orbit.is-3d .orbit_item {
-  will-change: transform, left, top;
+  will-change: transform;
 }
 @media (max-width: 991px) {
   .orbit.is-3d {

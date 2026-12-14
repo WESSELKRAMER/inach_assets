@@ -74,18 +74,23 @@
       place();
     }
 
+    /* Position with transform only (no left/top layout per frame) and touch
+       z-index only when it changes: both were heavy in Safari. */
     function place() {
       items.forEach(function (it, i) {
         var a = ((angle + 36 * i) * Math.PI) / 180,
           depth = -Math.cos(a), // -1 back (top), 1 front (bottom)
           t = (depth + 1) / 2,
-          k = 0.62 + 0.5 * t;
-        it.style.left = g.cx + g.rx * Math.sin(a) + "px";
-        it.style.top = g.cy + g.ry * depth + "px";
-        it.style.transform = "translate(-50%,-50%) scale(" + k.toFixed(3) + ")";
-        it.style.opacity = (0.45 + 0.55 * Math.min(1, t * 1.6)).toFixed(3);
+          k = 0.62 + 0.5 * t,
+          x = g.cx + g.rx * Math.sin(a),
+          y = g.cy + g.ry * depth;
+        if (!it._pos) { it.style.left = "0px"; it.style.top = "0px"; it._pos = 1; }
+        it.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) translate(-50%,-50%) scale(" + k.toFixed(3) + ")";
+        var o = (0.45 + 0.55 * Math.min(1, t * 1.6)).toFixed(2);
+        if (it._o !== o) { it.style.opacity = o; it._o = o; }
         /* Back half stays under the text layer, front half goes over it. */
-        it.style.zIndex = depth < 0 ? 0 : 1 + Math.round(t * 20);
+        var z = depth < 0 ? 0 : 1 + Math.round(t * 20);
+        if (it._z !== z) { it.style.zIndex = z; it._z = z; }
       });
     }
 
