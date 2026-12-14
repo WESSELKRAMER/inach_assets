@@ -2113,3 +2113,10 @@ html.is-safari .footer_wordmark .is-logo-anim .logo_globe { animation: none; }
 }
 @keyframes orbit-net-flow { to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .orbit_net_flow > span { animation: none; } }
+
+/* "Get involved" (Support) and "Stay informed" (footer newsletter) only on
+   the homepage and Contact. The footer stays put during Barba transitions,
+   but data-wf-page on <html> is updated, so this follows navigation. */
+html:not([data-wf-page="6b128868671ffd33df4994e1"]):not([data-wf-page="6b1bbddfefae9e81039ae076"]) :is(.support, .footer_news) {
+  display: none;
+}
