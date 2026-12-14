@@ -61,12 +61,16 @@ inachPage(function (root) {
           offs.push(() => document.removeEventListener("inach:theme", onTheme));
           const sync = (p) => {
             const n = Math.round((p == null ? pr.value : p) * chars.length);
+            /* One-way: chars that have played stay inked. A refresh can move
+               the trigger's end (layout shifts, late images), which used to
+               run the wave in reverse on the last lines. */
             chars.forEach((c, i) => {
-              const on = i < n;
+              if (aC.has(c)) return;
               gsap.killTweensOf(c);
-              gsap.set(c, on ? { clearProps: "color" } : { color: cS });
-              if (on) aC.add(c);
-              else aC.delete(c);
+              if (i < n) {
+                aC.add(c);
+                gsap.set(c, { clearProps: "color" });
+              } else gsap.set(c, { color: cS });
             });
           };
           const wave = () => {
@@ -124,11 +128,6 @@ inachPage(function (root) {
                     aC.add(c);
                     gsap.killTweensOf(c);
                     played(c);
-                  }
-                  if (!on && aC.has(c)) {
-                    aC.delete(c);
-                    gsap.killTweensOf(c);
-                    gsap.to(c, { color: cS, duration: wD * 0.5, ease: "none" });
                   }
                 });
               },
