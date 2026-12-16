@@ -2468,3 +2468,14 @@ html.is-dark .viz_key.is-deep::before { background: #7f6be8; }
 
 /* v1.9.99 — News list: at most 3 columns */
 @media (min-width: 992px) { [data-news-list] .w-dyn-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* v1.9.100 — Featured news card: primary CTA instead of the text link */
+[data-news-list] .news_cta { display: none; }
+@media (min-width: 768px) {
+  [data-news-list] .is-featured .text-link { display: none; }
+  [data-news-list] .is-featured .news_cta { display: inline-flex; justify-self: start; align-self: end; margin-bottom: 2.5rem; }
+}
+@media (max-width: 767px) {
+  [data-news-list] .is-featured .text-link { display: none; }
+  [data-news-list] .is-featured .news_cta { display: inline-flex; align-self: flex-start; }
+}

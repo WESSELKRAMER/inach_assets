@@ -52,6 +52,18 @@ inachPage(function (root) {
   var items = [].slice.call(list.querySelectorAll(".w-dyn-item"));
   if (!items.length) return;
   items[0].classList.add("is-featured");
+  /* Each card gets a primary-button version of "Read more" (spans, since the
+     card itself is the link); CSS shows it only on the featured card. */
+  var ARROW = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14" height="14" width="14"><path stroke-linecap="square" stroke-width="1.8" stroke="currentColor" d="M2 12L11.3 2.7M12 9.5V2H4.5"></path></svg>';
+  items.forEach(function (it) {
+    var link = it.querySelector(".text-link");
+    if (!link || it.querySelector(".news_cta")) return;
+    var b = document.createElement("span");
+    b.className = "button news_cta";
+    b.innerHTML = '<span class="btn_label"><span class="btn_text">' + link.textContent.trim() + '</span></span>' +
+      '<span class="button_icon"><span class="btn_icon_mask"><span class="btn_icon_list"><span>' + ARROW + "</span><span>" + ARROW + "</span></span></span></span>";
+    link.parentNode.insertBefore(b, link.nextSibling);
+  });
   function type(it) {
     var l = it.querySelector(".content_card_meta .label");
     return l ? l.textContent.trim() : "";
