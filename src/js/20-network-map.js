@@ -12,7 +12,7 @@
   var VIEWS = {
     europe: { lon: [-12, 44], lat: [30, 71] },
     /* World opens a little zoomed in and anchored left (Alaska at the edge). */
-    world: { lon: [-172, 108], lat: [-56, 80], left: true },
+    world: { lon: [-172, 40], lat: [-56, 80], left: true },
   };
 
   function miller(lat) {
@@ -233,6 +233,8 @@
     function fit(name) {
       var r = rectOf(name);
       var kk = Math.min(W / (r.x1 - r.x0), H / (r.y1 - r.y0));
+      /* Left-anchored views fill the height and run off the right edge;
+         lon[1] is only the minimum that must stay visible (Europe, Africa). */
       var x = VIEWS[name].left ? r.x0 + W / 2 / kk : (r.x0 + r.x1) / 2;
       return clampView(x, (r.y0 + r.y1) / 2, kk);
     }
