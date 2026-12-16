@@ -2486,3 +2486,22 @@ html.is-dark .content_members_slot .is-wall .content_card { background-color: #f
 html.is-dark .is-wall .content_card .heading-s, html.is-dark .is-wall .content_card_meta, html.is-dark .is-wall .content_card .label, html.is-dark .is-wall .content_card .text-link { color: #171412; }
 html.is-dark .content_members_slot .is-wall .content_card:hover, html.is-dark .content_members_slot .is-wall .content_card:focus-visible { background-color: #aeb6f6; border-color: #aeb6f6; }
 html.is-dark .is-wall .content_card > img { background-color: transparent; }
+
+/* v1.9.105 — Donate card in peach; digest panel in lilac; soft dither corners (46-soft-dither.js) */
+.sup2_card.is-donate { --sup-c: #e9b48d; --sup-t: #171412; overflow: visible; }
+.soft_dither { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0 !important; pointer-events: none; border-radius: inherit; image-rendering: pixelated; image-rendering: crisp-edges; opacity: .5; }
+.content_section.is-tint.is-digest > .container,
+html.is-dark .content_section.is-tint.is-digest > .container { position: relative; background-color: #aeb6f6; }
+.content_section.is-digest > .container > :not(.soft_dither) { position: relative; z-index: 1; }
+.content_section.is-digest .label,
+.content_section.is-digest .heading-l,
+.content_section.is-tint.is-digest .content_body .text-l,
+html.is-dark .content_section.is-tint.is-digest .content_body .text-l,
+html.is-dark .content_section.is-digest .label,
+html.is-dark .content_section.is-digest .heading-l { color: #171412; }
+.content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white),
+.content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white):hover { background-color: #fff; border-color: #fff; color: #171412; }
+.content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white) .button_icon,
+.content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white) .btn_icon_bg { background-color: #aeb6f6; color: #171412; }
+.content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white):hover .button_icon,
+.content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white):hover .btn_icon_bg { color: #171412; }
