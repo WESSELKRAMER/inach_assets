@@ -309,7 +309,9 @@
       /* Pins: pop in after the dots, small when zoomed out. */
       /* Pins grow ~2px when zoomed out (world view) so they read against the dots. */
       var kw = fit("world").k;
-      var pr = Math.max(2.6, Math.min(k * 0.6, 6)) + 2 * Math.max(0, Math.min(1, (kw * 1.8 - k) / (kw * 0.8)));
+      /* On narrow maps (phones) pins stay small, or Europe turns into one blob. */
+      var wide = Math.max(0, Math.min(1, (W - 480) / 480));
+      var pr = Math.max(1.8 + 0.8 * wide, Math.min(k * 0.6, 6)) + 2 * wide * Math.max(0, Math.min(1, (kw * 1.8 - k) / (kw * 0.8)));
       for (var j = 0; j < pins.length; j++) {
         var p = pins[j];
         var px = (p.x - x0) * k, py = (p.y - y0) * k;
