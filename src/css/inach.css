@@ -2149,3 +2149,17 @@ html:not([data-wf-page="6b128868671ffd33df4994e1"]):not([data-wf-page="6b1bbddfe
   .sup2_card .sup2_img, .sup2_card.is-volunteer .sup2_img { width: 11rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sup2_img { transition: none; } }
+/* Support CTA: card-level hover mirrors the .button animation */
+.sup2_cta_text { overflow: hidden; height: 1.5em; line-height: 1.5em; }
+.sup2_cta_text .btn_text { display: block; text-shadow: 0 1.5em currentColor; }
+.sup2_icon { position: relative; background: transparent !important; }
+.sup2_icon .btn_icon_bg { background: var(--sup-c); }
+.sup2_icon .btn_icon_list > span { color: var(--sup-t); }
+@media (hover: hover) and (pointer: fine) {
+  .sup2_card:hover .btn_text { transform: translateY(-1.5em); }
+  .sup2_card:hover .btn_icon_bg { transform: rotate(90deg); }
+  .sup2_card:hover .btn_icon_list { transform: translate(100%, -100%); }
+}
+.sup2_card:focus-visible .btn_text { transform: translateY(-1.5em); }
+.sup2_card:focus-visible .btn_icon_bg { transform: rotate(90deg); }
+.sup2_card:focus-visible .btn_icon_list { transform: translate(100%, -100%); }
