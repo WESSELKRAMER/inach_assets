@@ -40,6 +40,8 @@
         }));
   }
 
+  window.inachWorldData = load;
+
   var PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
   var MINUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
 
