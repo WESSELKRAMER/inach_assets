@@ -12,7 +12,7 @@
   var VIEWS = {
     europe: { lon: [-12, 44], lat: [30, 71] },
     /* World opens a little zoomed in and anchored left (Alaska at the edge). */
-    world: { lon: [-172, 40], lat: [-56, 80], left: true },
+    world: { lon: [-172, 92], lat: [-56, 80], left: true },
   };
 
   function miller(lat) {
