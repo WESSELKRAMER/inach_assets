@@ -2394,7 +2394,7 @@ html.is-dark .map_visual { --map-dot: #5c544d; --map-pin: #aeb6f6; }
 
 /* v1.9.91 — Site search (42-search.js) */
 .nav_actions { display: flex; align-items: center; gap: .75rem; }
-.nav_search { display: inline-grid; place-items: center; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.nav_search { display: inline-grid; place-items: center; box-sizing: border-box; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--_thema---text); border-radius: 50%; background: var(--_thema---background); color: var(--_thema---text); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
 .nav_search svg { width: 1.0625rem; height: 1.0625rem; }
 .nav_search:hover { background: #aeb6f6; border-color: #aeb6f6; color: #171412; }
 .nav_search:focus-visible { outline: 2px solid #f4481e; outline-offset: 2px; }
