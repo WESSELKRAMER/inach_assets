@@ -2393,13 +2393,12 @@ html.is-dark .map_visual { --map-dot: #5c544d; --map-pin: #aeb6f6; }
 }
 
 /* v1.9.91 — Site search (42-search.js) */
-.nav_search { display: inline-flex; align-items: center; gap: .75rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.nav_search svg { box-sizing: content-box; width: 1rem; height: 1rem; flex: none; padding: .5625rem; border: 1px solid currentColor; border-radius: 50%; transition: background-color .2s, border-color .2s, color .2s; }
-.nav_search:hover svg { background: #aeb6f6; border-color: #aeb6f6; color: #171412; }
-.nav_search:focus-visible { outline: none; }
-.nav_search:focus-visible svg { outline: 2px solid #f4481e; outline-offset: 2px; }
-@media (min-width: 992px) { .nav_search { margin: 0 .25rem; } .nav_search_label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
-@media (max-width: 991px) { .nav_search { padding: 10px 14px; font-size: 28px; line-height: 1.2; } }
+.nav_actions { display: flex; align-items: center; gap: .75rem; }
+.nav_search { display: inline-grid; place-items: center; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.nav_search svg { width: 1.0625rem; height: 1.0625rem; }
+.nav_search:hover { background: #aeb6f6; border-color: #aeb6f6; color: #171412; }
+.nav_search:focus-visible { outline: 2px solid #f4481e; outline-offset: 2px; }
+@media (max-width: 991px) { .nav_actions { margin-left: auto; margin-right: -1rem; } }
 html.is-search-open { overflow: hidden; }
 .search { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: center; align-items: flex-start; padding: clamp(1rem, 12vh, 8rem) 1rem 1rem; }
 .search[hidden] { display: none; }

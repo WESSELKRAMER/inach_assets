@@ -236,17 +236,25 @@
     if (e.target.closest("[data-search-open]")) { e.preventDefault(); open(); }
   });
 
-  /* Nav button, next to the language switch (also lands in the mobile menu). */
+  /* Nav button: its own round icon next to the Donate CTA (outside the
+     nav links), so on mobile it sits in the top bar next to the menu toggle. */
   inachPage(function () {
-    var nav = document.querySelector(".nav_menu");
-    if (!nav || nav.querySelector(".nav_search")) return;
+    var inner = document.querySelector(".nav_inner");
+    if (!inner || inner.querySelector(".nav_search")) return;
+    var cta = inner.querySelector(":scope > a.button");
+    var wrap = document.createElement("div");
+    wrap.className = "nav_actions";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "nav_search";
     b.setAttribute("data-search-open", "");
     b.setAttribute("aria-label", "Search");
-    b.innerHTML = ICON + '<span class="nav_search_label">Search</span>';
-    var ref = nav.querySelector(".lang_switch");
-    nav.insertBefore(b, ref || null);
+    b.setAttribute("title", "Search (/)");
+    b.innerHTML = ICON;
+    wrap.appendChild(b);
+    if (cta) {
+      inner.insertBefore(wrap, cta);
+      wrap.appendChild(cta);
+    } else inner.insertBefore(wrap, inner.querySelector(".nav_toggle"));
   });
 })();
