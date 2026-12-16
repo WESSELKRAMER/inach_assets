@@ -3,7 +3,7 @@
    Plays once when the label scrolls into view. Card, stat and footer labels
    are skipped. Screen readers get the full text from a hidden copy. */
 (function () {
-  var SKIP = ".latest_card,.pillars_sheet,.map_stat,.support_card,.support_action,.hero_scroll,footer";
+  var SKIP = ".latest_card,.pillars_sheet,.map_stat,.support_card,.support_action,.sup2_card,.hero_scroll,footer";
   var SPEED = 26; // characters per second
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
 
