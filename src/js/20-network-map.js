@@ -143,7 +143,7 @@
       return Math.min(W / 360, H / D.rows);
     }
     function kMax() {
-      return W / 10;
+      return W / 22;
     }
     function fit(name) {
       var r = rectOf(name);
@@ -184,7 +184,7 @@
       var el = now - introAt;
       var stride = k >= 7 ? 1 : k >= 3.2 ? 2 : 3;
       var sp = k * stride;
-      var r = Math.max(0.8, Math.min(sp * 0.27, 3));
+      var r = Math.max(0.8, Math.min(sp * 0.26, 5.5));
       var x0 = cx - W / 2 / k, y0 = cy - H / 2 / k;
       var ox = W / 2, oy = H / 2, maxD = Math.hypot(ox, oy);
       ctx.fillStyle = colors.dot;
@@ -296,6 +296,7 @@
     }
     function zoomAt(px, py, f, dur) {
       manual();
+      hide();
       var wx = cx + (px - W / 2) / k, wy = cy + (py - H / 2) / k;
       var nk = Math.max(kMin(), Math.min(kMax(), k * f));
       go(clampView(wx - (px - W / 2) / nk, wy - (py - H / 2) / nk, nk), dur);
