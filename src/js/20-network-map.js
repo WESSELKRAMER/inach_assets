@@ -11,7 +11,8 @@
   var STEP = Math.PI / 180, Y_TOP = miller(80);
   var VIEWS = {
     europe: { lon: [-12, 44], lat: [30, 71] },
-    world: { lon: [-180, 180], lat: [-56, 80] },
+    /* World opens a little zoomed in and anchored left (Alaska at the edge). */
+    world: { lon: [-172, 108], lat: [-56, 80], left: true },
   };
 
   function miller(lat) {
@@ -232,7 +233,8 @@
     function fit(name) {
       var r = rectOf(name);
       var kk = Math.min(W / (r.x1 - r.x0), H / (r.y1 - r.y0));
-      return clampView((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, kk);
+      var x = VIEWS[name].left ? r.x0 + W / 2 / kk : (r.x0 + r.x1) / 2;
+      return clampView(x, (r.y0 + r.y1) / 2, kk);
     }
     function clampView(x, y, kk) {
       kk = Math.max(kMin(), Math.min(kMax(), kk));
@@ -303,7 +305,8 @@
       ctx.globalAlpha = 1;
 
       /* Pins: pop in after the dots, small when zoomed out. */
-      var pr = Math.max(2.6, Math.min(k * 0.6, 6));
+      /* Pins grow ~2px when zoomed out (world view) so they read against the dots. */
+      var pr = Math.max(2.6, Math.min(k * 0.6, 6)) + 2 * Math.max(0, Math.min(1, (5 - k) / 2));
       for (var j = 0; j < pins.length; j++) {
         var p = pins[j];
         var px = (p.x - x0) * k, py = (p.y - y0) * k;

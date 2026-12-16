@@ -2506,3 +2506,7 @@ html.is-dark .content_section.is-digest .heading-l { color: #171412; }
 .content_section.is-digest .button .btn_icon_list > span { color: #171412; }
 .content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white):hover .button_icon,
 .content_section.is-digest .button:not(.is-outline):not(.is-ink):not(.is-white):hover .btn_icon_bg { color: #171412; }
+
+/* v1.9.106 — Support cards ~75% of their former height; no dither */
+.sup2_card { min-height: clamp(19.5rem, 27vw, 24.75rem); }
+@media (max-width: 767px) { .sup2_card { min-height: 18rem; } }
