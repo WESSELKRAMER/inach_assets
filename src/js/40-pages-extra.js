@@ -173,6 +173,16 @@ inachPage(function (root) {
   var prev = btn("is-prev", "Previous", -1),
     next = btn("is-next", "Next", 1);
   nav.insertBefore(wrap, nav.firstChild);
+  /* The track spans the full viewport; padding puts the first card on the
+     heading column, and scroll-padding snaps cards back to that line. */
+  var slot = sec.querySelector(".latest_slot") || track.parentNode;
+  function bleed() {
+    var r = slot.getBoundingClientRect(),
+      vw = document.documentElement.clientWidth;
+    track.style.setProperty("--bl", Math.max(0, r.left) + "px");
+    track.style.setProperty("--br", Math.max(0, vw - r.right) + "px");
+    track.classList.add("is-bleed");
+  }
   function update() {
     var max = track.scrollWidth - track.clientWidth;
     wrap.hidden = max <= 2;
@@ -180,10 +190,14 @@ inachPage(function (root) {
     next.disabled = track.scrollLeft >= max - 2;
   }
   track.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-  setTimeout(update, 600);
+  function onResize() {
+    bleed();
+    update();
+  }
+  window.addEventListener("resize", onResize);
+  onResize();
+  setTimeout(onResize, 600);
   return function () {
-    window.removeEventListener("resize", update);
+    window.removeEventListener("resize", onResize);
   };
 });

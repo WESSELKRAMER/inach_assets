@@ -2363,3 +2363,5 @@ img.is-gen-thumb { image-rendering: pixelated; image-rendering: crisp-edges; bac
 .latest_foot { grid-column: 1 / -1; margin-top: 2.5rem; }
 @media (min-width: 992px) { .latest_foot { grid-column: 2 / 12; } }
 @media (max-width: 767px) { .latest_nav { width: auto; justify-content: flex-start; } .latest_foot { margin-top: 2rem; } }
+/* v1.9.90 — Latest carousel bleeds both ways once you slide; rests on the heading column */
+.latest_slot .w-dyn-items.is-bleed { margin-left: calc(-1 * var(--bl)); padding-left: var(--bl); scroll-padding-left: var(--bl); margin-right: calc(-1 * var(--br)); padding-right: var(--br); }
