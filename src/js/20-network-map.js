@@ -1,83 +1,451 @@
+/* Network world map. A dot grid of the world (dist/world-dots.json, built by
+   tools/world-dots.py) is drawn on a canvas inside .map_visual, with one pin
+   per member country. It opens on the whole world, then glides to Europe,
+   where most members are. "Europe" / "World" chips, + / − buttons, dragging,
+   double-click and trackpad pinch (ctrl + wheel) move the view; a normal
+   wheel keeps scrolling the page. Pins are real buttons, so the tooltip with
+   the member organisations works with mouse, touch and keyboard. If the data
+   can't load, the old Europe SVG stays. */
 !(function () {
-  function e(root) {
-    var e = (root || document).querySelector(".map_visual"),
-      t = e && e.querySelector(".map_tooltip");
-    if (e && t) {
-      var n,
-        a = t.querySelector(".map_tooltip_title"),
-        i = null;
-      ((t.id = "map-tip"),
-        "Netherlands,30.6,52.0;Germany,41.2,55.0;France,25.8,67.3;Belgium,30.0,56.7;Austria,49.0,65.0;Lithuania,67.1,43.6;Spain,14.0,85.3;Italy,45.2,78.4;Poland,58.5,52.5;United Kingdom,18.1,51.2;Czechia,50.6,58.9;Hungary,58.5,66.2;Romania,69.2,69.8;Greece,63.5,87.3;Sweden,51.0,29.2;Finland,70.2,23.6;Portugal,5.8,87.0;Denmark,39.0,41.4;Slovenia,49.6,69.2;Croatia,52.3,71.2;Slovakia,58.7,62.0;Bulgaria,69.8,78.7;Latvia,68.8,39.2;Ireland,5.8,49.2;Switzerland,36.9,67.3;Norway,38.5,27.2"
-          .split(";")
-          .forEach(function (n, a) {
-            var i = n.split(","),
-              l = document.createElement("button");
-            ((l.className = "map_pin"),
-              (l.dataset.n = i[0]),
-              l.setAttribute("aria-label", i[0]),
-              l.setAttribute("aria-describedby", "map-tip"),
-              (l.style.left = i[1] + "%"),
-              (l.style.top = i[2] + "%"),
-              l.addEventListener("mouseenter", function () {
-                s(l);
-              }),
-              l.addEventListener("focus", function () {
-                s(l);
-              }),
-              l.addEventListener("click", function (e) {
-                (e.stopPropagation(), s(l));
-              }),
-              l.addEventListener("mouseleave", function () {
-                o(250);
-              }),
-              l.addEventListener("blur", function () {
-                o(250);
-              }),
-              e.insertBefore(l, t));
-          }),
-        t.addEventListener("mouseenter", function () {
-          clearTimeout(n);
-        }),
-        t.addEventListener("mouseleave", function () {
-          o(250);
-        }),
-        document.addEventListener("click", onDocClick),
-        document.addEventListener("keydown", onKey));
-      return function () {
-        clearTimeout(n);
-        document.removeEventListener("click", onDocClick);
-        document.removeEventListener("keydown", onKey);
-      };
+  var DATA = null, LOADING = null;
+  var SRC = (document.currentScript && document.currentScript.src) || "";
+  var STEP = Math.PI / 180, Y_TOP = miller(80);
+  var VIEWS = {
+    europe: { lon: [-12, 44], lat: [30, 71] },
+    world: { lon: [-180, 180], lat: [-56, 80] },
+  };
+
+  function miller(lat) {
+    return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * lat * STEP));
+  }
+  function rowOf(lat) {
+    return (Y_TOP - miller(lat)) / STEP;
+  }
+  function dataUrl() {
+    var s = document.querySelector('script[src*="inach_assets@"]');
+    var m = (SRC || (s && s.src) || "").match(/^(.*inach_assets@[^/]+)\//);
+    return (m ? m[1] : "https://cdn.jsdelivr.net/gh/WESSELKRAMER/inach_assets@main") + "/dist/world-dots.json";
+  }
+  function load() {
+    if (DATA) return Promise.resolve(DATA);
+    return (LOADING =
+      LOADING ||
+      fetch(dataUrl())
+        .then(function (r) {
+          if (!r.ok) throw r.status;
+          return r.json();
+        })
+        .then(function (d) {
+          return (DATA = d);
+        }));
+  }
+
+  var PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
+  var MINUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
+
+  function init(root) {
+    var box = (root || document).querySelector(".map_visual");
+    var tip = box && box.querySelector(".map_tooltip");
+    var img = box && box.querySelector(".map_image");
+    if (!box || !tip || !window.fetch) return;
+
+    /* Take the SVG out now, so the old intro (23-map-intro.js) skips it. */
+    if (img) img.remove();
+    box.classList.add("is-world");
+    var dead = false, cleanup = [];
+    load().then(
+      function (d) {
+        if (!dead) cleanup.push(build(box, tip, d));
+      },
+      function () {
+        box.classList.remove("is-world");
+        if (img && !dead) box.insertBefore(img, box.firstChild);
+      },
+    );
+    return function () {
+      dead = true;
+      cleanup.forEach(function (f) {
+        f && f();
+      });
+    };
+  }
+
+  function build(box, tip, D) {
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cv = document.createElement("canvas");
+    cv.className = "map_world";
+    cv.setAttribute("role", "img");
+    cv.setAttribute("aria-label", "World map with INACH member countries");
+    box.insertBefore(cv, box.firstChild);
+    var ctx = cv.getContext("2d");
+
+    var titleEl = tip.querySelector(".map_tooltip_title");
+    tip.id = "map-tip";
+    [].slice.call(tip.children).forEach(function (c) {
+      if (c !== titleEl) c.remove();
+    });
+    var metaEl = document.createElement("p");
+    metaEl.className = "map_tooltip_meta";
+    var listEl = document.createElement("div");
+    listEl.className = "map_tooltip_list";
+    tip.appendChild(metaEl);
+    tip.appendChild(listEl);
+
+    /* Controls */
+    var ui = document.createElement("div");
+    ui.className = "map_controls";
+    ui.innerHTML =
+      '<div class="map_views" role="group" aria-label="Map view">' +
+      '<button type="button" class="map_view" data-view="europe">Europe</button>' +
+      '<button type="button" class="map_view" data-view="world">World</button></div>' +
+      '<div class="map_zoom"><button type="button" class="map_zoom_btn" data-z="1.6" aria-label="Zoom in">' + PLUS +
+      '</button><button type="button" class="map_zoom_btn" data-z="0.625" aria-label="Zoom out">' + MINUS + "</button></div>";
+    box.appendChild(ui);
+    var chips = [].slice.call(ui.querySelectorAll(".map_view"));
+    chips.forEach(function (c) {
+      c.setAttribute("aria-pressed", c.dataset.view === "world");
+      c.classList.toggle("is-active", c.dataset.view === "world");
+    });
+
+    /* Pins */
+    var pins = D.pins.map(function (p) {
+      var b = document.createElement("button");
+      var n = p.o.length;
+      b.type = "button";
+      b.className = "map_pin";
+      b.setAttribute("aria-label", p.n + ": " + n + " member organisation" + (n > 1 ? "s" : ""));
+      b.setAttribute("aria-describedby", "map-tip");
+      b.addEventListener("mouseenter", function () { show(p); });
+      b.addEventListener("focus", function () { show(p); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); show(p); });
+      b.addEventListener("mouseleave", function () { hide(250); });
+      b.addEventListener("blur", function () { hide(250); });
+      box.insertBefore(b, tip);
+      p.el = b;
+      p.t = 0;
+      return p;
+    });
+
+    /* View state: centre (cx, cy) in grid units, k = pixels per grid unit. */
+    var W = 0, H = 0, dpr = 1, cx = 180, cy = D.rows / 2, k = 1;
+    var colors = {};
+    function readColors() {
+      var cs = getComputedStyle(box);
+      colors.dot = cs.getPropertyValue("--map-dot").trim() || "#a2948a";
+      colors.pin = cs.getPropertyValue("--map-pin").trim() || "#7f6be8";
+      colors.ring = cs.getPropertyValue("--map-ring").trim() || "#faf5e7";
     }
+    function rectOf(name) {
+      var v = VIEWS[name];
+      return { x0: v.lon[0] + 180, x1: v.lon[1] + 180, y0: rowOf(v.lat[1]), y1: rowOf(v.lat[0]) };
+    }
+    function kMin() {
+      return Math.min(W / 360, H / D.rows);
+    }
+    function kMax() {
+      return W / 10;
+    }
+    function fit(name) {
+      var r = rectOf(name);
+      var kk = Math.min(W / (r.x1 - r.x0), H / (r.y1 - r.y0));
+      return clampView((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2, kk);
+    }
+    function clampView(x, y, kk) {
+      kk = Math.max(kMin(), Math.min(kMax(), kk));
+      var hw = W / 2 / kk, hh = H / 2 / kk;
+      x = 360 <= 2 * hw ? 180 : Math.max(hw, Math.min(360 - hw, x));
+      y = D.rows <= 2 * hh ? D.rows / 2 : Math.max(hh, Math.min(D.rows - hh, y));
+      return { x: x, y: y, k: kk };
+    }
+    function set(v) {
+      cx = v.x; cy = v.y; k = v.k;
+    }
+
+    function size() {
+      var w = box.clientWidth, h = box.clientHeight;
+      if (!w || !h || (w === W && h === H)) return false;
+      var first = !W;
+      var old = { x: cx, y: cy, k: k, w: W };
+      W = w; H = h;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      if (first) set(fit("world"));
+      else set(clampView(old.x, old.y, (old.k * W) / old.w));
+      return true;
+    }
+
+    /* Drawing */
+    var introAt = 0, INTRO = reduce ? 0 : 900;
+    function draw(now) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (!introAt) return;
+      var el = now - introAt;
+      var stride = k >= 7 ? 1 : k >= 3.2 ? 2 : 3;
+      var sp = k * stride;
+      var r = Math.max(0.8, Math.min(sp * 0.27, 3));
+      var x0 = cx - W / 2 / k, y0 = cy - H / 2 / k;
+      var ox = W / 2, oy = H / 2, maxD = Math.hypot(ox, oy);
+      ctx.fillStyle = colors.dot;
+      var intro = el < INTRO + 400;
+      if (!intro) ctx.beginPath();
+      var runs = D.runs;
+      for (var i = 0; i < runs.length; i++) {
+        var run = runs[i], row = run[0];
+        if (row % stride) continue;
+        var sy = (row + 0.5 - y0) * k;
+        if (sy < -4 || sy > H + 4) continue;
+        var c = run[1] + ((stride - (run[1] % stride)) % stride), end = run[1] + run[2];
+        for (; c < end; c += stride) {
+          var sx = (c + 0.5 - x0) * k;
+          if (sx < -4) continue;
+          if (sx > W + 4) break;
+          if (intro) {
+            var d = Math.hypot(sx - ox, sy - oy) / maxD;
+            var a = (el - d * INTRO - ((c * 7 + row * 13) % 9) * 12) / 300;
+            if (a <= 0) continue;
+            ctx.globalAlpha = a >= 1 ? 1 : a;
+            ctx.beginPath();
+            ctx.arc(sx, sy, r * (a >= 1 ? 1 : 0.5 + 0.5 * a), 0, 6.2832);
+            ctx.fill();
+          } else {
+            ctx.moveTo(sx + r, sy);
+            ctx.arc(sx, sy, r, 0, 6.2832);
+          }
+        }
+      }
+      if (!intro) ctx.fill();
+      ctx.globalAlpha = 1;
+
+      /* Pins: pop in after the dots, small when zoomed out. */
+      var pr = Math.max(2.6, Math.min(k * 0.6, 6));
+      for (var j = 0; j < pins.length; j++) {
+        var p = pins[j];
+        var px = (p.x - x0) * k, py = (p.y - y0) * k;
+        var on = px > -10 && px < W + 10 && py > -10 && py < H + 10;
+        p.el.style.left = px + "px";
+        p.el.style.top = py + "px";
+        p.el.style.visibility = on ? "" : "hidden";
+        p.sx = px; p.sy = py;
+        if (!on) continue;
+        var u = reduce ? 1 : Math.min(1, Math.max(0, (el - INTRO * 0.6 - j * 25) / 420));
+        if (!u) continue;
+        var s = u >= 1 ? 1 : backOut(u);
+        var rr = (pr + Math.min(p.o.length - 1, 2) * (pr / 6)) * s;
+        ctx.beginPath();
+        ctx.arc(px, py, rr + Math.max(1, pr / 3), 0, 6.2832);
+        ctx.fillStyle = colors.ring;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px, py, rr, 0, 6.2832);
+        ctx.fillStyle = colors.pin;
+        ctx.fill();
+      }
+      if (tipPin) placeTip();
+      return intro || el < INTRO + pins.length * 25 + 500;
+    }
+    function backOut(t) {
+      t -= 1;
+      return t * t * (4.2 * t + 3.2) + 1;
+    }
+
+    var raf = 0, anim = null;
+    function frame(now) {
+      raf = 0;
+      var more = false;
+      if (anim) {
+        var t = Math.min(1, (now - anim.t0) / anim.dur);
+        var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        set({
+          x: anim.a.x + (anim.b.x - anim.a.x) * e,
+          y: anim.a.y + (anim.b.y - anim.a.y) * e,
+          k: Math.exp(Math.log(anim.a.k) + (Math.log(anim.b.k) - Math.log(anim.a.k)) * e),
+        });
+        if (t < 1) more = true;
+        else anim = null;
+      }
+      if (draw(now)) more = true;
+      if (more) tick();
+    }
+    function tick() {
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function go(v, dur) {
+      if (reduce || !dur) {
+        anim = null;
+        set(v);
+      } else anim = { a: { x: cx, y: cy, k: k }, b: v, t0: performance.now(), dur: dur };
+      tick();
+    }
+    function view(name, dur) {
+      cancelAuto();
+      hide();
+      go(fit(name), dur == null ? 900 : dur);
+      chips.forEach(function (c) {
+        c.classList.toggle("is-active", c.dataset.view === name);
+        c.setAttribute("aria-pressed", c.dataset.view === name);
+      });
+    }
+    function manual() {
+      cancelAuto();
+      chips.forEach(function (c) {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-pressed", "false");
+      });
+    }
+    function zoomAt(px, py, f, dur) {
+      manual();
+      var wx = cx + (px - W / 2) / k, wy = cy + (py - H / 2) / k;
+      var nk = Math.max(kMin(), Math.min(kMax(), k * f));
+      go(clampView(wx - (px - W / 2) / nk, wy - (py - H / 2) / nk, nk), dur);
+    }
+
+    /* Tooltip */
+    var tipPin = null, hideT = 0;
+    function show(p) {
+      clearTimeout(hideT);
+      if (tipPin && tipPin !== p) tipPin.el.classList.remove("is-active");
+      tipPin = p;
+      p.el.classList.add("is-active");
+      titleEl.textContent = p.n;
+      metaEl.textContent = p.o.length + " member organisation" + (p.o.length > 1 ? "s" : "");
+      listEl.textContent = "";
+      p.o.forEach(function (o) {
+        var a = document.createElement("a");
+        a.className = "map_tooltip_link";
+        a.href = o[1];
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.setAttribute("data-arrow", "");
+        a.textContent = o[0];
+        listEl.appendChild(a);
+      });
+      placeTip();
+      tip.classList.add("is-visible");
+    }
+    function placeTip() {
+      tip.style.left = tipPin.sx + "px";
+      tip.style.top = tipPin.sy + "px";
+      tip.classList.toggle("is-left", tip.offsetWidth + 18 > W - tipPin.sx);
+    }
+    function hide(ms) {
+      clearTimeout(hideT);
+      hideT = setTimeout(function () {
+        tip.classList.remove("is-visible");
+        if (tipPin) tipPin.el.classList.remove("is-active");
+        tipPin = null;
+      }, ms || 0);
+    }
+    function onTipEnter() { clearTimeout(hideT); }
+    function onTipLeave() { hide(250); }
     function onDocClick(e) {
-      t.contains(e.target) || o();
+      if (!tip.contains(e.target)) hide();
     }
     function onKey(e) {
-      if ("Escape" == e.key && i) {
-        var k = i;
-        (o(), k.focus());
+      if (e.key === "Escape" && tipPin) {
+        var el = tipPin.el;
+        hide();
+        el.focus();
       }
     }
-    function s(s) {
-      (clearTimeout(n),
-        i && i.classList.remove("is-active"),
-        (i = s),
-        s.classList.add("is-active"),
-        (a.textContent = s.dataset.n),
-        (t.style.left = s.style.left),
-        (t.style.top = s.style.top),
-        t.classList.toggle(
-          "is-left",
-          t.offsetWidth + 18 > e.offsetWidth * (1 - parseFloat(s.style.left) / 100),
-        ),
-        t.classList.add("is-visible"));
+    tip.addEventListener("mouseenter", onTipEnter);
+    tip.addEventListener("mouseleave", onTipLeave);
+    document.addEventListener("click", onDocClick);
+    document.addEventListener("keydown", onKey);
+
+    /* Input */
+    ui.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      e.stopPropagation();
+      if (b.dataset.view) view(b.dataset.view);
+      else zoomAt(W / 2, H / 2, +b.dataset.z, 450);
+    });
+    var drag = null;
+    cv.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        manual();
+        hide();
+        anim = null;
+        try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+        box.classList.add("is-dragging");
+      }
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      set(clampView(cx - dx / k, cy - dy / k, k));
+      tick();
+    });
+    function endDrag() {
+      drag = null;
+      box.classList.remove("is-dragging");
     }
-    function o(e) {
-      (clearTimeout(n),
-        (n = setTimeout(function () {
-          (t.classList.remove("is-visible"), i && i.classList.remove("is-active"), (i = null));
-        }, e || 0)));
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+    cv.addEventListener("dblclick", function (e) {
+      var r = cv.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, e.shiftKey ? 0.5 : 2, 450);
+    });
+    /* Only trackpad pinch (ctrl + wheel) zooms; plain wheel scrolls the page. */
+    function onWheel(e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      var r = cv.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.01), 0);
     }
+    cv.addEventListener("wheel", onWheel, { passive: false });
+
+    /* Theme switch → new colours. */
+    var mo = new MutationObserver(function () {
+      readColors();
+      tick();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    var ro = new ResizeObserver(function () {
+      if (size()) tick();
+    });
+    ro.observe(box);
+
+    /* Intro: world first, then glide to Europe unless someone already moved the map. */
+    var autoT = 0;
+    function cancelAuto() {
+      clearTimeout(autoT);
+      autoT = 0;
+    }
+    readColors();
+    size();
+    var io = new IntersectionObserver(
+      function (en) {
+        if (!en[0].isIntersecting || introAt) return;
+        io.disconnect();
+        introAt = performance.now();
+        if (reduce) view("europe", 0);
+        else autoT = setTimeout(function () { autoT = 0; view("europe", 1400); }, INTRO + 900);
+        tick();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(box);
+
+    return function () {
+      cancelAuto();
+      clearTimeout(hideT);
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+      mo.disconnect();
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }
-  inachPage(e);
+
+  inachPage(init);
 })();
