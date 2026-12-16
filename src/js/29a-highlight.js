@@ -1,22 +1,35 @@
 /* Runs before 30-gradient-wave-text.js: the <mark> is in place before SplitText
    cuts the heading into characters, so the marker survives the wave. */
-/* Where the VI highlight goes: at most one per page, on a section heading
+/* Where the VI highlight goes: one phrase of 2-4 words per page, on a section heading
    (never on hero titles or the footer, which have their own animations).
    HANDOVER: move these into Webflow as data-highlight attributes. */
 var INACH_HIGHLIGHTS = {
-  "/": ["Everything starts with collaboration.", "collaboration"],
+  "/": ["Everything starts with collaboration.", "starts with collaboration"],
+  "/about": ["Three pillars against online hate.", "against online hate"],
   "/network": ["Three parts, one network.", "one network"],
-  "/get-involved": ["Seen hate online? Report it.", "Report it"],
-  "/donate": ["Why our work matters.", "matters"],
-  "/hub": ["A bot score is a signal, not a verdict", "not a verdict"],
+  "/get-involved": ["For organisations that fight online hate.", "fight online hate"],
+  "/news-and-publications": ["Stay up to date.", "up to date"],
+  "/empower-and-support": ["Mental health & well-being.", "Mental health"],
   "/monitor-and-innovate": ["Tracking bots and hate in the Netherlands.", "bots and hate"],
+  "/advocate-and-raise-awareness": ["Events & knowledge sharing.", "knowledge sharing"],
+  "/hub": ["A bot score is a signal, not a verdict", "not a verdict"],
+  "/funding": ["Four sources of income.", "sources of income"],
+  "/donate": ["Why our work matters.", "our work matters"],
+  "/contact": ["Please don't report hate by email.", "report hate by email"],
+  "/all-projects": ["Become an individual supporter of INACH", "individual supporter"],
+  "/complaints": ["Hate speech is not free speech.", "not free speech"],
+  "/advocacy": ["Three ways we push for change.", "push for change"],
+  "/education": ["Free online training, at your own pace.", "at your own pace"],
+  "/monitoring": ["The first international cyber hate database.", "cyber hate database"],
 };
 inachPage(function (root) {
   var path = location.pathname.replace(/\/$/, "") || "/";
   var hl = INACH_HIGHLIGHTS[path];
   if (!hl) return;
   root.querySelectorAll("h2").forEach(function (h) {
-    if (!h.hasAttribute("data-highlight") && h.textContent.replace(/\s+/g, " ").trim() == hl[0]) h.setAttribute("data-highlight", hl[1]);
+    var t = h.textContent.replace(/\s+/g, " ").replace(/[\u2018\u2019]/g, "'").trim();
+    if (t == hl[0]) h.setAttribute("data-highlight", hl[1]); // overrides a Webflow value: one phrase per page
+    else if (h.hasAttribute("data-highlight")) h.removeAttribute("data-highlight");
   });
 });
 
