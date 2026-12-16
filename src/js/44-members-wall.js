@@ -16,7 +16,7 @@
     return "Beyond Europe";
   }
 
-  inachPage(function (root) {
+  function wall(root) {
     var grid = root.querySelector("[data-members-grid]");
     if (!grid || grid.classList.contains("is-wall")) return;
     var items = [].slice.call(grid.querySelectorAll(":scope > [role=listitem]"));
@@ -62,5 +62,7 @@
       });
     }
     bar.addEventListener("click", onClick);
-  });
+  }
+  inachEarly(wall);
+  inachPage(wall);
 })();

@@ -31,6 +31,23 @@
       console.error("[inach]", e);
     }
   }
+  /* Early, visual-only prep: runs on the incoming Barba container before it
+     slides in (and before inachPage on a normal load), so content that JS
+     rewrites (news thumbs, featured card, logo wall) never flashes its
+     original state. fn(root, path) must be idempotent. */
+  var early = [];
+  window.inachEarly = function (fn) {
+    early.push(fn);
+  };
+  window.inachPagePrep = function (root, path) {
+    early.forEach(function (f) {
+      try {
+        f(root || document, path || location.pathname);
+      } catch (e) {
+        console.error("[inach]", e);
+      }
+    });
+  };
   window.inachPage = function (fn) {
     fns.push(fn);
     if (started) run(fn, document);

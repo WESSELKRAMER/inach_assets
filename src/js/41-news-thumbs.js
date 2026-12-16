@@ -133,7 +133,7 @@
   }
 
   function apply(img, type, seed, aspect) {
-    if (!img || img.closest("[data-keep-photo]") || img.hasAttribute("data-keep-photo")) return;
+    if (!img || img.classList.contains("is-gen-thumb") || img.closest("[data-keep-photo]") || img.hasAttribute("data-keep-photo")) return;
     img.removeAttribute("srcset");
     img.removeAttribute("sizes");
     img.src = render(type, seed, aspect);
@@ -150,7 +150,7 @@
     return r.width > 20 && r.height > 20 ? r.width / r.height : fallback;
   }
 
-  inachPage(function (root) {
+  function thumbs(root, path) {
     root.querySelectorAll("[data-latest-carousel] .latest_card").forEach(function (a) {
       var img = a.querySelector(".latest_image"),
         l = a.querySelector(".label");
@@ -163,10 +163,14 @@
       if (!img) return;
       apply(img, l && l.textContent, slugOf(a), it.classList.contains("is-featured") && innerWidth >= 768 ? 1.05 : 16 / 9);
     });
-    if (/^\/news\//.test(location.pathname)) {
+    if (/^\/news\//.test(path)) {
       var img = root.querySelector(".content_article > img"),
         l = root.querySelector(".content_article_meta .label");
-      apply(img, l && l.textContent, location.pathname.replace(/^.*\//, ""), 16 / 9);
+      apply(img, l && l.textContent, path.replace(/\/$/, "").replace(/^.*\//, ""), 16 / 9);
     }
+  }
+  inachEarly(thumbs);
+  inachPage(function (root) {
+    thumbs(root, location.pathname);
   });
 })();

@@ -97,7 +97,7 @@
     return out.toDataURL("image/png");
   }
 
-  inachPage(function (root) {
+  function run(root) {
     var imgs = root.querySelectorAll(".content_members_slot .content_card > img");
     [].forEach.call(imgs, function (img) {
       var src = img.currentSrc || img.src;
@@ -114,5 +114,7 @@
         function () {},
       );
     });
-  });
+  }
+  inachEarly(run);
+  inachPage(run);
 })();

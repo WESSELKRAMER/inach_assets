@@ -46,12 +46,13 @@ inachPage(function (root) {
 /* News & publications: the newest item is featured (wide, lilac), and chips
    filter the list by type. Chips are built from the types that are present,
    so new tags in the CMS show up without code changes. */
-inachPage(function (root) {
+function newsPrep(root) {
   var list = root.querySelector("[data-news-list]");
-  if (!list) return;
+  if (!list) return null;
   var items = [].slice.call(list.querySelectorAll(".w-dyn-item"));
-  if (!items.length) return;
-  items[0].classList.add("is-featured");
+  if (!items.length) return null;
+  if (!list.dataset.prepped) items[0].classList.add("is-featured");
+  list.dataset.prepped = "1";
   /* Each card gets a primary-button version of "Read more" (spans, since the
      card itself is the link); CSS shows it only on the featured card. */
   var ARROW = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14" height="14" width="14"><path stroke-linecap="square" stroke-width="1.8" stroke="currentColor" d="M2 12L11.3 2.7M12 9.5V2H4.5"></path></svg>';
@@ -64,6 +65,14 @@ inachPage(function (root) {
       '<span class="button_icon"><span class="btn_icon_mask"><span class="btn_icon_list"><span>' + ARROW + "</span><span>" + ARROW + "</span></span></span></span>";
     link.parentNode.insertBefore(b, link.nextSibling);
   });
+  return { list: list, items: items };
+}
+inachEarly(newsPrep);
+inachPage(function (root) {
+  var r = newsPrep(root);
+  if (!r) return;
+  var list = r.list, items = r.items;
+  if (list.previousElementSibling && list.previousElementSibling.classList.contains("news_filter")) return;
   function type(it) {
     var l = it.querySelector(".content_card_meta .label");
     return l ? l.textContent.trim() : "";
