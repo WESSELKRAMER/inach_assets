@@ -61,17 +61,22 @@
       return m.name && m.country;
     });
   }
+  var FETCHED;
   function members() {
     var here = readMembers(document);
     if (here.length) return Promise.resolve(here);
-    return fetch("/network", { credentials: "same-origin" })
+    return (FETCHED = FETCHED || fetch("/network", { credentials: "same-origin" })
       .then(function (r) {
         if (!r.ok) throw r.status;
         return r.text();
       })
       .then(function (h) {
         return readMembers(new DOMParser().parseFromString(h, "text/html"));
-      });
+      })
+      .catch(function (e) {
+        FETCHED = null;
+        throw e;
+      }));
   }
   var ALIAS = { "the netherlands": "Netherlands", czechia: "Czech Republic", macedonia: "North Macedonia", congo: "DR Congo",
     "democratic republic of the congo": "DR Congo", "bosnia and herzegovina": "Bosnia and Herz.", usa: "United States of America",
@@ -107,6 +112,17 @@
   }
 
   window.inachWorldData = load;
+  /* Member and country totals from the CMS, for the key-number counters. */
+  window.inachMemberStats = function () {
+    return members().then(function (list) {
+      var c = {};
+      list.forEach(function (m) {
+        var k = m.country.toLowerCase();
+        c[(ALIAS[k] || k).toLowerCase()] = 1;
+      });
+      return { members: list.length, countries: Object.keys(c).length };
+    });
+  };
 
   var PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
   var MINUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
