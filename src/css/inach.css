@@ -2465,3 +2465,6 @@ html.is-dark .viz_key.is-deep::before { background: #7f6be8; }
 }
 @media (max-width: 479px) { .content_members_slot [data-members-grid].is-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } .members_filter { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--container-pad, 1.25rem)); padding-right: 1rem; scrollbar-width: none; } .members_filter .news_chip { flex: none; } }
 @media (max-width: 767px) and (hover: none) { .is-wall .content_card { aspect-ratio: 4 / 3; justify-content: center; padding: .625rem; } .is-wall .content_card > img, .is-wall .content_card > img.is-clean { height: 100%; max-height: 3.5rem; } .is-wall .content_card .heading-s, .is-wall .content_card_meta { display: none; } }
+
+/* v1.9.99 — News list: at most 3 columns */
+@media (min-width: 992px) { [data-news-list] .w-dyn-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
