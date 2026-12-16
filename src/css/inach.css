@@ -2239,3 +2239,7 @@ html.is-dark .viz_gap_foot { color: var(--_thema---text-muted); }
 .content_quote_photo:is([src*="placeholder"], [src=""], :not([src])) { display: none; }
 .content_quote { display: flex; flex-direction: column; }
 .content_quote > p { flex: 1; margin-bottom: 1.5rem; }
+
+/* Pillar tabs: longer pillar names (Empower & Support …) fit on one line on desktop */
+@media (min-width: 992px) { .pillars_tab { width: calc(31.5% - .75rem); white-space: nowrap; } }
+.pillars_tab > span:not([class]) { line-height: 1.15; }
