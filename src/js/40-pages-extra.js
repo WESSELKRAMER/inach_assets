@@ -145,6 +145,8 @@ inachPage(function (root) {
     nav = sec.querySelector(".latest_nav");
   if (!track || !nav) return;
   var svg = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 12L11.3 2.7M12 9.5V2H4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>';
+  var target = null,
+    tReset;
   var wrap = document.createElement("div");
   wrap.className = "latest_arrows";
   function btn(cls, label, dir) {
@@ -156,7 +158,14 @@ inachPage(function (root) {
     b.addEventListener("click", function () {
       var card = track.querySelector(".w-dyn-item");
       var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
-      track.scrollBy({ left: dir * step, behavior: "smooth" });
+      var max = track.scrollWidth - track.clientWidth;
+      var base = target != null ? target : Math.round(track.scrollLeft / step) * step;
+      target = Math.max(0, Math.min(max, base + dir * step));
+      track.scrollTo({ left: target, behavior: "smooth" });
+      clearTimeout(tReset);
+      tReset = setTimeout(function () {
+        target = null;
+      }, 700);
     });
     wrap.appendChild(b);
     return b;
