@@ -1,0 +1,137 @@
+/* Projects: "Current" / "Previous" tabs. Cards carry data-status (bound to
+   the CMS Status option: Ongoing / Completed), so INACH moves a project to
+   Previous by changing its status in the CMS. */
+inachPage(function (root) {
+  var tabs = root.querySelectorAll(".proj_tab[data-proj-tab]");
+  var slot = root.querySelector(".content_projects_slot");
+  if (!tabs.length || !slot) return;
+  var items = [].slice.call(slot.querySelectorAll(".w-dyn-item"));
+  var empty = document.createElement("p");
+  empty.className = "proj_empty";
+  empty.hidden = true;
+  slot.appendChild(empty);
+  function status(it) {
+    var a = it.querySelector("[data-status]");
+    return a ? (a.getAttribute("data-status") || "").trim() : "";
+  }
+  function show(val) {
+    var n = 0;
+    items.forEach(function (it) {
+      var on = status(it) == val;
+      it.classList.toggle("is-hidden", !on);
+      if (on) n++;
+    });
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-proj-tab") == val ? "true" : "false");
+    });
+    empty.hidden = n > 0;
+    empty.textContent = val == "Ongoing" ? "No current projects right now." : "No previous projects yet.";
+  }
+  tabs.forEach(function (t) {
+    var v = t.getAttribute("data-proj-tab"),
+      c = items.filter(function (it) {
+        return status(it) == v;
+      }).length;
+    var s = document.createElement("span");
+    s.className = "proj_count";
+    s.textContent = c;
+    t.appendChild(s);
+    t.addEventListener("click", function () {
+      show(v);
+    });
+  });
+  show("Ongoing");
+});
+
+/* News & publications: the newest item is featured (wide, lilac), and chips
+   filter the list by type. Chips are built from the types that are present,
+   so new tags in the CMS show up without code changes. */
+inachPage(function (root) {
+  var list = root.querySelector("[data-news-list]");
+  if (!list) return;
+  var items = [].slice.call(list.querySelectorAll(".w-dyn-item"));
+  if (!items.length) return;
+  items[0].classList.add("is-featured");
+  function type(it) {
+    var l = it.querySelector(".content_card_meta .label");
+    return l ? l.textContent.trim() : "";
+  }
+  var types = [];
+  items.forEach(function (it) {
+    var t = type(it);
+    if (t && types.indexOf(t) < 0) types.push(t);
+  });
+  if (types.length < 2) return;
+  var bar = document.createElement("div");
+  bar.className = "news_filter";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Filter by type");
+  ["All"].concat(types).forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "news_chip";
+    b.textContent = t;
+    b.setAttribute("aria-pressed", i ? "false" : "true");
+    b.addEventListener("click", function () {
+      bar.querySelectorAll(".news_chip").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      items.forEach(function (it, j) {
+        it.classList.toggle("is-hidden", i > 0 && type(it) != t);
+        it.classList.toggle("is-featured", i == 0 && j == 0);
+      });
+    });
+    bar.appendChild(b);
+  });
+  list.parentNode.insertBefore(bar, list);
+});
+
+/* Highlight from the visual identity: a lilac marker that draws in behind
+   the words named in data-highlight, once the heading scrolls into view. */
+inachPage(function (root) {
+  var els = root.querySelectorAll("[data-highlight]");
+  if (!els.length) return;
+  var marks = [];
+  els.forEach(function (el) {
+    var word = el.getAttribute("data-highlight");
+    if (!word || el.querySelector("mark.hl")) return;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT),
+      n;
+    while ((n = walker.nextNode())) {
+      var i = n.nodeValue.indexOf(word);
+      if (i < 0) continue;
+      var after = n.splitText(i);
+      after.splitText(word.length);
+      var m = document.createElement("mark");
+      m.className = "hl";
+      after.parentNode.replaceChild(m, after);
+      m.appendChild(after);
+      marks.push(m);
+      break;
+    }
+  });
+  if (!marks.length) return;
+  if (!("IntersectionObserver" in window)) {
+    marks.forEach(function (m) {
+      m.classList.add("is-on");
+    });
+    return;
+  }
+  var io = new IntersectionObserver(
+    function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-on");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -20% 0px" },
+  );
+  marks.forEach(function (m) {
+    io.observe(m);
+  });
+  return function () {
+    io.disconnect();
+  };
+});
