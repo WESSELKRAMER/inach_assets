@@ -2524,3 +2524,6 @@ html.is-dark .content_section.is-digest .heading-l { color: #171412; }
 /* v1.9.108 — Map controls sit over the map (bottom-left is open ocean in the World view) */
 .map_visual.is-world .map_controls { left: 1rem; bottom: 18%; }
 @media (max-width: 767px) { .map_visual.is-world .map_controls { left: .5rem; bottom: 8%; } }
+
+/* v1.9.109 — Highlight on lilac panels: deep lilac marker with paper text, so it shows */
+.content_section.is-tint:nth-of-type(even) mark.hl, .content_section.is-digest mark.hl, .sup2_card.is-volunteer mark.hl { background-image: linear-gradient(transparent 12%, #3f2d9e 12%, #3f2d9e 88%, transparent 88%); color: #faf5e7; }

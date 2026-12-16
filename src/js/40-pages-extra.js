@@ -107,6 +107,26 @@ inachPage(function (root) {
   list.parentNode.insertBefore(bar, list);
 });
 
+/* Where the VI highlight goes: at most one per page, on a section heading
+   (never on hero titles or the footer, which have their own animations).
+   HANDOVER: move these into Webflow as data-highlight attributes. */
+var INACH_HIGHLIGHTS = {
+  "/": ["Everything starts with collaboration.", "collaboration"],
+  "/network": ["Three parts, one network.", "one network"],
+  "/get-involved": ["Seen hate online? Report it.", "Report it"],
+  "/donate": ["Why our work matters.", "matters"],
+  "/hub": ["A bot score is a signal, not a verdict", "not a verdict"],
+  "/monitor-and-innovate": ["Tracking bots and hate in the Netherlands.", "bots and hate"],
+};
+inachPage(function (root) {
+  var path = location.pathname.replace(/\/$/, "") || "/";
+  var hl = INACH_HIGHLIGHTS[path];
+  if (!hl) return;
+  root.querySelectorAll("h2").forEach(function (h) {
+    if (!h.hasAttribute("data-highlight") && h.textContent.replace(/\s+/g, " ").trim() == hl[0]) h.setAttribute("data-highlight", hl[1]);
+  });
+});
+
 /* Highlight from the visual identity: a lilac marker that draws in behind
    the words named in data-highlight, once the heading scrolls into view. */
 inachPage(function (root) {
