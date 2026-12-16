@@ -2482,6 +2482,7 @@ html.is-dark .viz_key.is-deep::before { background: #7f6be8; }
 
 /* v1.9.103 — Dark mode: logos are made for a light ground, so the wall tiles
    stay paper-coloured (ink text on hover). */
-html.is-dark .is-wall .content_card { background-color: #f3ecdc; border-color: #f3ecdc; color: #171412; }
+html.is-dark .content_members_slot .is-wall .content_card { background-color: #f3ecdc; border-color: #f3ecdc; color: #171412; }
 html.is-dark .is-wall .content_card .heading-s, html.is-dark .is-wall .content_card_meta, html.is-dark .is-wall .content_card .label, html.is-dark .is-wall .content_card .text-link { color: #171412; }
-html.is-dark .is-wall .content_card:hover, html.is-dark .is-wall .content_card:focus-visible { background-color: #aeb6f6; border-color: #aeb6f6; }
+html.is-dark .content_members_slot .is-wall .content_card:hover, html.is-dark .content_members_slot .is-wall .content_card:focus-visible { background-color: #aeb6f6; border-color: #aeb6f6; }
+html.is-dark .is-wall .content_card > img { background-color: transparent; }
