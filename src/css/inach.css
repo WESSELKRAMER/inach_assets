@@ -2346,11 +2346,14 @@ html.is-dark mark.hl, html.is-dark .content_rich mark { color: #171412; }
 html.is-dark .latest_arrow { color: var(--_thema---text); border-color: var(--_thema---line); }
 html.is-dark .latest_arrow:hover:not(:disabled) { color: #171412; }
 
-/* v1.9.87 — Latest carousel: starts on the container edge, bleeds off to the right */
+/* v1.9.87 — Latest carousel: starts on the heading's column (2), bleeds off to the right.
+   The grid is the size container; cards are a third of the heading width. */
 .latest { overflow-x: clip; }
-.latest_slot { container-type: inline-size; }
-.latest_slot .w-dyn-items { margin-right: calc((100cqw - 100vw) / 2); padding-right: calc((100vw - 100cqw) / 2); scroll-padding-left: 0; }
-.latest_slot .w-dyn-item { flex-basis: calc((100cqw - 2 * var(--gap)) / 3); }
+.latest[data-latest-carousel] .grid { container-type: inline-size; }
+.latest_slot { container-type: normal; }
+.latest_slot .w-dyn-items { --head: calc(100cqw * 10 / 12); margin-right: calc((100cqw - 100vw) / 2); padding-right: calc((100vw - 100cqw) / 2); }
+.latest_slot .w-dyn-item { flex-basis: calc((var(--head) - 2 * var(--gap)) / 3); }
+@media (min-width: 992px) { .latest_slot { grid-column: 2 / -1; } }
 @media (max-width: 991px) { .latest_slot .w-dyn-item { flex-basis: calc((100cqw - var(--gap)) / 2.15); } }
 @media (max-width: 767px) { .latest_slot .w-dyn-item { flex-basis: 82cqw; } }
 /* Generated news thumbs (41-news-thumbs.js): crisp pixels */
