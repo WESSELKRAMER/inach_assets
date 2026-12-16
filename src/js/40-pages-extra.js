@@ -135,3 +135,46 @@ inachPage(function (root) {
     io.disconnect();
   };
 });
+
+/* Homepage "Latest": CMS news list as a horizontal carousel. Arrow buttons
+   page by one card; they hide when everything already fits. */
+inachPage(function (root) {
+  var sec = root.querySelector("[data-latest-carousel]");
+  if (!sec) return;
+  var track = sec.querySelector(".w-dyn-items"),
+    nav = sec.querySelector(".latest_nav");
+  if (!track || !nav) return;
+  var svg = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 12L11.3 2.7M12 9.5V2H4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>';
+  var wrap = document.createElement("div");
+  wrap.className = "latest_arrows";
+  function btn(cls, label, dir) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "latest_arrow " + cls;
+    b.setAttribute("aria-label", label);
+    b.innerHTML = svg;
+    b.addEventListener("click", function () {
+      var card = track.querySelector(".w-dyn-item");
+      var step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+      track.scrollBy({ left: dir * step, behavior: "smooth" });
+    });
+    wrap.appendChild(b);
+    return b;
+  }
+  var prev = btn("is-prev", "Previous", -1),
+    next = btn("is-next", "Next", 1);
+  nav.insertBefore(wrap, nav.firstChild);
+  function update() {
+    var max = track.scrollWidth - track.clientWidth;
+    wrap.hidden = max <= 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  }
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+  setTimeout(update, 600);
+  return function () {
+    window.removeEventListener("resize", update);
+  };
+});
