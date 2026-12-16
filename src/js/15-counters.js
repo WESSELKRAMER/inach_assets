@@ -19,13 +19,13 @@ inachPage(function (root) {
         a.disconnect();
         var i = performance.now();
         (function f(now) {
-          var o = Math.min((now - i) / 1400, 1),
-            s = 1 - Math.pow(1 - o, 3);
+          var o = Math.min((now - i) / 2800, 1),
+            s = 1 - Math.pow(1 - o, 2);
           e.textContent = t[1] + fmt(Math.round(n * s)) + t[3];
           o < 1 && requestAnimationFrame(f);
         })(i);
       },
-      { threshold: 0.6 }
+      { threshold: 1, rootMargin: "0px 0px -15% 0px" }
     );
     a.observe(e);
     obs.push(a);
