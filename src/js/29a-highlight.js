@@ -16,7 +16,6 @@ var INACH_HIGHLIGHTS = {
   "/funding": ["Four sources of income.", "sources of income"],
   "/donate": ["Why our work matters.", "our work matters"],
   "/contact": ["Please don't report hate by email.", "report hate by email"],
-  "/all-projects": ["Become an individual supporter of INACH", "individual supporter"],
   "/complaints": ["Hate speech is not free speech.", "not free speech"],
   "/advocacy": ["Three ways we push for change.", "push for change"],
   "/education": ["Free online training, at your own pace.", "at your own pace"],

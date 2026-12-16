@@ -8,6 +8,13 @@ inachPage(function (root) {
     h.setAttribute("data-gradient-wave-color-wave", "#b4a1ff");
     h.setAttribute("data-gradient-wave-color-start", "rgba(23, 20, 18, 0.15)");
   });
+  /* Balance: the scroll wave is kept for statement headings (7+ words). Short
+     section titles stay still, and a heading with the VI highlight gets only
+     the highlight: one effect per heading. */
+  root.querySelectorAll("h2[data-gradient-wave-text]:not([data-gradient-wave-load])").forEach((h) => {
+    if (h.closest("footer")) return;
+    if (h.hasAttribute("data-highlight") || h.textContent.trim().split(/\s+/).length < 7) h.removeAttribute("data-gradient-wave-text");
+  });
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) {
     root.querySelectorAll("[data-gradient-wave-load]").forEach((h) => h.classList.add("is-wave-ready"));
     return;
