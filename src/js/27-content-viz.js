@@ -51,13 +51,21 @@
 
   /* Grants need 10–20% matching funds; donations close that gap. */
   R.gap = function (v) {
-    caption(v, v.dataset.title || "How a project grant is funded");
+    caption(v, v.dataset.title || "How a project grant is funded", "Example: a €100,000 project");
     var bar = h("div", "viz_gap_bar", null, v);
-    h("div", "viz_gap_grant", "<span>Grant: 80–90%</span>", bar);
-    h("div", "viz_gap_match", "<span>10–20%</span>", bar);
+    h("div", "viz_gap_grant", "<strong class='viz_gap_amt'>€<span class='viz_count' data-to='85000'>0</span></strong><span>Grant covers 80–90%</span>", bar);
+    h("div", "viz_gap_match", "<strong class='viz_gap_amt'>€<span class='viz_count' data-to='15000'>0</span></strong><span>We raise 10–20%</span>", bar);
     var lg = h("div", "viz_legend", null, v);
     h("span", "viz_key is-sand", "Covered by the grant", lg);
     h("span", "viz_key is-orange", "Matching funds we must raise ourselves: your gift closes this gap", lg);
+    var box = h("div", "viz_gap_uses", null, v);
+    h("p", "viz_gap_sub", "Your gift keeps going", box);
+    var ul = h("ul", "viz_gap_list", null, box);
+    ["Monitoring online hate", "Our yearly summit", "Tools like the Cyber Hate Hub", "Education and advocacy"].forEach(function (t, i) {
+      var li = h("li", null, "<span class='viz_gap_check'>" + CHECK + "</span>" + t, ul);
+      li.style.setProperty("--d", (1.5 + i * 0.12) + "s");
+    });
+    h("p", "viz_gap_foot", "<strong>ANBI status</strong>Gifts are tax deductible in the Netherlands.", v);
   };
 
   /* Membership fee: 0.40% of budget, min €200, max €5,500. With a slider. */

@@ -2203,3 +2203,30 @@ html.is-dark .funders_group, html.is-dark .funders_group:last-child { border-col
 html.is-dark .funders_head .text-l { color: var(--_thema---text-muted); }
 html.is-dark .funders_note { color: var(--_thema---text-subtle); }
 html.is-dark .funders, html.is-dark .funders > .footer_tab { background-color: var(--_thema---surface-alt); }
+
+/* ── Donate hero: taller gap visual with amounts, uses and ANBI ── */
+.page_hero > .viz[data-viz="gap"] { padding: clamp(1.5rem, 2.6vw, 2.5rem); }
+.viz_gap_bar { height: clamp(7rem, 11vw, 9.5rem); }
+.viz_gap_grant, .viz_gap_match { flex-direction: column; justify-content: flex-end; gap: .375rem; padding: 1rem 1.25rem; }
+.viz_gap_grant { align-items: flex-start; }
+.viz_gap_match { align-items: flex-start; min-width: 7.5rem; }
+.viz_gap_amt { font-family: var(--_typografie---font--display, inherit); font-weight: 400; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1; letter-spacing: -.01em; }
+.viz_gap_grant > span, .viz_gap_match > span { font-size: .8125rem; font-weight: 600; }
+.viz_gap_uses { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--viz-stone); }
+.viz_gap_sub { margin: 0 0 1rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.viz_gap_list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; line-height: 1.35; }
+.viz_gap_list li { display: flex; align-items: center; gap: .75rem; opacity: 0; transform: translateY(.375rem); transition: opacity .5s ease var(--d, 0s), transform .5s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+.viz.is-in .viz_gap_list li { opacity: 1; transform: none; }
+.viz_gap_check { flex: none; width: 1.75rem; height: 1.75rem; display: flex; align-items: center; justify-content: center; border-radius: .25rem; background: #aeb6f6; color: #171412; }
+.viz_gap_check svg { width: .875rem; height: .875rem; }
+.viz_gap_foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin: 1.5rem 0 0; padding: .875rem 1.125rem; border-radius: .375rem; background: var(--viz-stone); font-size: .875rem; color: #4f4842; }
+.viz_gap_foot strong { color: var(--viz-ink); font-weight: 600; }
+@media (max-width: 767px) {
+  .viz_gap_bar { height: 6.5rem; }
+  .viz_gap_grant, .viz_gap_match { padding: .75rem .875rem; }
+  .viz_gap_match { min-width: 6.25rem; }
+  .viz_gap_amt { font-size: 1.5rem; }
+  .viz_gap_grant > span, .viz_gap_match > span { font-size: .75rem; white-space: normal; }
+  .viz_gap_list { grid-template-columns: 1fr; }
+}
+html.is-dark .viz_gap_foot { color: var(--_thema---text-muted); }
