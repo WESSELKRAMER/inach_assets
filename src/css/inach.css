@@ -2520,3 +2520,7 @@ html.is-dark .content_section.is-digest .heading-l { color: #171412; }
 @media (min-width: 768px) {
   .content_split:has(> .content_head > .label:first-child + .heading-l, > .content_head > .label:first-child + h2) > .content_body { padding-top: calc(.6875rem * 1.4 + 1rem); }
 }
+
+/* v1.9.108 — Map controls sit over the map (bottom-left is open ocean in the World view) */
+.map_visual.is-world .map_controls { left: 1rem; bottom: 18%; }
+@media (max-width: 767px) { .map_visual.is-world .map_controls { left: .5rem; bottom: 8%; } }
