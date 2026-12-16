@@ -2120,3 +2120,60 @@ html.is-safari .footer_wordmark .is-logo-anim .logo_globe { animation: none; }
 html:not([data-wf-page="6b128868671ffd33df4994e1"]):not([data-wf-page="6b1bbddfefae9e81039ae076"]) :is(.support, .footer_news) {
   display: none;
 }
+
+/* ===== Support block — design options (temporary, homepage) ===== */
+.sup1, .sup2 { padding-block: var(--_layout---space--section, clamp(4.5rem, 9vw, 8rem)); }
+.sup_option { display: inline-block; margin: 0 0 2rem; padding: .35rem .65rem; border: 1px dashed var(--_thema---line); border-radius: .25rem; font-family: var(--_typografie---font--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--_thema---text-subtle); }
+.sup_head { display: grid; gap: 1.25rem; max-width: 48rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.sup_head > * { margin: 0; }
+.sup_soon { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; margin-top: 1.75rem; }
+.sup_soon > * { margin: 0; }
+.sup_arrow { width: 14px; height: 14px; flex-shrink: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath stroke='%23000' stroke-width='1.8' stroke-linecap='square' d='M2 12L12 2M12 9.5V2H4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath stroke='%23000' stroke-width='1.8' stroke-linecap='square' d='M2 12L12 2M12 9.5V2H4.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.sup1_row.is-donate, .sup2_card.is-donate { --sup-c: #f4481e; --sup-t: #faf5e7; }
+.sup1_row.is-volunteer, .sup2_card.is-volunteer { --sup-c: #aeb6f6; --sup-t: #171412; }
+
+/* Option 1 — index rows */
+.sup1_list { border-top: 1px solid var(--_thema---text); }
+.sup1_row { position: relative; isolation: isolate; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 22rem) 3.5rem; align-items: center; gap: 2rem; padding: clamp(1.5rem, 3vw, 2.25rem) clamp(.75rem, 1.5vw, 1.5rem); border-bottom: 1px solid var(--_thema---text); color: var(--_thema---text); text-decoration: none; transition: color .35s ease; }
+.sup1_row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sup-c); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.sup1_row:hover, .sup1_row:focus-visible { color: var(--sup-t); }
+.sup1_row:hover::before, .sup1_row:focus-visible::before { transform: scaleY(1); }
+.sup1_num { font-family: var(--_typografie---font--mono); font-size: .8rem; letter-spacing: .08em; }
+.sup1_name { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); min-width: 0; }
+.sup1_title { font-family: var(--_typografie---font--display); font-size: clamp(2.75rem, 6.2vw, 5.75rem); line-height: 1; letter-spacing: -.02em; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.sup1_row:hover .sup1_title { transform: translateX(.5rem); }
+.sup1_img { width: clamp(7rem, 11vw, 10.5rem); height: auto; margin-block: -4rem; pointer-events: none; opacity: 0; transform: translateX(-1.5rem) rotate(-8deg) scale(.85); transition: opacity .35s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.sup1_row:hover .sup1_img, .sup1_row:focus-visible .sup1_img { opacity: 1; transform: translateX(0) rotate(-3deg) scale(1); }
+.sup1_text { font-size: 1.0625rem; line-height: 1.5; opacity: .8; }
+.sup1_arrow { width: 3.5rem; height: 3.5rem; display: flex; align-items: center; justify-content: center; border: 1px solid currentColor; border-radius: .375rem; transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+.sup1_arrow .sup_arrow { width: 18px; height: 18px; }
+.sup1_row:hover .sup1_arrow { background: #171412; border-color: #171412; color: #faf5e7; }
+@media (max-width: 767px) {
+  .sup1_row { grid-template-columns: 2rem minmax(0, 1fr) 2.75rem; gap: .5rem 1rem; }
+  .sup1_text { grid-column: 2 / 3; grid-row: 2; font-size: 1rem; }
+  .sup1_arrow { width: 2.75rem; height: 2.75rem; grid-column: 3; grid-row: 1; }
+  .sup1_img { display: none; }
+}
+
+/* Option 2 — colour blocks */
+.sup2_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.sup2_card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; min-height: clamp(26rem, 36vw, 33rem); padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: var(--_layout---radius--medium, 1rem); background: var(--sup-c); color: var(--sup-t); text-decoration: none; }
+.sup2_card > * { margin: 0; position: relative; z-index: 1; }
+.sup2_kicker { font-family: var(--_typografie---font--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.sup2_title { font-family: var(--_typografie---font--display); font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.02; letter-spacing: -.02em; font-weight: 400; max-width: 9ch; }
+.sup2_text { max-width: 22rem; font-size: 1.0625rem; line-height: 1.5; }
+.sup2_cta { margin-top: auto !important; display: inline-flex; align-items: center; gap: .875rem; padding: .4rem .4rem .4rem 1.25rem; border-radius: var(--_layout---radius--small, .5rem); background: var(--sup-t); color: var(--sup-c); font-weight: 500; }
+.sup2_icon { width: 2.125rem; height: 2.125rem; display: flex; align-items: center; justify-content: center; border-radius: .25rem; background: var(--sup-c); color: var(--sup-t); }
+.sup2_card .sup2_img { position: absolute; z-index: 0; right: -1.25rem; bottom: -2.25rem; width: clamp(12rem, 22vw, 20rem); height: auto; pointer-events: none; transform: rotate(-4deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.sup2_card.is-volunteer .sup2_img { right: -2rem; bottom: -1.5rem; width: clamp(13rem, 24vw, 22rem); transform: rotate(6deg); }
+.sup2_card:hover .sup2_img { transform: rotate(0deg) translate(-.5rem, -.75rem); }
+@media (max-width: 767px) {
+  .sup2_grid { grid-template-columns: 1fr; gap: 3rem; }
+  .sup2_card { min-height: 24rem; }
+  .sup2_card .sup2_img { width: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sup1_row::before, .sup1_title, .sup1_img, .sup2_img { transition: none; }
+}
