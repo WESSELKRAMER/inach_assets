@@ -63,7 +63,7 @@
     if (cache[id]) return cache[id];
     var th = THEME[k],
       r = rng(hash(seedStr || k)),
-      W = 96,
+      W = 132,
       H = Math.max(40, Math.round(W / aspect));
     var cv = document.createElement("canvas");
     cv.width = W;
@@ -88,7 +88,7 @@
       cy = H * (0.3 + r() * 0.6),
       rad = Math.max(W, H) * (0.45 + r() * 0.25),
       ang = r() * Math.PI,
-      freq = 0.08 + r() * 0.06,
+      freq = 0.05 + r() * 0.04,
       ph = r() * 6.28;
     var img = ctx.getImageData(0, 0, W, H),
       d = img.data,
@@ -104,7 +104,7 @@
           v = 0.55 + 0.45 * Math.sin(u * freq + ph) - Math.abs((px - cx) * -Math.sin(ang) + (py - cy) * Math.cos(ang)) / (rad * 0.9);
         } else {
           var dr = Math.hypot(px - cx, py - cy);
-          v = (0.5 + 0.5 * Math.cos(dr * freq * 1.6 + ph)) * (1 - dr / (rad * 1.2));
+          v = (0.62 + 0.38 * Math.cos(dr * freq * 0.9 + ph)) * (1 - dr / (rad * 0.95));
         }
         v = v * 1.15 - 0.05;
         if (v > B[(py & 7) * 8 + (px & 7)]) {
@@ -119,11 +119,11 @@
 
     /* icon on a small tile, top left */
     var bm = ICON[k],
-      s = W >= 90 ? 1 : 1,
-      ix = 5,
-      iy = 5;
+      s = 2,
+      ix = 6,
+      iy = 6;
     ctx.fillStyle = th[0];
-    ctx.fillRect(ix - 2, iy - 2, 9 * s + 4, 9 * s + 4);
+    ctx.fillRect(ix - 3, iy - 3, 9 * s + 6, 9 * s + 6);
     ctx.fillStyle = th[3];
     bm.forEach(function (row, yy) {
       for (var xx = 0; xx < 9; xx++) if (row[xx] == "1") ctx.fillRect(ix + xx * s, iy + yy * s, s, s);
