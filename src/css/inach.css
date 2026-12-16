@@ -2313,3 +2313,6 @@ mark.hl, .content_rich mark { background: linear-gradient(transparent 12%, #aeb6
 mark.hl.is-on, .content_rich mark { background-size: 100% 100%; }
 html.is-dark mark.hl, html.is-dark .content_rich mark { color: #171412; }
 @media (prefers-reduced-motion: reduce) { mark.hl { transition: none; background-size: 100% 100%; } }
+
+/* v1.9.84 — homepage members: text centred next to the collage now the lower text is gone */
+@media (min-width: 992px) { .members .members_content { justify-content: center; align-self: stretch; } }
