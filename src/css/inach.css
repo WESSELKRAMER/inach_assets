@@ -2435,3 +2435,8 @@ html.is-search-open { overflow: hidden; }
 .viz_key.is-deep::before { background: #3f2d9e; }
 html.is-dark .viz_net_dot, html.is-dark .viz_net_pulse { fill: #7f6be8; }
 html.is-dark .viz_key.is-deep::before { background: #7f6be8; }
+
+/* v1.9.96 — Member logos: white canvas removed + cropped (43-member-logos.js), shown larger.
+   multiply is the fallback while/if a logo isn't cleaned. */
+.content_members_slot .content_card > img { mix-blend-mode: multiply; padding: .25rem .5rem; aspect-ratio: 2 / 1; }
+.content_members_slot .content_card > img.is-clean { mix-blend-mode: normal; padding: .375rem .75rem; }
