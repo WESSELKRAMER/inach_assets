@@ -2398,7 +2398,7 @@ html.is-dark .map_visual { --map-dot: #5c544d; --map-pin: #aeb6f6; }
 .nav_search svg { width: 1.0625rem; height: 1.0625rem; }
 .nav_search:hover { background: #aeb6f6; border-color: #aeb6f6; color: #171412; }
 .nav_search:focus-visible { outline: 2px solid #f4481e; outline-offset: 2px; }
-@media (max-width: 991px) { .nav_actions { margin-left: auto; margin-right: -1rem; } }
+@media (max-width: 991px) { .nav_actions { margin-left: auto; margin-right: -1rem; } .nav_actions > a.button { display: none; } }
 html.is-search-open { overflow: hidden; }
 .search { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: center; align-items: flex-start; padding: clamp(1rem, 12vh, 8rem) 1rem 1rem; }
 .search[hidden] { display: none; }
