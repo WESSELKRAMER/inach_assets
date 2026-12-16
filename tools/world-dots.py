@@ -131,6 +131,20 @@ for cname, orgs in sorted(by_country.items()):
     if not any(run[3] == ci for run in runs):
         runs.append([int(round((y_top - miller(lat)) / STEP - 0.5)), int(lon + 180), 1, ci])
 
-out = {"cols": cols, "rows": rows, "runs": runs, "pins": pins}
+# Pin position for every country, so the site can place pins for members
+# straight from the CMS (a new member country needs no data rebuild).
+LABEL = {"Czechia": "Czech Republic", "Macedonia": "North Macedonia", "Dem. Rep. Congo": "DR Congo"}
+pos = {}
+for ci, (cname, polys) in enumerate(countries):
+    if not polys:
+        continue
+    if cname in OVERRIDE:
+        lon, lat = OVERRIDE[cname]
+    else:
+        big = max(polys, key=lambda p: area(p[0]))
+        lon, lat = centroid(big[0])
+    pos[LABEL.get(cname, cname)] = [round(lon + 180, 2), round((y_top - miller(lat)) / STEP, 2), ci]
+
+out = {"cols": cols, "rows": rows, "runs": runs, "pins": pins, "pos": pos}
 json.dump(out, open(sys.argv[3], "w"), separators=(",", ":"))
 print(rows, "rows", len(runs), "runs", sum(r[2] for r in runs), "dots", len(pins), "pins")

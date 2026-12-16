@@ -5,10 +5,10 @@
    Europe" when it isn't European, so check REGIONS when adding members. */
 !(function () {
   var REGIONS = [
-    ["Western Europe", ["Austria", "Belgium", "France", "Germany", "Ireland", "Luxembourg", "Netherlands", "The Netherlands", "Switzerland", "United Kingdom"]],
-    ["Northern & Baltic", ["Denmark", "Estonia", "Finland", "Iceland", "Latvia", "Lithuania", "Norway", "Sweden"]],
-    ["Central & Eastern", ["Bulgaria", "Croatia", "Czech Republic", "Czechia", "Hungary", "Moldova", "Poland", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Ukraine"]],
-    ["Southern Europe", ["Albania", "Bosnia and Herzegovina", "Cyprus", "Greece", "Italy", "Kosovo", "Malta", "Montenegro", "North Macedonia", "Macedonia", "Portugal", "Spain"]],
+    ["Western Europe", ["Austria", "Belgium", "France", "Germany", "Ireland", "Luxembourg", "Netherlands", "The Netherlands", "Switzerland", "United Kingdom", "Liechtenstein", "Monaco"]],
+    ["Northern & Baltic", ["Denmark", "Estonia", "Finland", "Iceland", "Latvia", "Lithuania", "Norway", "Sweden", "Faroe Islands", "Greenland"]],
+    ["Central & Eastern", ["Bulgaria", "Croatia", "Czech Republic", "Czechia", "Hungary", "Moldova", "Poland", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Ukraine", "Belarus", "Georgia", "Armenia", "Azerbaijan"]],
+    ["Southern Europe", ["Albania", "Bosnia and Herzegovina", "Cyprus", "Greece", "Italy", "Kosovo", "Malta", "Montenegro", "North Macedonia", "Macedonia", "Portugal", "Spain", "Andorra", "San Marino", "Vatican", "Turkey", "Türkiye"]],
     ["Beyond Europe", []],
   ];
   function regionOf(country) {

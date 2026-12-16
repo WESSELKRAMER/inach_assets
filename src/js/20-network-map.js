@@ -35,8 +35,75 @@
           return r.json();
         })
         .then(function (d) {
-          return (DATA = d);
+          return members().then(
+            function (list) {
+              var pins = pinsFrom(d, list);
+              if (pins.length) d.pins = pins;
+              return (DATA = d);
+            },
+            function () {
+              return (DATA = d);
+            },
+          );
         }));
+  }
+
+  /* Members come from the CMS list on /network (read from this page when it
+     is the network page, otherwise fetched), so the map follows the CMS.
+     The pins baked into world-dots.json are only a fallback. */
+  function readMembers(doc) {
+    return [].slice.call(doc.querySelectorAll("[data-members-grid] > [role=listitem]")).map(function (li) {
+      var n = li.querySelector(".heading-s"),
+        c = li.querySelector(".content_card_meta .label"),
+        a = li.querySelector("a[href]");
+      return { name: n ? n.textContent.trim() : "", country: c ? c.textContent.trim() : "", url: a ? a.href : "" };
+    }).filter(function (m) {
+      return m.name && m.country;
+    });
+  }
+  function members() {
+    var here = readMembers(document);
+    if (here.length) return Promise.resolve(here);
+    return fetch("/network", { credentials: "same-origin" })
+      .then(function (r) {
+        if (!r.ok) throw r.status;
+        return r.text();
+      })
+      .then(function (h) {
+        return readMembers(new DOMParser().parseFromString(h, "text/html"));
+      });
+  }
+  var ALIAS = { "the netherlands": "Netherlands", czechia: "Czech Republic", macedonia: "North Macedonia", congo: "DR Congo",
+    "democratic republic of the congo": "DR Congo", "bosnia and herzegovina": "Bosnia and Herz.", usa: "United States of America",
+    "united states": "United States of America", uk: "United Kingdom", "great britain": "United Kingdom" };
+  function pinsFrom(D, list) {
+    var pos = D.pos;
+    if (!pos || !list.length) return [];
+    var lower = {};
+    Object.keys(pos).forEach(function (k) {
+      lower[k.toLowerCase()] = k;
+    });
+    var by = {}, order = [];
+    list.forEach(function (m) {
+      var key = m.country.toLowerCase();
+      var name = pos[m.country] ? m.country : lower[key] || ALIAS[key];
+      if (!name || !pos[name]) {
+        console.warn("[inach] map: unknown country", m.country);
+        return;
+      }
+      if (!by[name]) {
+        by[name] = [];
+        order.push(name);
+      }
+      by[name].push([m.name, m.url]);
+    });
+    return order.sort().map(function (name) {
+      var p = pos[name];
+      /* Tiny countries can fall between grid points: give them one dot. */
+      if (!D.runs.some(function (r) { return r[3] == p[2]; }))
+        D.runs.push([Math.max(0, Math.round(p[1] - 0.5)), Math.floor(p[0]), 1, p[2]]);
+      return { c: p[2], n: name, x: p[0], y: p[1], o: by[name] };
+    });
   }
 
   window.inachWorldData = load;
