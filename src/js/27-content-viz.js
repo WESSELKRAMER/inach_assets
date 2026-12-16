@@ -251,7 +251,7 @@
     s("circle", { cx: C[0], cy: C[1], r: 46, class: "viz_net_core" }, svg);
     s("text", { x: C[0], y: C[1] + 5, "text-anchor": "middle", class: "viz_net_t" }, svg).textContent = "Secretariat";
     var lg = h("div", "viz_legend", null, v);
-    h("span", "viz_key is-orange", "<b class='viz_count' data-to='" + N + "'>0</b> member organisations", lg);
+    h("span", "viz_key is-deep", "<b class='viz_count' data-to='" + N + "'>0</b> member organisations", lg);
     h("span", "viz_key is-ink", "Secretariat: the connector", lg);
     h("span", "viz_key is-ring", "Board: guards the mission", lg);
   };

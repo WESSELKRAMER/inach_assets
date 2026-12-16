@@ -1,6 +1,6 @@
 /* Network world map. A dot grid of the world (dist/world-dots.json, built by
    tools/world-dots.py) is drawn on a canvas inside .map_visual, with one pin
-   per member country. It opens on Europe, where most members are. "Europe" / "World" chips, + / − buttons, dragging,
+   per member country. It opens on the whole world; "Europe" zooms in on most members. "Europe" / "World" chips, + / − buttons, dragging,
    double-click and trackpad pinch (ctrl + wheel) move the view; a normal
    wheel keeps scrolling the page. Pins are real buttons, so the tooltip with
    the member organisations works with mouse, touch and keyboard. If the data
@@ -104,8 +104,8 @@
     box.appendChild(ui);
     var chips = [].slice.call(ui.querySelectorAll(".map_view"));
     chips.forEach(function (c) {
-      c.setAttribute("aria-pressed", c.dataset.view === "europe");
-      c.classList.toggle("is-active", c.dataset.view === "europe");
+      c.setAttribute("aria-pressed", c.dataset.view === "world");
+      c.classList.toggle("is-active", c.dataset.view === "world");
     });
 
     /* Pins */
@@ -171,7 +171,7 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr);
       cv.height = Math.round(H * dpr);
-      if (first) set(fit("europe"));
+      if (first) set(fit("world"));
       else set(clampView(old.x, old.y, (old.k * W) / old.w));
       return true;
     }
@@ -416,7 +416,7 @@
     });
     ro.observe(box);
 
-    /* Intro: the dots ripple in on the Europe view; pins pop after. */
+    /* Intro: the dots ripple in on the world view; pins pop after. */
     var autoT = 0;
     function cancelAuto() {
       clearTimeout(autoT);

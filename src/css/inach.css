@@ -2428,3 +2428,10 @@ html.is-search-open { overflow: hidden; }
 .search_chip:hover { background: #aeb6f6; border-color: #aeb6f6; color: #171412; }
 @media (max-width: 767px) { .search { padding-top: 1rem; } .search_hit { flex-direction: column; gap: .125rem; } }
 @media (prefers-reduced-motion: reduce) { .search_panel, .search_backdrop { transition: none; } }
+
+/* v1.9.95 — Network diagram: member dots in deep lilac instead of orange */
+.viz_net_dot, .viz_net_pulse { fill: #3f2d9e; }
+.viz_net_dot.is-lilac { fill: var(--viz-lilac); }
+.viz_key.is-deep::before { background: #3f2d9e; }
+html.is-dark .viz_net_dot, html.is-dark .viz_net_pulse { fill: #7f6be8; }
+html.is-dark .viz_key.is-deep::before { background: #7f6be8; }
