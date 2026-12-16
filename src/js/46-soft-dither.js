@@ -6,8 +6,8 @@
   for (var i = 0; i < 64; i++) B[i] = (B[i] + 0.5) / 64;
   var TARGETS = [
     /* sel, colour, origin x/y (0-1), reach (share of width), max density */
-    [".sup2_card.is-donate", [201, 104, 62], 0, 0, 0.62, 0.34],
-    [".content_section.is-digest > .container", [63, 45, 158], 0, 0.5, 0.5, 0.26],
+    [".sup2_card.is-donate", [196, 98, 58], 0, 0, 0.55, 0.3],
+    [".content_section.is-digest > .container", [63, 45, 158], 0, 0, 0.4, 0.26],
   ];
   function paint(el, t) {
     var cv = el.querySelector(":scope > .soft_dither");
@@ -17,7 +17,7 @@
       cv.setAttribute("aria-hidden", "true");
       el.insertBefore(cv, el.firstChild);
     }
-    var r = el.getBoundingClientRect(), cell = r.width < 640 ? 3 : 4;
+    var r = el.getBoundingClientRect(), cell = 3;
     var W = Math.max(1, Math.ceil(r.width / cell)), H = Math.max(1, Math.ceil(r.height / cell));
     if (cv.width == W && cv.height == H) return;
     cv.width = W; cv.height = H;
@@ -25,9 +25,9 @@
     var ox = t[2] * W, oy = t[3] * H, reach = t[4] * W, c = t[1];
     for (var y = 0; y < H; y++)
       for (var x = 0; x < W; x++) {
-        var dist = Math.hypot(x - ox, (y - oy) * 1.15) / reach;
+        var dist = Math.hypot(x - ox, (y - oy) * 1.3) / reach;
         if (dist >= 1) continue;
-        var v = Math.pow(1 - dist, 2.2) * t[5];
+        var v = Math.pow(1 - dist, 2.6) * t[5];
         if (v > B[(x & 7) + (y & 7) * 8]) {
           var k = (y * W + x) * 4;
           d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255;
