@@ -2514,3 +2514,9 @@ html.is-dark .content_section.is-digest .heading-l { color: #171412; }
   .sup2_card .sup2_img { width: clamp(10rem, 18vw, 17rem); }
   .sup2_card.is-volunteer .sup2_img { width: clamp(11rem, 19vw, 18rem); }
 }
+
+/* v1.9.107 — Split blocks: the body column lines up with the heading, not the
+   small label above it (label 0.6875rem × 1.4 + the 1rem gap in .content_head). */
+@media (min-width: 768px) {
+  .content_split:has(> .content_head > .label:first-child + .heading-l, > .content_head > .label:first-child + h2) > .content_body { padding-top: calc(.6875rem * 1.4 + 1rem); }
+}
