@@ -94,7 +94,7 @@ for r in range(rows):
 # few hand-placed exceptions where that lands somewhere odd.
 OVERRIDE = {"Russia": (37.6, 55.75), "Croatia": (15.97, 45.8), "Argentina": (-63.6, -34.0),
             "Norway": (10.0, 61.0), "Israel": (34.9, 31.6), "Greece": (22.4, 39.4)}
-ALIAS = {"Czech Republic": "Czechia"}
+ALIAS = {"Czech Republic": "Czechia", "DR Congo": "Dem. Rep. Congo"}
 names = [c[0] for c in countries]
 
 def centroid(rng):
@@ -124,7 +124,7 @@ for cname, orgs in sorted(by_country.items()):
     else:
         big = max(countries[ci][1], key=lambda p: area(p[0]))
         lon, lat = centroid(big[0])
-    label = "Czech Republic" if cname == "Czechia" else ("North Macedonia" if cname == "Macedonia" else cname)
+    label = {"Czechia": "Czech Republic", "Macedonia": "North Macedonia", "Dem. Rep. Congo": "DR Congo"}.get(cname, cname)
     pins.append({"c": ci, "n": label, "x": round(lon + 180, 2),
                  "y": round((y_top - miller(lat)) / STEP, 2), "o": orgs})
     # Tiny countries (Luxembourg) may fall between grid points: give them one dot.
