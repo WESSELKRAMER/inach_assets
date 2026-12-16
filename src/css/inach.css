@@ -2359,3 +2359,7 @@ html.is-dark .latest_arrow:hover:not(:disabled) { color: #171412; }
 /* Generated news thumbs (41-news-thumbs.js): crisp pixels */
 img.is-gen-thumb { image-rendering: pixelated; image-rendering: crisp-edges; background-color: transparent !important; }
 .content_article > img.is-gen-thumb { aspect-ratio: 16 / 9; object-fit: cover; }
+/* v1.9.89 — "All news & publications" sits under the carousel, on the heading column */
+.latest_foot { grid-column: 1 / -1; margin-top: 2.5rem; }
+@media (min-width: 992px) { .latest_foot { grid-column: 2 / 12; } }
+@media (max-width: 767px) { .latest_nav { width: auto; justify-content: flex-start; } .latest_foot { margin-top: 2rem; } }
