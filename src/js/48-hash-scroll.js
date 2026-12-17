@@ -16,7 +16,7 @@
   }
   function settle(root, max) {
     /* Wait for fonts and for images above the target (max ms in all). */
-    var imgs = [].slice.call((root || document).querySelectorAll("img")).filter(function (i) { return !i.complete; });
+    var imgs = [].slice.call((root || document).querySelectorAll("img")).filter(function (i) { return !i.complete && i.loading != "lazy"; });
     var waits = [document.fonts ? document.fonts.ready : Promise.resolve()].concat(imgs.map(function (i) {
       return new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); });
     }));
