@@ -1,7 +1,7 @@
 /* Support block cards: give the white CTA the same roll/arrow-swap hover as
    .button, but trigger it from hovering the whole card. */
 !(function () {
-  inachPage(function (root) {
+  function prep(root) {
     root.querySelectorAll(".sup2_cta").forEach(function (cta) {
       if (cta.dataset.btn) return;
       cta.dataset.btn = "1";
@@ -28,5 +28,7 @@
       icon.appendChild(bg);
       icon.appendChild(mask);
     });
-  });
+  }
+  inachEarly(prep);
+  inachPage(prep);
 })();
