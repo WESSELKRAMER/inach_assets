@@ -2615,3 +2615,8 @@ html.is-dark .hub_card[data-icon="people"]::before { background-image: url("data
 html.is-dark .hub_card[data-icon="scales"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fd622e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v15M7.5 20h9M4.5 7h15M4.5 7L2 13h5zM19.5 7L17 13h5zM2 13a2.5 2.5 0 0 0 5 0M17 13a2.5 2.5 0 0 0 5 0'/%3E%3C/svg%3E"); }
 /* Bot network: the panel fills its column instead of sitting at 75% */
 .hub_network_slot .hub_network { width: 100%; margin-left: 0; margin-right: 0; aspect-ratio: auto; }
+
+/* v1.9.120 — gap visual: keep room between the checklist and the ANBI note
+   inside text columns (.content_body p resets margins) */
+.viz .viz_gap_foot { margin-top: 1.75rem; }
+.viz .viz_gap_sub { margin-bottom: 1rem; }
