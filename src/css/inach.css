@@ -2568,3 +2568,11 @@ html.is-dark .label.is-accent { color: #c2b8ed; }
 /* Pink as a small detail only */
 [data-typewriter-marker], .footer_dot { background-color: #ff60f1 !important; }
 ::selection { background-color: #ff60f1; color: #171412; }
+
+/* v1.9.114 — content cards full colour (terra, lilac, peach) with ink text */
+.content_section:not(.is-tint) .content_cards > .content_card { --cc: #cf8d75; background-color: var(--cc); border: 0; color: #171412; }
+.content_section:not(.is-tint) .content_cards > .content_card:nth-child(3n+2) { --cc: #c2b8ed; }
+.content_section:not(.is-tint) .content_cards > .content_card:nth-child(3n) { --cc: #facdb0; }
+.content_section:not(.is-tint) .content_cards > .content_card :is(h2, h3, h4, p, li, .label, [class*="label"], [class*="text"]) { color: #171412; }
+html.is-dark .content_section:not(.is-tint) .content_cards > .content_card,
+html.is-dark .content_section:not(.is-tint) .content_cards > .content_card :is(h2, h3, h4, p, li, .label, [class*="label"], [class*="text"]) { color: #171412; }
