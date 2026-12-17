@@ -2576,3 +2576,21 @@ html.is-dark .label.is-accent { color: #c2b8ed; }
 .content_section:not(.is-tint) .content_cards > .content_card :is(h2, h3, h4, p, li, .label, [class*="label"], [class*="text"]) { color: #171412; }
 html.is-dark .content_section:not(.is-tint) .content_cards > .content_card,
 html.is-dark .content_section:not(.is-tint) .content_cards > .content_card :is(h2, h3, h4, p, li, .label, [class*="label"], [class*="text"]) { color: #171412; }
+
+/* v1.9.115 — 1280 and smaller: no empty outer grid column, every section
+   uses the full container width (below 992 this already applied). */
+@media screen and (min-width: 992px) and (max-width: 1280px) {
+  .main-wrapper { --sub-panel: calc(100% - 2 * var(--_layout---container--margin, 2rem)); }
+  .content_section > .container > *, .content_statement > .container > *, .content_photo > .container > *,
+  .content_section > .container > .content_cards, .content_section > .container > .content_split,
+  .content_section > .container > .content_details, .content_section > .container > .content_note,
+  .content_section > .container > .content_list_slot, .content_section > .container > .content_projects_slot,
+  .content_section > .container > .news_filter, .content_section > .container > .proj_tabs,
+  .footer_news, .footer_main, .footer_bottom, .footer_wordmark,
+  .hub_wrap, .pillars_stack, .latest_head, .latest_foot, .latest_slot { grid-column: 1 / -1; }
+  .content_section > .container > .content_head { grid-column: 1 / 8; }
+  .page_header_inner { grid-column: 1 / 10; }
+  .pillars_heading, .intro_visual, .map_content, .crowd_content { grid-column-start: 1; }
+  .members_content { grid-column: 1 / 7; }
+  .members_visual, .intro_statement { grid-column-end: -1; }
+}
