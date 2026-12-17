@@ -217,8 +217,8 @@
     function readColors() {
       var cs = getComputedStyle(box);
       colors.dot = cs.getPropertyValue("--map-dot").trim() || "#a2948a";
-      colors.pin = cs.getPropertyValue("--map-pin").trim() || "#7f6be8";
-      colors.ring = cs.getPropertyValue("--map-ring").trim() || "#faf5e7";
+      colors.pin = cs.getPropertyValue("--map-pin").trim() || "#8f80d6";
+      colors.ring = cs.getPropertyValue("--map-ring").trim() || "#fcf7ed";
     }
     function rectOf(name) {
       var v = VIEWS[name];

@@ -5,7 +5,7 @@ inachPage(function (root) {
     if (h.closest(".hero") || h.hasAttribute("data-wave-off") || h.hasAttribute("data-gradient-wave-text")) return;
     h.setAttribute("data-gradient-wave-text", "");
     h.setAttribute("data-gradient-wave-load", "0.3");
-    h.setAttribute("data-gradient-wave-color-wave", "#b4a1ff");
+    h.setAttribute("data-gradient-wave-color-wave", "#c2b8ed");
     h.setAttribute("data-gradient-wave-color-start", "rgba(23, 20, 18, 0.15)");
   });
   /* Balance: the scroll wave is kept for statement headings (7+ words). Short
@@ -44,7 +44,7 @@ inachPage(function (root) {
       let cS = startColor(cA, h);
       /* Wave colour follows the palette: old orange/peach attributes in
          Webflow map to lilac (on dark panels: light lilac). */
-      const WAVE = { "#fd622e": "#b4a1ff", "#f4481e": "#b4a1ff", "#f84131": "#b4a1ff", "#f2c29f": "#dcd3ff", "#e9b48d": "#dcd3ff" };
+      const WAVE = { "#fd622e": "#c2b8ed", "#f4481e": "#c2b8ed", "#f84131": "#c2b8ed", "#f2c29f": "#e3ddf7", "#e9b48d": "#e3ddf7", "#b4a1ff": "#c2b8ed", "#dcd3ff": "#e3ddf7" };
       const cWa = (h.getAttribute("data-gradient-wave-color-wave") || "#F84131").toLowerCase();
       const cW = WAVE[cWa] || cWa;
       const wD = parseFloat(h.getAttribute("data-gradient-wave-duration")) || 0.4;

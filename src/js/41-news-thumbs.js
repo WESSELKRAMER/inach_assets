@@ -9,7 +9,7 @@
   var B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
   for (var i = 0; i < 64; i++) B[i] = (B[i] + 0.5) / 64;
 
-  var C = { orange: "#f4481e", rust: "#932f1e", lilac: "#aeb6f6", deep: "#3f2d9e", sand: "#ede2cb", stone: "#f1e7d3", ink: "#171412", pink: "#fdeee6" };
+  var C = { orange: "#cf8d75", rust: "#a9583f", lilac: "#c2b8ed", deep: "#3f2d9e", sand: "#e6ddce", stone: "#ebe3d5", ink: "#171412", pink: "#fef0e6" };
   /* bg, dither, accent shape, icon */
   var THEME = {
     report: [C.stone, C.orange, C.deep, C.ink],

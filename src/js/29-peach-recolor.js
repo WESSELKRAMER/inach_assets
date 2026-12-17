@@ -3,7 +3,7 @@
    the matching colour is shifted to peach in a canvas once and the image
    swaps to the result. Other pixels (the illustration) are left alone. */
 (function () {
-  const PEACH = [240, 194, 160];
+  const PEACH = [250, 205, 176];
   const MAP = [
     { re: /c01-base-v3\.png/, from: [180, 161, 255] },
     { re: /c03-base-lila-v2\.png/, from: [220, 211, 255] },
