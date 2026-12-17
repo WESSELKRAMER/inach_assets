@@ -2529,3 +2529,7 @@ html.is-dark .content_section.is-digest .heading-l { color: #171412; }
 .content_section.is-tint:nth-of-type(even) mark.hl, .content_section.is-digest mark.hl, .sup2_card.is-volunteer mark.hl { background-image: linear-gradient(transparent 12%, #3f2d9e 12%, #3f2d9e 88%, transparent 88%); color: #faf5e7; }
 /* In dark mode those panels are dark too: back to the normal lilac marker with ink text */
 html.is-dark .content_section.is-tint:nth-of-type(even) mark.hl { background-image: linear-gradient(transparent 12%, #aeb6f6 12%, #aeb6f6 88%, transparent 88%); color: #171412; }
+
+/* v1.9.113 — Podcast player under the campaign cards */
+.podcast_embed { margin-top: 1.5rem; border-radius: 12px; overflow: hidden; line-height: 0; }
+.podcast_embed iframe { display: block; border: 0; border-radius: 12px; }
