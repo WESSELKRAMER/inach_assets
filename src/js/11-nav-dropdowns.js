@@ -1,4 +1,20 @@
 (function () {
+  /* Cyber Hate Hub becomes a dropdown like About / Our work, so the reports
+     are one click from the menu. HANDOVER: build this in the Webflow nav. */
+  var ARROW = '<svg aria-hidden="true" fill="none" viewBox="0 0 14 14" class="nav_dd_arrow"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M2 7h10M8 3l4 4-4 4"></path></svg>';
+  var CHEV = '<svg aria-hidden="true" fill="none" viewBox="0 0 16 16" class="nav_chev"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.4" stroke="currentColor" d="M4.5 6.5 8 10l3.5-3.5"></path></svg>';
+  document.querySelectorAll('.nav_menu > a.nav_link[href="/hub"]').forEach(function (hub) {
+    var dd = document.createElement("div");
+    dd.className = "nav_dd";
+    dd.innerHTML =
+      '<a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="nav_link nav_dd_toggle w-inline-block">' + hub.textContent.trim() + CHEV + "</a>" +
+      '<div class="nav_dd_panel">' +
+      [["/hub", "About the Hub"], ["/hub#reports", "Reports & analyses"], ["/hub-faq", "Questions & answers"]]
+        .map(function (x) { return '<a href="' + x[0] + '" class="nav_dd_item w-inline-block"><span>' + x[1].replace("&", "&amp;") + "</span>" + ARROW + "</a>"; })
+        .join("") +
+      "</div>";
+    hub.replaceWith(dd);
+  });
   var dds = [].slice.call(document.querySelectorAll(".nav_dd"));
   if (!dds.length) return;
   var mq = matchMedia("(min-width: 992px) and (hover: hover)");
