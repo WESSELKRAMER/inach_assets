@@ -45,6 +45,7 @@
       }
     });
   }
+  inachEarly(t);
   inachPage(t);
   /* Theme switch: re-read each icon square's colour (the class colour
      changes with dark mode) and move it onto the animated bg span again. */

@@ -307,6 +307,19 @@
     return function () { io.disconnect(); };
   });
 
+  /* Build the markup before the page slides in (Barba beforeEnter), so the
+     block already has its final size; only the in-animation runs later. */
+  function build(root) {
+    (root || document).querySelectorAll(".viz[data-viz]").forEach(function (v) {
+      var fn = R[v.dataset.viz];
+      if (!fn || v.dataset.vizReady) return;
+      v.dataset.vizReady = "1";
+      v.innerHTML = "";
+      v.classList.add("viz-" + v.dataset.viz);
+      try { fn(v); } catch (e) { console.error("[inach viz]", e); v.dataset.vizReady = "err"; }
+    });
+  }
+  window.inachEarly && inachEarly(build);
   inachPage(function (root) {
     var vs = root.querySelectorAll(".viz[data-viz]");
     if (!vs.length) return;
@@ -320,13 +333,10 @@
           });
         }, { threshold: 0.35 })
       : null;
+    build(root);
     vs.forEach(function (v) {
-      var fn = R[v.dataset.viz];
-      if (!fn || v.dataset.vizReady) return;
-      v.dataset.vizReady = "1";
-      v.innerHTML = "";
-      v.classList.add("viz-" + v.dataset.viz);
-      try { fn(v); } catch (e) { console.error("[inach viz]", e); return; }
+      if (v.dataset.vizReady != "1" || v.dataset.vizSeen) return;
+      v.dataset.vizSeen = "1";
       if (io) io.observe(v); else { v.classList.add("is-in"); countUp(v); }
     });
     return function () { if (io) io.disconnect(); };

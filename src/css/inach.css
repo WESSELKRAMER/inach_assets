@@ -2600,3 +2600,10 @@ html.is-dark .content_section:not(.is-tint) .content_cards > .content_card :is(h
 @media screen and (min-width: 992px) { .content_projects_slot .w-dyn-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media screen and (min-width: 600px) and (max-width: 991px) { .content_projects_slot .w-dyn-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .proj_tabs { justify-self: start; }
+
+/* v1.9.118 — Hero: the collage sits vertically centred in its column, and on
+   1280 and smaller the text is centred too, so tall narrow screens don't get
+   the photo at the top and the heading at the bottom. */
+.hero_visual { display: flex; flex-direction: column; justify-content: center; }
+.hero_stage { flex: none; width: 100%; }
+@media screen and (min-width: 992px) and (max-width: 1280px) { .hero { justify-content: center; } }

@@ -63,5 +63,5 @@
         opacity: a[5],
       };
     }),
-      inachPage(e));
+      (inachEarly(e), inachPage(e)));
 })();

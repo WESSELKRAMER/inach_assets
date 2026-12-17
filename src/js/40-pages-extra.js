@@ -1,10 +1,11 @@
 /* Projects: "Current" / "Previous" tabs. Cards carry data-status (bound to
    the CMS Status option: Ongoing / Completed), so INACH moves a project to
    Previous by changing its status in the CMS. */
-inachPage(function (root) {
+function projTabs(root) {
   var tabs = root.querySelectorAll(".proj_tab[data-proj-tab]");
   var slot = root.querySelector(".content_projects_slot");
-  if (!tabs.length || !slot) return;
+  if (!tabs.length || !slot || slot.dataset.projReady) return;
+  slot.dataset.projReady = "1";
   var items = [].slice.call(slot.querySelectorAll(".w-dyn-item"));
   var empty = document.createElement("p");
   empty.className = "proj_empty";
@@ -41,7 +42,9 @@ inachPage(function (root) {
     });
   });
   show("Ongoing");
-});
+}
+inachEarly(projTabs);
+inachPage(projTabs);
 
 /* News & publications: the newest item is featured (wide, lilac), and chips
    filter the list by type. Chips are built from the types that are present,
@@ -67,8 +70,7 @@ function newsPrep(root) {
   });
   return { list: list, items: items };
 }
-inachEarly(newsPrep);
-inachPage(function (root) {
+function newsFilter(root) {
   var r = newsPrep(root);
   if (!r) return;
   var list = r.list, items = r.items;
@@ -105,7 +107,9 @@ inachPage(function (root) {
     bar.appendChild(b);
   });
   list.parentNode.insertBefore(bar, list);
-});
+}
+inachEarly(newsFilter);
+inachPage(newsFilter);
 
 
 /* Homepage "Latest": CMS news list as a horizontal carousel. Arrow buttons
