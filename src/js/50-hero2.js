@@ -1,0 +1,176 @@
+/* Hero proposal (Dec 18): the big collage "Behind every case is a person",
+   built from the separate PSD layers so each part can animate on its own.
+   Only on /hero-test for now (an unlinked copy of the homepage); it swaps the
+   current hero photo collage for this one. Positions are percentages of a
+   975 x 1170 frame cut from the 2000 x 2000 PSD.
+   Intro: the paper lands, the document text and texture print in, the lilac
+   bars are marked, the face rises from below, then the checklist, memo,
+   folder and globe settle, the cursor glides in and clicks, and the
+   magnifier swoops over the text last. After that the layers drift a little
+   with the pointer (depth parallax) and the magnifier floats.
+   HANDOVER: if chosen, move the markup into the Webflow hero. */
+(function () {
+  var BASE = (function () {
+    var s = document.querySelector('script[src*="inach_assets@"][src*="inach.min.js"]');
+    return s ? s.src.replace(/dist\/inach\.min\.js.*$/, "img/hero2/") : "https://cdn.jsdelivr.net/gh/WESSELKRAMER/inach_assets@main/img/hero2/";
+  })();
+  /* name, left, top, width, height (in % of the frame), class, depth, extra */
+  var L = [
+    ["paper", 0.82, 0.43, 98.87, 97.18, "is-paper", 0.2],
+    ["mosaic", 0.31, -15.47, 98.77, 121.54, "is-mosaic", 0.2],
+    ["doc-text", 2.26, 3.16, 96.1, 36.07, "is-doc", 0.25],
+    ["globe", 52.82, 37.09, 43.79, 26.84, "is-globe", 0.45],
+    ["binary", 4.21, 59.4, 56.92, 71.2, "is-binary", 0.3],
+    ["face", 6.67, 37.09, 65.44, 68.21, "is-face", 0.5],
+    [null, 81.03, 16.58, 7.18, 1.71, "is-bar", 0.25, 4],
+    [null, 69.64, 22.39, 8.31, 1.71, "is-bar", 0.25, 2],
+    [null, 70.15, 19.49, 17.95, 1.62, "is-bar", 0.25, 3],
+    [null, 13.23, 19.49, 20.72, 1.71, "is-bar", 0.25, 0],
+    [null, 13.03, 22.39, 20.72, 1.79, "is-bar", 0.25, 1],
+    ["checklist", 1.13, 49.83, 26.26, 28.55, "is-checklist", 0.8],
+    ["note", 19.9, 68.55, 59.59, 21.28, "is-note", 0.9],
+    ["folder", 59.28, 81.71, 31.18, 17.52, "is-folder", 0.85],
+    ["cursor", 80.51, 55.47, 6.77, 8.12, "is-cursor", 1],
+  ];
+  var MAG = [
+    ["lens-tint", 34.77 - 1.64, 4.02 - 2.74, 34.46, 28.72, "is-lens-tint"],
+    ["magnifier", 0, 0, 69.44, 39.83, "is-magnifier"],
+    ["lens", 35.08 - 1.64, 4.79 - 2.74, 33.95, 28.29, "is-lens"],
+  ];
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function isTest(path) {
+    return /^\/hero-test\/?$/.test(path || location.pathname);
+  }
+  function el(tag, cls) {
+    var e = document.createElement(tag);
+    e.className = cls;
+    return e;
+  }
+  function place(e, l, t, w, h) {
+    e.style.left = l + "%";
+    e.style.top = t + "%";
+    e.style.width = w + "%";
+    e.style.height = h + "%";
+  }
+  function img(name, cls, eager) {
+    var i = el("img", "hero2_layer " + cls);
+    i.alt = "";
+    i.decoding = "async";
+    i.loading = eager ? "eager" : "lazy";
+    i.src = BASE + name + ".webp";
+    return i;
+  }
+
+  function build(root, path) {
+    if (!isTest(path)) return;
+    var hero = (root || document).querySelector(".hero");
+    var stage = hero && hero.querySelector(".hero_stage");
+    if (!stage || stage.dataset.hero2) return;
+    stage.dataset.hero2 = "1";
+    hero.classList.add("is-hero2");
+    stage.innerHTML = "";
+    stage.setAttribute("aria-hidden", "true");
+    var frame = el("div", "hero2");
+    L.forEach(function (d) {
+      var e = d[0] ? img(d[0], d[5], true) : el("span", "hero2_layer " + d[5]);
+      place(e, d[1], d[2], d[3], d[4]);
+      e.dataset.depth = d[6];
+      if (d[7] != null) e.style.setProperty("--i", d[7]);
+      frame.appendChild(e);
+    });
+    var mag = el("div", "hero2_layer hero2_mag");
+    place(mag, 1.64, 2.74, 69.44, 39.83);
+    mag.dataset.depth = 1.2;
+    MAG.forEach(function (d) {
+      var e = img(d[0], d[5], true);
+      place(e, (d[1] / 69.44) * 100, (d[2] / 39.83) * 100, (d[3] / 69.44) * 100, (d[4] / 39.83) * 100);
+      mag.appendChild(e);
+    });
+    frame.appendChild(mag);
+    stage.appendChild(frame);
+  }
+
+  function ready(frame) {
+    var imgs = [].slice.call(frame.querySelectorAll("img"));
+    return Promise.race([
+      Promise.all(imgs.map(function (i) {
+        return i.decode ? i.decode().catch(function () {}) : Promise.resolve();
+      })),
+      new Promise(function (r) { setTimeout(r, 2500); }),
+    ]);
+  }
+
+  function intro(frame) {
+    var q = function (s) { return frame.querySelector(s); };
+    var qa = function (s) { return frame.querySelectorAll(s); };
+    frame.classList.add("is-ready");
+    if (reduce || !window.gsap) return null;
+    var E = "power3.out";
+    var tl = gsap.timeline({ defaults: { ease: E } });
+    tl.from(q(".is-paper"), { opacity: 0, y: 40, rotation: -4, scale: 0.94, duration: 1.1, transformOrigin: "50% 60%" }, 0)
+      .from(q(".is-mosaic"), { opacity: 0, duration: 1.4, ease: "none" }, 0.3)
+      .from(q(".is-doc"), { opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "power2.inOut" }, 0.45)
+      .from(qa(".is-bar"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.55, ease: "power2.inOut", stagger: { each: 0.09, from: "start" } }, 1.05)
+      .from(q(".is-binary"), { opacity: 0, duration: 0.9, ease: "none" }, 0.7)
+      .from(q(".is-face"), { clipPath: "inset(100% 0 0 0)", y: 60, duration: 1.2, ease: "expo.out" }, 0.8)
+      .from(q(".is-globe"), { opacity: 0, scale: 0.8, rotation: -20, duration: 1.3 }, 1.05)
+      .from(q(".is-checklist"), { opacity: 0, x: -60, y: -20, rotation: -14, duration: 0.95, ease: "back.out(1.3)" }, 1.25)
+      .from(q(".is-note"), { opacity: 0, x: -90, rotation: 6, duration: 0.95, ease: "back.out(1.2)" }, 1.45)
+      .from(q(".is-folder"), { opacity: 0, y: 90, rotation: 10, duration: 0.95, ease: "back.out(1.3)" }, 1.6)
+      .from(q(".is-cursor"), { opacity: 0, x: 120, y: 90, duration: 1, ease: "power2.inOut" }, 1.8)
+      .to(q(".is-cursor"), { scale: 0.82, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.85)
+      .from(q(".hero2_mag"), { opacity: 0, x: -140, y: -110, rotation: -18, scale: 1.12, duration: 1.3, ease: "expo.out" }, 2.05);
+    return tl;
+  }
+
+  /* Idle: depth parallax with the pointer (desktop) and a slow float on the
+     magnifier. Returns a cleanup. */
+  function idle(frame) {
+    if (reduce || !window.gsap) return function () {};
+    var mag = frame.querySelector(".hero2_mag");
+    var float = gsap.to(mag.children, { y: 10, rotation: 1.2, transformOrigin: "40% 40%", duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    var layers = [].slice.call(frame.querySelectorAll("[data-depth]")).map(function (e) {
+      return { d: +e.dataset.depth, x: gsap.quickTo(e, "x", { duration: 1.1, ease: "power3.out" }), y: gsap.quickTo(e, "y", { duration: 1.1, ease: "power3.out" }) };
+    });
+    var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    function move(ev) {
+      var r = frame.getBoundingClientRect();
+      var nx = (ev.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      var ny = (ev.clientY - (r.top + r.height / 2)) / window.innerHeight;
+      layers.forEach(function (l) {
+        l.x(-nx * l.d * 26);
+        l.y(-ny * l.d * 20);
+      });
+    }
+    if (fine) window.addEventListener("pointermove", move, { passive: true });
+    return function () {
+      float.kill();
+      window.removeEventListener("pointermove", move);
+    };
+  }
+
+  window.inachEarly && inachEarly(build);
+  inachPage(function (root) {
+    if (!isTest()) return;
+    build(root);
+    var frame = (root || document).querySelector(".hero2");
+    if (!frame) return;
+    var stop = function () {};
+    var dead = false;
+    Promise.all([window.inachLoaderDone || Promise.resolve(), ready(frame)]).then(function () {
+      if (dead) return;
+      (window.inachGsap || function (f) { f(); })(function () {
+        if (dead) return;
+        var tl = intro(frame);
+        var start = function () { if (!dead) stop = idle(frame); };
+        if (tl) tl.eventCallback("onComplete", start);
+        else start();
+      });
+    });
+    return function () {
+      dead = true;
+      stop();
+    };
+  });
+})();

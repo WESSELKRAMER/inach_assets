@@ -2620,3 +2620,26 @@ html.is-dark .hub_card[data-icon="scales"]::before { background-image: url("data
    inside text columns (.content_body p resets margins) */
 .viz .viz_gap_foot { margin-top: 1.75rem; }
 .viz .viz_gap_sub { margin-bottom: 1rem; }
+
+/* v1.9.121 — Hero proposal (/hero-test): layered collage from the Dec 18 PSD
+   (src/js/50-hero2.js). The frame keeps the PSD proportions and fits the
+   hero's visual column by height or width, whichever runs out first. */
+.hero.is-hero2 .hero_visual { container-type: size; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; }
+.hero.is-hero2 .hero_stage { position: relative; flex: none; width: min(100cqw, 100cqh * 975 / 1170); height: auto; aspect-ratio: 975 / 1170; }
+.hero2 { position: absolute; inset: 0; }
+.hero2_layer { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; will-change: transform; }
+img.hero2_layer { object-fit: fill; }
+.hero2:not(.is-ready) .hero2_layer { opacity: 0; }
+.hero2 .is-doc { mix-blend-mode: multiply; opacity: .5; }
+.hero2 .is-mosaic { mix-blend-mode: multiply; opacity: .05; }
+.hero2 .is-binary { mix-blend-mode: multiply; opacity: .49; }
+.hero2 .is-globe { opacity: .49; }
+.hero2 .is-bar { background-color: #b4a6ed; }
+.hero2_mag > img { position: absolute; display: block; max-width: none; }
+.hero2_mag .is-lens-tint { mix-blend-mode: multiply; opacity: .78; }
+.hero2_mag .is-lens { mix-blend-mode: multiply; opacity: .51; }
+.hero2_mag { isolation: auto; }
+@media (max-width: 991px) {
+  .hero.is-hero2 .hero_visual { container-type: normal; align-items: center; }
+  .hero.is-hero2 .hero_stage { width: min(100%, 34rem); margin: 0 auto; }
+}
