@@ -23,7 +23,7 @@
     /* Face mirrored (CSS) to look left, so it moves 20% right to keep her
        eyes clear of the checklist; the globe sits a bit higher, in front of
        her hair. */
-    ["face", 26.67, 37.09, 65.44, 68.21, "is-face", 0.5],
+    ["face-l", 26.67, 37.09, 65.44, 68.21, "is-face", 0.5],
     ["globe", 56.82, 25.09, 43.79, 26.84, "is-globe", 0.45],
     [null, 81.03, 16.58, 7.18, 1.71, "is-bar", 0.25, 4],
     [null, 69.64, 22.39, 8.31, 1.71, "is-bar", 0.25, 2],
@@ -65,6 +65,7 @@
     var d = (WIDE && SHIFT[cls]) || [0, 0];
     return [((l / 100) * BW + d[0]) / W * 100, t + (d[1] / H) * 100, (w / 100) * BW / W * 100, h];
   }
+  var NOTE_ROT = 20;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function isTest(path) {
@@ -122,6 +123,13 @@
       e.dataset.depth = DEPTH[d[5]] != null ? DEPTH[d[5]] : d[6];
       e.dataset.shift = ((WIDE && SHIFT[d[5]]) || [0, 0]).join(",");
       if (d[7] != null) e.style.setProperty("--i", d[7]);
+      /* The note tilts the other way (mirrored with the face), so it keeps
+         masking the cut-off bottom of the face. GSAP reads this rotation as
+         its starting point, so intro and hover stay relative to it. */
+      if (d[5] === "is-note") {
+        e.dataset.rot = NOTE_ROT;
+        e.style.transform = "rotate(" + NOTE_ROT + "deg)";
+      }
       frame.appendChild(e);
     });
     /* Pink click ring at the tip of the pixel cursor (see intro). */
@@ -252,7 +260,6 @@
       [".is-note", { rotation: 1.8, scale: 1.025 }],
       [".is-folder", { rotation: -4, scale: 1.04 }],
       [".is-globe", { rotation: 22, scale: 1.04, duration: 1.4 }],
-      [".is-face", { scale: 1.015 }],
       [".hero2_mag", { rotation: -3, scale: 1.035 }],
     ];
     var offs = [];
@@ -261,8 +268,10 @@
         var e = frame.querySelector(h[0]);
         if (!e) return;
         e.classList.add("is-hoverable");
-        var on = function () { gsap.to(e, Object.assign({ duration: 0.7, ease: "power3.out", overwrite: "auto" }, h[1])); };
-        var off = function () { gsap.to(e, { rotation: 0, scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }); };
+        /* Hover tilts relative to the piece's own resting rotation. */
+        var base = +(e.dataset.rot || 0);
+        var on = function () { gsap.to(e, Object.assign({ duration: 0.7, ease: "power3.out", overwrite: "auto" }, h[1], { rotation: base + (h[1].rotation || 0) })); };
+        var off = function () { gsap.to(e, { rotation: base, scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }); };
         e.addEventListener("pointerenter", on);
         e.addEventListener("pointerleave", off);
         offs.push(function () { e.removeEventListener("pointerenter", on); e.removeEventListener("pointerleave", off); });
