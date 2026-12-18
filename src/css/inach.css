@@ -2731,3 +2731,10 @@ img.hero2_layer { object-fit: fill; }
 /* v1.9.132 — Hero proposal: the panel is lighter and dithered as a
    gradient (dense towards the paper, sparse at the outer edge). */
 .hero2_panel > canvas { opacity: .6; }
+
+/* v1.9.134 — The collage hero is now the homepage hero. The panel is terra.
+   Until the script has swapped the stage, keep the old collage hidden so it
+   never flashes. HANDOVER: move the new markup into the Webflow hero and
+   drop the old layers. */
+.hero .hero_stage:not([data-hero2]) { visibility: hidden; }
+.hero2_panel > canvas { opacity: .75; }

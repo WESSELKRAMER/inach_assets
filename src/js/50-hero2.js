@@ -69,7 +69,8 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function isTest(path) {
-    return /^\/hero-test\/?$/.test(path || location.pathname);
+    /* Live on the homepage since v1.9.134 (and still on /hero-test). */
+    return /^\/(hero-test\/?)?$/.test(path == null ? location.pathname : path);
   }
   function el(tag, cls) {
     var e = document.createElement(tag);
@@ -172,7 +173,7 @@
       cv.width = w;
       cv.height = h;
       var g = cv.getContext("2d");
-      g.fillStyle = "#b4a1ff";
+      g.fillStyle = "#cf8d75";
       var band = Math.max(4, Math.min(w, h) * 0.045);
       for (var y = 0; y < h; y++) {
         for (var x = 0; x < w; x++) {
