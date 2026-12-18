@@ -2647,7 +2647,7 @@ img.hero2_layer { object-fit: fill; }
   .hero.is-hero2 .hero_visual { top: 6.5rem; bottom: 2.5rem; right: var(--_layout---container--margin, 2rem); left: 50%; }
 }
 
-/* v1.9.122 — Pixel cursor (after Osmo Supply's "Custom Cursor (CSS)"),
+/* v1.9.122/123 — Pixel cursor (v1.9.123: half size, 12x19 like a system arrow) (after Osmo Supply's "Custom Cursor (CSS)"),
    recoloured: ink outline, cream fill for arrow and text, lilac fill for
    pointer and grab. SVGs live in the Webflow asset library (and in
    img/cursor/ in this repo). Only on devices with a real mouse.
@@ -2656,20 +2656,20 @@ img.hero2_layer { object-fit: fill; }
   body,
   body :is([data-cursor="default"], [data-cursor="default"] *),
   body * {
-    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fa4774ce2f8f613eea9e_inach-cursor-default.svg") 2 0, auto;
+    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fb8e4a2e3cb006e545a4_inach-cursor-default-sm.svg") 1 0, auto;
   }
   body :is([data-cursor="text"], [data-cursor="text"] *),
   body :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, input[type="text"], input[type="email"], input[type="search"], textarea) {
-    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fa47c360528dc863e792_inach-cursor-text.svg") 9 19, text;
+    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fb8edf71c01b099a83d8_inach-cursor-text-sm.svg") 4 9, text;
   }
   body :is([data-cursor="pointer"], [data-cursor="pointer"] *),
   body :is(a, a *, button, button *, label, summary, [role="button"], [role="button"] *, select, input[type="submit"], input[type="button"], input[type="radio"], input[type="checkbox"]) {
-    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fa470acdb6402302ea59_inach-cursor-pointer.svg") 12 0, pointer;
+    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fb8e99d0f952ba3501cc_inach-cursor-pointer-sm.svg") 6 0, pointer;
   }
   body :is([data-cursor="grab"], [data-cursor="grab"] *) {
-    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fa475d53c0e2f78ee08d_inach-cursor-grab.svg") 12 4, grab;
+    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fb8e99d0f952ba3501a8_inach-cursor-grab-sm.svg") 6 2, grab;
   }
   body :is([data-cursor="grabbing"], [data-cursor="grabbing"] *) {
-    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fa475d53c0e2f78ee0a0_inach-cursor-grabbing.svg") 12 0, grabbing;
+    cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fb8e41abf1711341874a_inach-cursor-grabbing-sm.svg") 6 0, grabbing;
   }
 }
