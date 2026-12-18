@@ -2707,3 +2707,16 @@ img.hero2_layer { object-fit: fill; }
 .viz_net_dot.is-lilac, html.is-dark .viz_net_dot.is-lilac { fill: #ff60f1; }
 .viz_net_pulse, html.is-dark .viz_net_pulse { fill: #ff60f1; }
 .viz_key.is-deep::before, html.is-dark .viz_key.is-deep::before { background: #c2b8ed; }
+
+/* v1.9.130 — Hero proposal: original composition again, the face mirrored
+   (she looks left, towards the text), and the purple stepped panel from the
+   other collages behind it. The stage is a little wider than the collage to
+   leave room for the panel. The face flips with the CSS scale property so
+   GSAP's transforms (intro, hover) don't undo it. */
+.hero.is-hero2 .hero_stage { width: min(100cqw, 100cqh * 1250 / 1170); aspect-ratio: 1250 / 1170; }
+.hero2 { inset: 0 11%; }
+.hero2_panel { background-color: #b4a1ff; border-radius: 1.1% / .9%; }
+.hero2 .is-face { scale: -1 1; }
+@media (max-width: 991px) {
+  .hero.is-hero2 .hero_stage { width: min(100%, 40rem); aspect-ratio: 1250 / 1170; }
+}

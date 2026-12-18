@@ -93,14 +93,24 @@
     var stage = hero && hero.querySelector(".hero_stage");
     if (!stage || stage.dataset.hero2) return;
     stage.dataset.hero2 = "1";
-    /* Desktop gets the wide, spread composition; tablet and mobile keep the
-       original upright collage. */
-    WIDE = matchMedia("(min-width: 992px)").matches;
-    W = WIDE ? 1300 : BW;
+    /* v1.9.130: back to the original PSD composition on every screen (the
+       spread layout stays in SHIFT/WIDE in case we want it back). */
+    WIDE = false;
+    W = BW;
     hero.classList.add("is-hero2");
     stage.innerHTML = "";
     stage.setAttribute("aria-hidden", "true");
     var frame = el("div", "hero2");
+    /* Purple stepped panel behind everything, like the other collages: two
+       equal rounded rectangles, one up-left, one down-right. Frame-relative
+       (the stage leaves 11% of room on each side for it). */
+    [[-14.1, 3, 74.4, 72], [39.7, 26, 74.4, 72]].forEach(function (b) {
+      var pnl = el("span", "hero2_layer hero2_panel");
+      place(pnl, b[0], b[1], b[2], b[3]);
+      pnl.dataset.depth = 0.15;
+      pnl.dataset.shift = "0,0";
+      frame.appendChild(pnl);
+    });
     L.forEach(function (d) {
       var e = d[0] ? img(d[0], d[5], true) : el("span", "hero2_layer " + d[5]);
       var f = fit(d[5], d[1], d[2], d[3], d[4]);
@@ -149,7 +159,8 @@
     if (reduce || !window.gsap) return null;
     var E = "power3.out";
     var tl = gsap.timeline({ defaults: { ease: E } });
-    tl.from(q(".is-paper"), { opacity: 0, y: 40, rotation: -4, scale: 0.94, duration: 1.1, transformOrigin: "50% 60%" }, 0)
+    tl.from(qa(".hero2_panel"), { opacity: 0, scale: 0.9, duration: 1, stagger: 0.12, ease: "expo.out" }, 0)
+      .from(q(".is-paper"), { opacity: 0, y: 40, rotation: -4, scale: 0.94, duration: 1.1, transformOrigin: "50% 60%" }, 0)
       .from(q(".is-mosaic"), { opacity: 0, duration: 1.4, ease: "none" }, 0.3)
       .from(q(".is-doc"), { opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "power2.inOut" }, 0.45)
       .from(qa(".is-bar"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.55, ease: "power2.inOut", stagger: { each: 0.09, from: "start" } }, 1.05)
