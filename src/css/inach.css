@@ -2700,3 +2700,10 @@ img.hero2_layer { object-fit: fill; }
 /* Hero proposal: a pink click ring where the pixel cursor clicks. */
 .hero2_click { position: absolute; width: 4%; aspect-ratio: 1; margin: -2% 0 0 -2%; border: 2px solid var(--inach-pink); border-radius: 50%; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .hero_scroll .label::before { animation: none; } }
+
+/* v1.9.129 — Network viz: members lilac, every seventh member and the
+   pulses travelling to the secretariat pink (light and dark mode). */
+.viz_net_dot, html.is-dark .viz_net_dot { fill: #c2b8ed; }
+.viz_net_dot.is-lilac, html.is-dark .viz_net_dot.is-lilac { fill: #ff60f1; }
+.viz_net_pulse, html.is-dark .viz_net_pulse { fill: #ff60f1; }
+.viz_key.is-deep::before, html.is-dark .viz_key.is-deep::before { background: #c2b8ed; }
