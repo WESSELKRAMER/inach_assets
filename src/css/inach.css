@@ -2625,7 +2625,7 @@ html.is-dark .hub_card[data-icon="scales"]::before { background-image: url("data
    (src/js/50-hero2.js). The frame keeps the PSD proportions and fits the
    hero's visual column by height or width, whichever runs out first. */
 .hero.is-hero2 .hero_visual { container-type: size; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; }
-.hero.is-hero2 .hero_stage { position: relative; flex: none; width: min(100cqw, 100cqh * 975 / 1170); height: auto; aspect-ratio: 975 / 1170; }
+.hero.is-hero2 .hero_stage { position: relative; flex: none; width: min(100cqw, 100cqh * 1300 / 1170); height: auto; aspect-ratio: 1300 / 1170; }
 .hero2 { position: absolute; inset: 0; }
 .hero2_layer { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; will-change: transform; }
 img.hero2_layer { object-fit: fill; }
@@ -2641,7 +2641,7 @@ img.hero2_layer { object-fit: fill; }
 .hero2_mag { isolation: auto; }
 @media (max-width: 991px) {
   .hero.is-hero2 .hero_visual { container-type: normal; align-items: center; }
-  .hero.is-hero2 .hero_stage { width: min(100%, 34rem); margin: 0 auto; }
+  .hero.is-hero2 .hero_stage { width: min(100%, 40rem); margin: 0 auto; }
 }
 @media (min-width: 992px) {
   .hero.is-hero2 .hero_visual { top: 6.5rem; bottom: 2.5rem; right: var(--_layout---container--margin, 2rem); left: 50%; }
@@ -2676,6 +2676,6 @@ img.hero2_layer { object-fit: fill; }
 /* v1.9.124 — hero proposal sits closer to the text: the visual column starts
    earlier and the collage is centred in it instead of pushed right. */
 @media (min-width: 992px) {
-  .hero.is-hero2 .hero_visual { left: 46%; align-items: flex-start; padding-left: clamp(2rem, 6vw - 2rem, 8rem); }
+  .hero.is-hero2 .hero_visual { left: 44%; align-items: flex-start; padding-left: clamp(1.5rem, 5vw - 2rem, 6rem); }
 }
 .hero2 .is-hoverable { pointer-events: auto; }

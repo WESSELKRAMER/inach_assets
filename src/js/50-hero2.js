@@ -37,6 +37,29 @@
     ["magnifier", 0, 0, 69.44, 39.83, "is-magnifier"],
     ["lens", 35.08 - 1.64, 4.79 - 2.74, 33.95, 28.29, "is-lens"],
   ];
+  /* Wider, more horizontal composition (Dec 18, v1.9.125): the frame grows
+     from 975 to W px wide; the paper (with its text, bars, texture and the
+     magnifier) stays on the left and the loose pieces move out to the right.
+     Shifts are in PSD px: [dx, dy]. */
+  var W = 1300, H = 1170, BW = 975;
+  var SHIFT = {
+    "is-face": [150, 0],
+    "is-globe": [340, -250],
+    "is-cursor": [330, -250],
+    "is-note": [230, 10],
+    "is-folder": [325, -20],
+    "is-checklist": [-6, 0],
+  };
+  /* Parallax depth per piece: paper barely moves, loose pieces more. */
+  var DEPTH = {
+    "is-paper": 0.12, "is-mosaic": 0.12, "is-doc": 0.12, "is-bar": 0.12, "is-binary": 0.2,
+    "is-face": 0.45, "is-globe": 0.8, "is-checklist": 0.95, "is-note": 1.05,
+    "is-folder": 1.15, "is-cursor": 1.35,
+  };
+  function fit(cls, l, t, w, h) {
+    var d = SHIFT[cls] || [0, 0];
+    return [((l / 100) * BW + d[0]) / W * 100, t + (d[1] / H) * 100, (w / 100) * BW / W * 100, h];
+  }
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function isTest(path) {
@@ -74,14 +97,16 @@
     var frame = el("div", "hero2");
     L.forEach(function (d) {
       var e = d[0] ? img(d[0], d[5], true) : el("span", "hero2_layer " + d[5]);
-      place(e, d[1], d[2], d[3], d[4]);
-      e.dataset.depth = d[6];
+      var f = fit(d[5], d[1], d[2], d[3], d[4]);
+      place(e, f[0], f[1], f[2], f[3]);
+      e.dataset.depth = DEPTH[d[5]] != null ? DEPTH[d[5]] : d[6];
       if (d[7] != null) e.style.setProperty("--i", d[7]);
       frame.appendChild(e);
     });
     var mag = el("div", "hero2_layer hero2_mag");
-    place(mag, 1.64, 2.74, 69.44, 39.83);
-    mag.dataset.depth = 1.2;
+    var fm = fit("is-mag", 1.64, 2.74, 69.44, 39.83);
+    place(mag, fm[0], fm[1], fm[2], fm[3]);
+    mag.dataset.depth = 1.5;
     MAG.forEach(function (d) {
       var e = img(d[0], d[5], true);
       place(e, (d[1] / 69.44) * 100, (d[2] / 39.83) * 100, (d[3] / 69.44) * 100, (d[4] / 39.83) * 100);
@@ -131,7 +156,7 @@
     var mag = frame.querySelector(".hero2_mag");
     var float = gsap.to(mag.children, { y: 10, rotation: 1.2, transformOrigin: "40% 40%", duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
     var layers = [].slice.call(frame.querySelectorAll("[data-depth]")).map(function (e) {
-      return { d: +e.dataset.depth, x: gsap.quickTo(e, "x", { duration: 1.1, ease: "power3.out" }), y: gsap.quickTo(e, "y", { duration: 1.1, ease: "power3.out" }) };
+      return { d: +e.dataset.depth, x: gsap.quickTo(e, "x", { duration: 1.3, ease: "power3.out" }), y: gsap.quickTo(e, "y", { duration: 1.3, ease: "power3.out" }) };
     });
     var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     function move(ev) {
@@ -139,8 +164,8 @@
       var nx = (ev.clientX - (r.left + r.width / 2)) / window.innerWidth;
       var ny = (ev.clientY - (r.top + r.height / 2)) / window.innerHeight;
       layers.forEach(function (l) {
-        l.x(-nx * l.d * 26);
-        l.y(-ny * l.d * 20);
+        l.x(-nx * l.d * 56);
+        l.y(-ny * l.d * 40);
       });
     }
     /* Hover: each loose piece reacts a little (tilt / lift), like paper
