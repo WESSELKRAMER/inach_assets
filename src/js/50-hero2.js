@@ -19,9 +19,12 @@
     ["paper", 0.82, 0.43, 98.87, 97.18, "is-paper", 0.2],
     ["mosaic", 0.31, -15.47, 98.77, 121.54, "is-mosaic", 0.2],
     ["doc-text", 2.26, 3.16, 96.1, 36.07, "is-doc", 0.25],
-    ["globe", 52.82, 37.09, 43.79, 26.84, "is-globe", 0.45],
     ["binary", 4.21, 59.4, 56.92, 71.2, "is-binary", 0.3],
-    ["face", 6.67, 37.09, 65.44, 68.21, "is-face", 0.5],
+    /* Face mirrored (CSS) to look left, so it moves 20% right to keep her
+       eyes clear of the checklist; the globe sits a bit higher, in front of
+       her hair. */
+    ["face", 26.67, 37.09, 65.44, 68.21, "is-face", 0.5],
+    ["globe", 56.82, 25.09, 43.79, 26.84, "is-globe", 0.45],
     [null, 81.03, 16.58, 7.18, 1.71, "is-bar", 0.25, 4],
     [null, 69.64, 22.39, 8.31, 1.71, "is-bar", 0.25, 2],
     [null, 70.15, 19.49, 17.95, 1.62, "is-bar", 0.25, 3],
@@ -30,7 +33,7 @@
     ["checklist", 1.13, 49.83, 26.26, 28.55, "is-checklist", 0.8],
     ["note", 19.9, 68.55, 59.59, 21.28, "is-note", 0.9],
     ["folder", 59.28, 81.71, 31.18, 17.52, "is-folder", 0.85],
-    ["cursor", 80.51, 55.47, 6.77, 8.12, "is-cursor", 1],
+    ["cursor", 84.51, 43.47, 6.77, 8.12, "is-cursor", 1],
   ];
   var MAG = [
     ["lens-tint", 34.77 - 1.64, 4.02 - 2.74, 34.46, 28.72, "is-lens-tint"],
@@ -121,7 +124,7 @@
       frame.appendChild(e);
     });
     /* Pink click ring at the tip of the pixel cursor (see intro). */
-    var cur = fit("is-cursor", 80.51, 55.47, 6.77, 8.12);
+    var cur = fit("is-cursor", 84.51, 43.47, 6.77, 8.12);
     var click = el("span", "hero2_click");
     click.style.left = cur[0] + "%";
     click.style.top = cur[1] + "%";
