@@ -2737,4 +2737,4 @@ img.hero2_layer { object-fit: fill; }
    never flashes. HANDOVER: move the new markup into the Webflow hero and
    drop the old layers. */
 .hero .hero_stage:not([data-hero2]) { visibility: hidden; }
-.hero2_panel > canvas { opacity: .75; }
+.hero2_panel > canvas { opacity: .3; }
