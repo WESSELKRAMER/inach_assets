@@ -162,7 +162,7 @@
       cv.height = h;
       var g = cv.getContext("2d");
       g.fillStyle = "#b4a1ff";
-      var band = Math.min(w, h) * 0.16;
+      var band = Math.max(4, Math.min(w, h) * 0.045);
       for (var y = 0; y < h; y++) {
         for (var x = 0; x < w; x++) {
           var d = Math.min(x, w - 1 - x, y, h - 1 - y);
