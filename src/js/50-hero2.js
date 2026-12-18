@@ -104,6 +104,14 @@
       if (d[7] != null) e.style.setProperty("--i", d[7]);
       frame.appendChild(e);
     });
+    /* Pink click ring at the tip of the pixel cursor (see intro). */
+    var cur = fit("is-cursor", 80.51, 55.47, 6.77, 8.12);
+    var click = el("span", "hero2_click");
+    click.style.left = cur[0] + "%";
+    click.style.top = cur[1] + "%";
+    click.dataset.depth = DEPTH["is-cursor"];
+    click.dataset.shift = SHIFT["is-cursor"].join(",");
+    frame.appendChild(click);
     var mag = el("div", "hero2_layer hero2_mag");
     var fm = fit("is-mag", 1.64, 2.74, 69.44, 39.83);
     place(mag, fm[0], fm[1], fm[2], fm[3]);
@@ -147,6 +155,7 @@
       .from(q(".is-folder"), { opacity: 0, y: 90, rotation: 10, duration: 0.95, ease: "back.out(1.3)" }, 1.6)
       .from(q(".is-cursor"), { opacity: 0, x: 120, y: 90, duration: 1, ease: "power2.inOut" }, 1.8)
       .to(q(".is-cursor"), { scale: 0.82, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.85)
+      .fromTo(q(".hero2_click"), { opacity: 1, scale: 0.3 }, { opacity: 0, scale: 2.2, duration: 0.8, ease: "power2.out" }, 2.88)
       .from(q(".hero2_mag"), { opacity: 0, x: -140, y: -110, rotation: -18, scale: 1.12, duration: 1.3, ease: "expo.out" }, 2.05);
     return tl;
   }

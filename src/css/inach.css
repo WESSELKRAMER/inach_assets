@@ -2679,3 +2679,24 @@ img.hero2_layer { object-fit: fill; }
   .hero.is-hero2 .hero_visual { left: 44%; align-items: flex-start; padding-left: clamp(1.5rem, 5vw - 2rem, 6rem); }
 }
 .hero2 .is-hoverable { pointer-events: auto; }
+
+/* v1.9.127 — a little more pink (#ff60f1), only in small, non-text details:
+   pink never carries text (too little contrast on cream). */
+:root { --inach-pink: #ff60f1; }
+/* Map: the ring around a hovered / active pin. */
+.map_pin::after { border-color: var(--inach-pink); }
+/* Long-form text: list bullets and the underline of links. */
+.content_rich li::marker { color: var(--inach-pink); }
+.content_rich a { text-decoration-color: var(--inach-pink); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+/* Category labels on the news cards get a small pink dot. */
+.latest_card .label.is-accent { display: inline-flex; align-items: center; gap: .4em; }
+.latest_card .label.is-accent::before { content: ""; flex: none; width: .4375rem; height: .4375rem; border-radius: 50%; background-color: var(--inach-pink); }
+/* Hero: a pink dot that pulses softly next to "Scroll to explore". */
+.hero_scroll .label { display: inline-flex; align-items: center; gap: .6em; }
+.hero_scroll .label::before { content: ""; flex: none; width: .375rem; height: .375rem; border-radius: 50%; background-color: var(--inach-pink); animation: inach-pink-pulse 2.4s ease-in-out infinite; }
+@keyframes inach-pink-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .55; } }
+/* Statement bands: the small orbiting dot. */
+.content_band_art.is-b::after { background-color: var(--inach-pink); }
+/* Hero proposal: a pink click ring where the pixel cursor clicks. */
+.hero2_click { position: absolute; width: 4%; aspect-ratio: 1; margin: -2% 0 0 -2%; border: 2px solid var(--inach-pink); border-radius: 50%; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .hero_scroll .label::before { animation: none; } }
