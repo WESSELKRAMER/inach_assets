@@ -170,7 +170,9 @@
         for (var x = 0; x < w; x++) {
           var t = dir > 0 ? x / (w - 1) : 1 - x / (w - 1);
           var d = Math.min(y, h - 1 - y, dir > 0 ? w - 1 - x : x);
-          var c = (0.08 + 0.92 * Math.pow(t, 0.9)) * Math.min(1, d / band);
+          /* The strip that peeks out from behind the paper is about the
+             outer quarter of the panel: the gradient runs across that. */
+          var c = (0.1 + 0.9 * Math.min(1, t / 0.26)) * Math.min(1, d / band);
           if (c * 16 > BAYER[(y % 4) * 4 + (x % 4)] + 0.5) g.fillRect(x, y, 1, 1);
         }
       }
