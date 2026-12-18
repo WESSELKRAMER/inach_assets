@@ -2641,7 +2641,7 @@ img.hero2_layer { object-fit: fill; }
 .hero2_mag { isolation: auto; }
 @media (max-width: 991px) {
   .hero.is-hero2 .hero_visual { container-type: normal; align-items: center; }
-  .hero.is-hero2 .hero_stage { width: min(100%, 40rem); margin: 0 auto; }
+  .hero.is-hero2 .hero_stage { width: min(100%, 34rem); margin: 0 auto; aspect-ratio: 975 / 1170; }
 }
 @media (min-width: 992px) {
   .hero.is-hero2 .hero_visual { top: 6.5rem; bottom: 2.5rem; right: var(--_layout---container--margin, 2rem); left: 50%; }

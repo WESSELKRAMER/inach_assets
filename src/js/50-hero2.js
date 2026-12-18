@@ -41,14 +41,16 @@
      from 975 to W px wide; the paper (with its text, bars, texture and the
      magnifier) stays on the left and the loose pieces move out to the right.
      Shifts are in PSD px: [dx, dy]. */
-  var W = 1300, H = 1170, BW = 975;
+  var BW = 975, H = 1170, W = 1300, WIDE = true;
   var SHIFT = {
+    /* Face, note and checklist move together, so the note keeps covering
+       the cut-off bottom of the face, as in the original collage. */
     "is-face": [150, 0],
     "is-globe": [340, -250],
     "is-cursor": [330, -250],
-    "is-note": [230, 10],
+    "is-note": [150, 0],
     "is-folder": [325, -20],
-    "is-checklist": [-6, 0],
+    "is-checklist": [150, 0],
   };
   /* Parallax depth per piece: paper barely moves, loose pieces more. */
   var DEPTH = {
@@ -57,7 +59,7 @@
     "is-folder": 1.15, "is-cursor": 1.35,
   };
   function fit(cls, l, t, w, h) {
-    var d = SHIFT[cls] || [0, 0];
+    var d = (WIDE && SHIFT[cls]) || [0, 0];
     return [((l / 100) * BW + d[0]) / W * 100, t + (d[1] / H) * 100, (w / 100) * BW / W * 100, h];
   }
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,6 +93,10 @@
     var stage = hero && hero.querySelector(".hero_stage");
     if (!stage || stage.dataset.hero2) return;
     stage.dataset.hero2 = "1";
+    /* Desktop gets the wide, spread composition; tablet and mobile keep the
+       original upright collage. */
+    WIDE = matchMedia("(min-width: 992px)").matches;
+    W = WIDE ? 1300 : BW;
     hero.classList.add("is-hero2");
     stage.innerHTML = "";
     stage.setAttribute("aria-hidden", "true");
@@ -100,7 +106,7 @@
       var f = fit(d[5], d[1], d[2], d[3], d[4]);
       place(e, f[0], f[1], f[2], f[3]);
       e.dataset.depth = DEPTH[d[5]] != null ? DEPTH[d[5]] : d[6];
-      e.dataset.shift = (SHIFT[d[5]] || [0, 0]).join(",");
+      e.dataset.shift = ((WIDE && SHIFT[d[5]]) || [0, 0]).join(",");
       if (d[7] != null) e.style.setProperty("--i", d[7]);
       frame.appendChild(e);
     });
@@ -110,7 +116,7 @@
     click.style.left = cur[0] + "%";
     click.style.top = cur[1] + "%";
     click.dataset.depth = DEPTH["is-cursor"];
-    click.dataset.shift = SHIFT["is-cursor"].join(",");
+    click.dataset.shift = (WIDE ? SHIFT["is-cursor"] : [0, 0]).join(",");
     frame.appendChild(click);
     var mag = el("div", "hero2_layer hero2_mag");
     var fm = fit("is-mag", 1.64, 2.74, 69.44, 39.83);
