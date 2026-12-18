@@ -52,7 +52,7 @@
   };
   /* Parallax depth per piece: paper barely moves, loose pieces more. */
   var DEPTH = {
-    "is-paper": 0.12, "is-mosaic": 0.12, "is-doc": 0.12, "is-bar": 0.12, "is-binary": 0.2,
+    "is-paper": 0.35, "is-mosaic": 0.35, "is-doc": 0.35, "is-bar": 0.35, "is-binary": 0.4,
     "is-face": 0.45, "is-globe": 0.8, "is-checklist": 0.95, "is-note": 1.05,
     "is-folder": 1.15, "is-cursor": 1.35,
   };
@@ -100,6 +100,7 @@
       var f = fit(d[5], d[1], d[2], d[3], d[4]);
       place(e, f[0], f[1], f[2], f[3]);
       e.dataset.depth = DEPTH[d[5]] != null ? DEPTH[d[5]] : d[6];
+      e.dataset.shift = (SHIFT[d[5]] || [0, 0]).join(",");
       if (d[7] != null) e.style.setProperty("--i", d[7]);
       frame.appendChild(e);
     });
@@ -107,6 +108,7 @@
     var fm = fit("is-mag", 1.64, 2.74, 69.44, 39.83);
     place(mag, fm[0], fm[1], fm[2], fm[3]);
     mag.dataset.depth = 1.5;
+    mag.dataset.shift = "0,0";
     MAG.forEach(function (d) {
       var e = img(d[0], d[5], true);
       place(e, (d[1] / 69.44) * 100, (d[2] / 39.83) * 100, (d[3] / 69.44) * 100, (d[4] / 39.83) * 100);
@@ -156,16 +158,26 @@
     var mag = frame.querySelector(".hero2_mag");
     var float = gsap.to(mag.children, { y: 10, rotation: 1.2, transformOrigin: "40% 40%", duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
     var layers = [].slice.call(frame.querySelectorAll("[data-depth]")).map(function (e) {
-      return { d: +e.dataset.depth, x: gsap.quickTo(e, "x", { duration: 1.3, ease: "power3.out" }), y: gsap.quickTo(e, "y", { duration: 1.3, ease: "power3.out" }) };
+      var sh = (e.dataset.shift || "0,0").split(",").map(Number);
+      return { d: +e.dataset.depth, sx: sh[0], sy: sh[1], x: gsap.quickTo(e, "x", { duration: 1.3, ease: "power3.out" }), y: gsap.quickTo(e, "y", { duration: 1.3, ease: "power3.out" }) };
     });
     var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    /* The pointer's horizontal position also blends between the spread
+       layout (pointer on the right) and the original PSD collage (pointer
+       towards the text, on the left): every piece slides back to its own
+       place, the paper included, with the whole collage centred. */
+    var CENTER = (W - BW) / 2;
     function move(ev) {
       var r = frame.getBoundingClientRect();
+      var k = r.width / W;
       var nx = (ev.clientX - (r.left + r.width / 2)) / window.innerWidth;
       var ny = (ev.clientY - (r.top + r.height / 2)) / window.innerHeight;
+      var xr = ev.clientX / window.innerWidth;
+      var a = Math.min(1, Math.max(0, (0.8 - xr) / 0.55));
+      a = a * a * (3 - 2 * a);
       layers.forEach(function (l) {
-        l.x(-nx * l.d * 56);
-        l.y(-ny * l.d * 40);
+        l.x((CENTER - l.sx) * k * a - nx * l.d * 56);
+        l.y(-l.sy * k * a - ny * l.d * 40);
       });
     }
     /* Hover: each loose piece reacts a little (tilt / lift), like paper
