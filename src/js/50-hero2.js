@@ -31,7 +31,7 @@
     [null, 13.23, 19.49, 20.72, 1.71, "is-bar", 0.25, 0],
     [null, 13.03, 22.39, 20.72, 1.79, "is-bar", 0.25, 1],
     ["checklist", 1.13, 49.83, 26.26, 28.55, "is-checklist", 0.8],
-    ["note", 19.9, 68.55, 59.59, 21.28, "is-note", 0.9],
+    ["note", 23.9, 67.55, 59.59, 21.28, "is-note", 0.9],
     ["folder", 59.28, 81.71, 31.18, 17.52, "is-folder", 0.85],
     ["cursor", 84.51, 43.47, 6.77, 8.12, "is-cursor", 1],
   ];
@@ -113,6 +113,7 @@
       pnl.dataset.depth = 0.15;
       pnl.dataset.shift = "0,0";
       frame.appendChild(pnl);
+      dither(pnl);
     });
     L.forEach(function (d) {
       var e = d[0] ? img(d[0], d[5], true) : el("span", "hero2_layer " + d[5]);
@@ -143,6 +144,35 @@
     });
     frame.appendChild(mag);
     stage.appendChild(frame);
+  }
+
+  /* Purple panel with a light ordered dither towards its edges, so it blends
+     into the page instead of ending in a hard line. Drawn on a canvas in
+     3px cells (Bayer 4x4) and redrawn when the panel changes size. */
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function dither(pnl) {
+    var cv = document.createElement("canvas");
+    pnl.appendChild(cv);
+    function draw() {
+      var CELL = 3;
+      var w = Math.max(1, Math.round(pnl.clientWidth / CELL));
+      var h = Math.max(1, Math.round(pnl.clientHeight / CELL));
+      if (cv.width === w && cv.height === h) return;
+      cv.width = w;
+      cv.height = h;
+      var g = cv.getContext("2d");
+      g.fillStyle = "#b4a1ff";
+      var band = Math.min(w, h) * 0.16;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var d = Math.min(x, w - 1 - x, y, h - 1 - y);
+          var c = Math.min(1, d / band);
+          if (c >= 1 || c * 16 > BAYER[(y % 4) * 4 + (x % 4)] + 0.5) g.fillRect(x, y, 1, 1);
+        }
+      }
+    }
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(pnl);
   }
 
   function ready(frame) {

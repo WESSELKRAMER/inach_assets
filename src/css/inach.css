@@ -2720,3 +2720,10 @@ img.hero2_layer { object-fit: fill; }
 @media (max-width: 991px) {
   .hero.is-hero2 .hero_stage { width: min(100%, 40rem); aspect-ratio: 1250 / 1170; }
 }
+
+/* v1.9.131 — Hero proposal: the note turns a little so it covers the bottom
+   of the mirrored face; the purple panel is drawn with a dithered edge
+   (canvas, see 50-hero2.js) instead of a flat fill. */
+.hero2 .is-note { rotate: 9deg; transform-origin: 30% 50%; }
+.hero2_panel { background-color: transparent; border-radius: 0; }
+.hero2_panel > canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
