@@ -143,8 +143,32 @@
         l.y(-ny * l.d * 20);
       });
     }
-    if (fine) window.addEventListener("pointermove", move, { passive: true });
+    /* Hover: each loose piece reacts a little (tilt / lift), like paper
+       being nudged. Rotation and scale only; x/y belong to the parallax. */
+    var HOVER = [
+      [".is-checklist", { rotation: -3, scale: 1.035 }],
+      [".is-note", { rotation: 1.8, scale: 1.025 }],
+      [".is-folder", { rotation: -4, scale: 1.04 }],
+      [".is-globe", { rotation: 22, scale: 1.04, duration: 1.4 }],
+      [".is-face", { scale: 1.015 }],
+      [".hero2_mag", { rotation: -3, scale: 1.035 }],
+    ];
+    var offs = [];
+    if (fine) {
+      HOVER.forEach(function (h) {
+        var e = frame.querySelector(h[0]);
+        if (!e) return;
+        e.classList.add("is-hoverable");
+        var on = function () { gsap.to(e, Object.assign({ duration: 0.7, ease: "power3.out", overwrite: "auto" }, h[1])); };
+        var off = function () { gsap.to(e, { rotation: 0, scale: 1, duration: 0.9, ease: "power3.out", overwrite: "auto" }); };
+        e.addEventListener("pointerenter", on);
+        e.addEventListener("pointerleave", off);
+        offs.push(function () { e.removeEventListener("pointerenter", on); e.removeEventListener("pointerleave", off); });
+      });
+      window.addEventListener("pointermove", move, { passive: true });
+    }
     return function () {
+      offs.forEach(function (f) { f(); });
       float.kill();
       window.removeEventListener("pointermove", move);
     };

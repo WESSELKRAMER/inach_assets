@@ -2673,3 +2673,9 @@ img.hero2_layer { object-fit: fill; }
     cursor: url("https://cdn.prod.website-files.com/6b128866671ffd33df499483/6b24fb8e41abf1711341874a_inach-cursor-grabbing-sm.svg") 6 0, grabbing;
   }
 }
+/* v1.9.124 — hero proposal sits closer to the text: the visual column starts
+   earlier and the collage is centred in it instead of pushed right. */
+@media (min-width: 992px) {
+  .hero.is-hero2 .hero_visual { left: 46%; align-items: center; }
+}
+.hero2 .is-hoverable { pointer-events: auto; }
