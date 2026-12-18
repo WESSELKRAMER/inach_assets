@@ -2727,3 +2727,7 @@ img.hero2_layer { object-fit: fill; }
 .hero2 .is-note { rotate: 9deg; transform-origin: 30% 50%; }
 .hero2_panel { background-color: transparent; border-radius: 0; }
 .hero2_panel > canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+/* v1.9.132 — Hero proposal: the panel is lighter and dithered as a
+   gradient (dense towards the paper, sparse at the outer edge). */
+.hero2_panel > canvas { opacity: .6; }

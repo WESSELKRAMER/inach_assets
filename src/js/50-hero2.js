@@ -107,13 +107,13 @@
     /* Purple stepped panel behind everything, like the other collages: two
        equal rounded rectangles, one up-left, one down-right. Frame-relative
        (the stage leaves 11% of room on each side for it). */
-    [[-14.1, 3, 74.4, 72], [39.7, 26, 74.4, 72]].forEach(function (b) {
+    [[-14.1, 3, 74.4, 72, 1], [39.7, 26, 74.4, 72, -1]].forEach(function (b) {
       var pnl = el("span", "hero2_layer hero2_panel");
       place(pnl, b[0], b[1], b[2], b[3]);
       pnl.dataset.depth = 0.15;
       pnl.dataset.shift = "0,0";
       frame.appendChild(pnl);
-      dither(pnl);
+      dither(pnl, b[4]);
     });
     L.forEach(function (d) {
       var e = d[0] ? img(d[0], d[5], true) : el("span", "hero2_layer " + d[5]);
@@ -150,7 +150,10 @@
      into the page instead of ending in a hard line. Drawn on a canvas in
      3px cells (Bayer 4x4) and redrawn when the panel changes size. */
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  function dither(pnl) {
+  /* dir 1: dense on the right (towards the paper), dir -1: dense on the left.
+     The dither runs as a gradient across the whole panel, sparse at the
+     outer side, and also thins out along the other edges. */
+  function dither(pnl, dir) {
     var cv = document.createElement("canvas");
     pnl.appendChild(cv);
     function draw() {
@@ -165,9 +168,10 @@
       var band = Math.max(4, Math.min(w, h) * 0.045);
       for (var y = 0; y < h; y++) {
         for (var x = 0; x < w; x++) {
-          var d = Math.min(x, w - 1 - x, y, h - 1 - y);
-          var c = Math.min(1, d / band);
-          if (c >= 1 || c * 16 > BAYER[(y % 4) * 4 + (x % 4)] + 0.5) g.fillRect(x, y, 1, 1);
+          var t = dir > 0 ? x / (w - 1) : 1 - x / (w - 1);
+          var d = Math.min(y, h - 1 - y, dir > 0 ? w - 1 - x : x);
+          var c = (0.08 + 0.92 * Math.pow(t, 0.9)) * Math.min(1, d / band);
+          if (c * 16 > BAYER[(y % 4) * 4 + (x % 4)] + 0.5) g.fillRect(x, y, 1, 1);
         }
       }
     }
